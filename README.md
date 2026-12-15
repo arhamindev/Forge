@@ -1,4 +1,4 @@
-# FORGE — Build Your Perfect PC
+# FORGE: Build Your Perfect PC
 
 **FORGE** is a modern PC building and hardware recommendation platform designed to simplify the process of planning, configuring, and discovering custom PC builds.
 
@@ -16,13 +16,13 @@ Rather than simply listing components, the long-term vision is to develop an int
 
 ## Core Features
 
-- **Custom PC Builder** — Configure a PC using individual hardware components and create personalized builds.
-- **Budget-Based Recommendations** — Discover component combinations and build suggestions based on available budgets.
-- **Hardware Discovery** — Explore processors, graphics cards, motherboards, memory, storage, power supplies, and other essential components.
-- **Compatibility Awareness** — Help users identify compatible hardware combinations and avoid common configuration mistakes.
-- **Performance-Oriented Suggestions** — Explore hardware recommendations for gaming, productivity, content creation, and other workloads.
-- **Game & Software Recommendations** — Discover hardware configurations suited to specific games and software requirements.
-- **Modern User Experience** — A clean, responsive interface focused on usability, clarity, and efficient navigation.
+- **Custom PC Builder**: Configure a PC using individual hardware components and create personalized builds.
+- **Budget-Based Recommendations**: Discover component combinations and build suggestions based on available budgets.
+- **Hardware Discovery**: Explore processors, graphics cards, motherboards, memory, storage, power supplies, and other essential components.
+- **Compatibility Awareness**: Help users identify compatible hardware combinations and avoid common configuration mistakes.
+- **Performance-Oriented Suggestions**: Explore hardware recommendations for gaming, productivity, content creation, and other workloads.
+- **Game & Software Recommendations**: Discover hardware configurations suited to specific games and software requirements.
+- **Modern User Experience**: A clean, responsive interface focused on usability, clarity, and efficient navigation.
 
 ## Vision
 
