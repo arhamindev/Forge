@@ -17,6 +17,9 @@
   --color-muted: #9aa6a2;
   --color-accent: #c7f36b;
   --color-border: rgba(243, 246, 244, 0.12);
+  --color-scrollbar-track: #14191d;
+  --color-scrollbar-thumb: rgba(199, 243, 107, 0.5);
+  --color-scrollbar-thumb-hover: rgba(199, 243, 107, 0.78);
 
   /* Font sizes */
   --text-xs: 0.75rem;
@@ -62,4 +65,32 @@ button {
 ::selection {
   background: var(--color-accent);
   color: var(--color-background);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-scrollbar-track);
+  border-radius: 999px;
+  background: var(--color-scrollbar-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-scrollbar-track);
 }

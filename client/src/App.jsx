@@ -11,26 +11,30 @@ import CartPage from './pages/CartPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import EntryBoundary from './features/intro/EntryBoundary.jsx'
 import SiteLayout from './layouts/SiteLayout.jsx'
+import CursorGlow from './components/CursorGlow.jsx'
 import './App.css'
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<EntryBoundary />}>
-        <Route element={<SiteLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="products" element={<ComponentsPage />} />
-          <Route path="products/category/:categorySlug" element={<ComponentsPage />} />
-          <Route path="products/part/:partId" element={<ComponentDetailPage />} />
-          <Route path="builder" element={<BuilderPage />} />
-          <Route path="budget" element={<BudgetPage />} />
-          <Route path="games" element={<GamesPage />} />
-          <Route path="games/:profileId" element={<GameDetailPage />} />
-          <Route path="builds" element={<SampleBuildsPage />} />
-          <Route path="cart" element={<CartPage />} />
-          <Route path="*" element={<NotFoundPage />} />
+    <>
+      <Routes>
+        <Route element={<EntryBoundary />}>
+          <Route element={<SiteLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="products" element={<ComponentsPage />} />
+            <Route path="products/category/:categorySlug" element={<ComponentsPage />} />
+            <Route path="products/part/:partId" element={<ComponentDetailPage />} />
+            <Route path="builder" element={<BuilderPage />} />
+            <Route path="budget" element={<BudgetPage />} />
+            <Route path="games" element={<GamesPage />} />
+            <Route path="games/:profileId" element={<GameDetailPage />} />
+            <Route path="builds" element={<SampleBuildsPage />} />
+            <Route path="cart" element={<CartPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Route>
-      </Route>
-    </Routes>
+      </Routes>
+      <CursorGlow />
+    </>
   )
 }

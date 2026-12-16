@@ -39,7 +39,7 @@
   overflow-x: auto;
   margin: 0 -3px 20px;
   padding: 3px 3px 12px;
-  scrollbar-color: rgba(243, 246, 244, 0.2) transparent;
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
   scrollbar-width: thin;
 }
 
