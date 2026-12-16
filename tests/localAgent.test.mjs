@@ -58,11 +58,11 @@ test('compatibility rules explain checked and unchecked factors honestly', () =>
   assert.match(result.reply, /radiator/)
   assert.match(result.reply, /Not checked/)
   assert.match(result.reply, /power draw vs PSU/i)
-  assert.match(result.reply, /not real products/i)
-  assert.match(result.reply, /fictional demo USD/i)
+  assert.match(result.reply, /not published system requirements/i)
+  assert.match(result.reply, /planning estimates/i)
 
   const suitability = ask('Explain how suitability estimates work')
-  assert.match(suitability.reply, /illustrative planning profiles/i)
+  assert.match(suitability.reply, /planning profiles/i)
   assert.match(suitability.reply, /Not checked/)
 })
 
@@ -70,7 +70,7 @@ test('budget replies are engine-backed and handle below-minimum and cheapest que
   const plan = ask('Recommend parts for a $1,200 gaming PC')
   assert.match(plan.reply, /Budget plans for \$1,200 · Gaming/)
   assert.match(plan.reply, /Balanced plan/)
-  assert.match(plan.reply, /fictional demo data/i)
+  assert.match(plan.reply, /planning estimates/i)
   assert.ok(plan.actions.some((action) => action.to === '/budget?budget=1200&use=gaming'))
   assert.ok(plan.actions.every((action) => action.to.startsWith('/')))
 
@@ -81,7 +81,7 @@ test('budget replies are engine-backed and handle below-minimum and cheapest que
   const cheapest = ask('What is the cheapest compatible build?')
   assert.match(cheapest.reply, /\$562/)
   assert.match(cheapest.reply, /Ember 4-Core 4100/)
-  assert.match(cheapest.reply, /fictional/i)
+  assert.match(cheapest.reply, /planning estimates/i)
 
   const generalFallback = ask('What can I build with a $1,200 budget?')
   assert.match(generalFallback.reply, /Everyday & office/)
@@ -90,7 +90,7 @@ test('budget replies are engine-backed and handle below-minimum and cheapest que
 
 test('catalog searches filter by category, price cap, and socket without pretending to be budget plans', () => {
   const cpus = ask('Show processors under $200')
-  assert.match(cpus.reply, /Processors in the demo catalog under \$200/)
+  assert.match(cpus.reply, /Processors in the catalog under \$200/)
   assert.match(cpus.reply, /Ember 4-Core 4100/)
   assert.match(cpus.reply, /Ember 8-Core 8300/)
   assert.doesNotMatch(cpus.reply, /Ember 10-Core 10400/)
@@ -98,7 +98,7 @@ test('catalog searches filter by category, price cap, and socket without pretend
   assert.ok(cpus.actions.some((action) => action.to === '/products/category/processors'))
 
   const boards = ask('Show AM5 motherboards')
-  assert.match(boards.reply, /Motherboards in the demo catalog with AM5 support/)
+  assert.match(boards.reply, /Motherboards in the catalog with AM5 support/)
   assert.doesNotMatch(boards.reply, /Z790M/)
   assert.ok(boards.actions.some((action) => action.to === '/products/category/motherboards'))
 
@@ -107,7 +107,7 @@ test('catalog searches filter by category, price cap, and socket without pretend
   assert.match(none.reply, /\$179/)
 
   const overview = ask('What components do you have?')
-  assert.match(overview.reply, /80 fictional parts across 8 categories/)
+  assert.match(overview.reply, /80 parts across 8 categories/)
   assert.match(overview.reply, /CPU Coolers/)
 })
 
@@ -131,7 +131,7 @@ test('part questions report compatibility against the saved build and list compa
 
 test('profile replies separate illustrative targets from verified requirements and compare builds', () => {
   const profile = ask('Tell me about Video Editing Workstation')
-  assert.match(profile.reply, /Illustrative demo targets, not a real product/i)
+  assert.match(profile.reply, /Planning targets, not published system requirements/i)
   assert.match(profile.reply, /32 GB minimum \/ 64 GB recommended/)
   assert.match(profile.reply, /planning budget for this profile is \$1,800/)
   assert.ok(profile.actions.some((action) => action.to === '/games/video-editing'))
@@ -143,11 +143,11 @@ test('profile replies separate illustrative targets from verified requirements a
 
   const all = ask('Which profiles does my build meet?', buildContext(['cpu-03', 'motherboard-02', 'cooler-02', 'memory-01', 'gpu-02', 'storage-02', 'psu-02', 'case-02']))
   assert.match(all.reply, /Competitive Shooter/)
-  assert.match(all.reply, /Below minimum in at least one demo metric/)
+  assert.match(all.reply, /Below minimum in at least one metric/)
   assert.match(all.reply, /not verified system requirements/i)
 
   const empty = ask('What games can my PC run?')
-  assert.match(empty.reply, /10 illustrative demo profiles/)
+  assert.match(empty.reply, /10 profiles for games and software/)
 })
 
 test('page context drives plan comparison, sample builds, page overviews, and upgrades', () => {
@@ -177,9 +177,9 @@ test('page context drives plan comparison, sample builds, page overviews, and up
   assert.doesNotMatch(samples.reply, /Everyday & office starter/)
 
   const upgrades = ask('Find compatible upgrades in the catalog', buildContext(['cpu-03', 'motherboard-02', 'cooler-02', 'memory-01', 'gpu-02', 'storage-02', 'psu-02', 'case-02']))
-  assert.match(upgrades.reply, /Next compatible demo upgrades/)
+  assert.match(upgrades.reply, /Next compatible upgrades/)
   assert.match(upgrades.reply, /Processor: Ember 8-Core 8300 → Ember 10-Core 10400/)
-  assert.match(upgrades.reply, /fictional/i)
+  assert.match(upgrades.reply, /planning estimates/i)
 
   const overview = ask('Where am I?', { page: { page: 'budget', pageLabel: 'Budget finder' }, build: { items: [] } })
   assert.match(overview.reply, /Budget finder/)
@@ -187,7 +187,7 @@ test('page context drives plan comparison, sample builds, page overviews, and up
 
   const buying = ask('What should I check before buying?')
   assert.match(buying.reply, /Confirm physical fit yourself/)
-  assert.match(buying.reply, /fictional demo data/i)
+  assert.match(buying.reply, /planning estimates/i)
 })
 
 test('responses always use safe internal actions and non-empty replies', () => {

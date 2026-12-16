@@ -14,15 +14,15 @@ export default function CompatibilityPanel({ evaluation, showSummary = true, hea
 
   let statusLabel = 'Incomplete build'
   let statusTone = 'neutral'
-  if (complete && compatible) {
-    statusLabel = 'Complete & compatible'
-    statusTone = 'ok'
-  } else if (!compatible) {
+  if (!compatible) {
     statusLabel = 'Needs attention'
     statusTone = 'error'
   } else if (warnings.length > 0) {
-    statusLabel = 'Compatible with notes'
+    statusLabel = complete ? 'Compatible with warnings' : 'Warnings found'
     statusTone = 'warn'
+  } else if (complete) {
+    statusLabel = 'Complete & compatible'
+    statusTone = 'ok'
   }
 
   return (
@@ -82,12 +82,12 @@ export default function CompatibilityPanel({ evaluation, showSummary = true, hea
       {complete && compatible && warnings.length === 0 && (
         <p className="compat-panel__ok">
           <CheckCircle2 size={17} aria-hidden="true" />
-          Every part FORGE can check lines up. See the data note below for what is not verified.
+          Every part FORGE can check lines up.
         </p>
       )}
 
       {errors.length === 0 && warnings.length === 0 && infos.length === 0 && complete && (
-        <p className="compat-panel__foot">All checks passed on the supplied demo specifications.</p>
+        <p className="compat-panel__foot">Checks cover CPU socket, cooler mounting, motherboard form factor, memory generation, and radiator clearance.</p>
       )}
     </section>
   )

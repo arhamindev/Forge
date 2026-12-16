@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Globe2, ShoppingCart, X } from 'lucide-react'
+import { ArrowUpRight, ShoppingCart, UserRound, X } from 'lucide-react'
 import forgeLogo from '../assets/images/forge-logo.webp'
 import { useCart } from '../context/CartContext.jsx'
-
-const countries = ['Pakistan', 'United States', 'United Kingdom', 'Canada', 'United Arab Emirates', 'Australia']
-const COUNTRY_KEY = 'forge.country.v1'
+import { useAuth } from '../context/AuthContext.jsx'
 
 const menuLinks = [
   { label: 'Components', to: '/products' },
@@ -13,22 +11,12 @@ const menuLinks = [
   { label: 'Budget finder', to: '/budget' },
   { label: 'Games & software', to: '/games' },
   { label: 'Sample builds', to: '/builds' },
-  { label: 'How it works', to: '/#how-it-works' },
 ]
-
-function readStoredCountry() {
-  try {
-    return window.localStorage.getItem(COUNTRY_KEY) || ''
-  } catch {
-    return ''
-  }
-}
 
 export default function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false)
-  const [isCountryPickerOpen, setIsCountryPickerOpen] = useState(false)
-  const [selectedCountry, setSelectedCountry] = useState(readStoredCountry)
   const { itemCount, isDrawerOpen, openDrawer } = useCart()
+  const { user, accountOpen, openAccount, openAuth } = useAuth()
   const closeMenu = () => setIsOpen(false)
 
   useEffect(() => {
@@ -45,28 +33,15 @@ export default function SiteHeader() {
     }
   }, [isOpen])
 
-  useEffect(() => {
-    if (!isCountryPickerOpen) return undefined
-    function onKeyDown(event) {
-      if (event.key === 'Escape') setIsCountryPickerOpen(false)
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [isCountryPickerOpen])
-
-  function chooseCountry(country) {
-    setSelectedCountry(country)
-    setIsCountryPickerOpen(false)
-    try {
-      window.localStorage.setItem(COUNTRY_KEY, country)
-    } catch {
-      // Region preference is optional when storage is unavailable.
-    }
-  }
-
   function handleCartOpen() {
     closeMenu()
     openDrawer()
+  }
+
+  function handleAccountOpen() {
+    closeMenu()
+    if (user) openAccount()
+    else openAuth('login')
   }
 
   return (
@@ -78,16 +53,18 @@ export default function SiteHeader() {
         </Link>
 
         <button
-          className={`site-country-trigger${selectedCountry ? ' is-selected' : ''}${isCountryPickerOpen ? ' is-open' : ''}`}
+          className={`site-account-trigger${accountOpen ? ' is-active' : ''}${user ? ' is-signed-in' : ''}`}
           type="button"
-          onClick={() => setIsCountryPickerOpen(true)}
-          aria-label={selectedCountry ? `Selected region: ${selectedCountry}. Change region` : 'Choose a region'}
+          onClick={handleAccountOpen}
+          aria-label={user ? `Account: signed in as ${user.fullName}. Manage account` : 'Account: log in or sign up'}
           aria-haspopup="dialog"
-          aria-expanded={isCountryPickerOpen}
-          aria-controls="country-picker"
-          title={selectedCountry ? `Region: ${selectedCountry}. Change region` : 'Choose a region'}
+          aria-expanded={accountOpen}
+          aria-controls="account-dialog"
+          title={user ? `Account: ${user.fullName}` : 'Account: log in or sign up'}
         >
-          <Globe2 size={18} aria-hidden="true" />
+          <UserRound size={17} aria-hidden="true" />
+          <span className="site-account-trigger__label">Account</span>
+          {user && <span className="site-account-trigger__dot" aria-hidden="true" />}
         </button>
         <button
           className={`site-cart-trigger${isDrawerOpen ? ' is-active' : ''}`}
@@ -131,42 +108,10 @@ export default function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <span className="iris-menu__footer">Build with clarity. Demo catalog · planning tool.</span>
+            <span className="iris-menu__footer">Build with clarity. Compatibility-aware PC planning.</span>
           </nav>
         </div>
       </header>
-
-      {isCountryPickerOpen && (
-        <div
-          className="country-picker-backdrop"
-          role="presentation"
-          onMouseDown={(event) => { if (event.target === event.currentTarget) setIsCountryPickerOpen(false) }}
-        >
-          <section id="country-picker" className="country-picker" role="dialog" aria-modal="true" aria-labelledby="country-picker-title">
-            <div className="country-picker__heading">
-              <span className="country-picker__eyebrow">Your region</span>
-              <button className="country-picker__close" type="button" onClick={() => setIsCountryPickerOpen(false)} aria-label="Close region selection"><X size={18} aria-hidden="true" /></button>
-            </div>
-            <h2 id="country-picker-title" className="country-picker__title">Choose your country</h2>
-            <p className="country-picker__description">
-              Saves a local region preference in this browser. Catalog prices and plans stay in fictional demo USD.
-            </p>
-            <div className="country-picker__options">
-              {countries.map((country) => (
-                <button
-                  className={`country-picker__option${selectedCountry === country ? ' country-picker__option--selected' : ''}`}
-                  type="button"
-                  key={country}
-                  onClick={() => chooseCountry(country)}
-                >
-                  <Globe2 size={17} aria-hidden="true" />
-                  <span>{country}</span>
-                </button>
-              ))}
-            </div>
-          </section>
-        </div>
-      )}
     </>
   )
 }

@@ -7,6 +7,7 @@ import BudgetPage from './pages/BudgetPage.jsx'
 import GamesPage from './pages/GamesPage.jsx'
 import GameDetailPage from './pages/GameDetailPage.jsx'
 import SampleBuildsPage from './pages/SampleBuildsPage.jsx'
+import CheckoutPage from './pages/CheckoutPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import EntryBoundary from './features/intro/EntryBoundary.jsx'
 import SiteLayout from './layouts/SiteLayout.jsx'
@@ -28,6 +29,7 @@ export default function App() {
             <Route path="games" element={<GamesPage />} />
             <Route path="games/:profileId" element={<GameDetailPage />} />
             <Route path="builds" element={<SampleBuildsPage />} />
+            <Route path="checkout" element={<CheckoutPage />} />
             <Route path="cart" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

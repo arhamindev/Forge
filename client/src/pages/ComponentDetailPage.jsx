@@ -99,7 +99,7 @@ export default function ComponentDetailPage() {
   })
 
   if (!product) {
-    return <NotFoundPage title="That component was not found" message="The part you opened does not exist in the demo catalog." />
+    return <NotFoundPage title="That component was not found" message="The part you opened does not exist in the FORGE catalog." />
   }
 
   function handleBuildClick() {
@@ -132,7 +132,7 @@ export default function ComponentDetailPage() {
           { label: meta?.name ?? 'Components', to: meta ? `/products/category/${meta.slug}` : '/products' },
           { label: product.name },
         ]}
-        eyebrow={`${product.category} · Demo catalog sample`}
+        eyebrow={`${product.category} · FORGE catalog`}
         title={product.name}
         description={product.specs}
         actions={(
@@ -152,8 +152,8 @@ export default function ComponentDetailPage() {
         )}
         meta={(
           <>
-            <strong>{formatUSD(parsePrice(product.price))} <small>demo price</small></strong>
-            By {manufacturerOf(product) || 'Demo maker'} · Part ID {product.id}
+            <strong>{formatUSD(parsePrice(product.price))} <small>estimated</small></strong>
+            By {manufacturerOf(product) || 'FORGE'} · Part ID {product.id}
           </>
         )}
       />
@@ -173,14 +173,14 @@ export default function ComponentDetailPage() {
               <PartVisual product={product} size="lg" />
               <p className="part-detail__visual-note">
                 <Info size={14} aria-hidden="true" />
-                Illustrative placeholder artwork. This demo catalog does not include product photography.
+                Product illustration. FORGE shows category artwork instead of product photography.
               </p>
               <div className="part-detail__price-card panel">
                 <div>
-                  <span>Demo price</span>
+                  <span>Estimated price</span>
                   <strong>{formatUSD(parsePrice(product.price))}</strong>
                 </div>
-                <p>Fictional demo pricing, not a live retail quote. Budget plans use this same demo price.</p>
+                <p>Catalog price used across the PC Builder and Budget finder.</p>
               </div>
             </div>
 
@@ -189,21 +189,21 @@ export default function ComponentDetailPage() {
                 <div className="part-detail__panel-head">
                   <div>
                     <p className="eyebrow">Component identity</p>
-                    <h2 id="specs-heading">Demo specifications</h2>
+                    <h2 id="specs-heading">Specifications</h2>
                   </div>
-                  <span className="tag">SAMPLE DATA</span>
+                  <span className="tag">{product.category}</span>
                 </div>
-                <p className="part-detail__raw-spec">{product.specs || 'Demo specifications not supplied.'}</p>
+                <p className="part-detail__raw-spec">{product.specs || 'Specifications not listed.'}</p>
                 <dl className="part-detail__spec-list">
                   <div><dt>Category</dt><dd>{product.category}</dd></div>
-                  <div><dt>Manufacturer</dt><dd>{manufacturerOf(product) || 'Demo maker'}</dd></div>
+                  <div><dt>Manufacturer</dt><dd>{manufacturerOf(product) || 'FORGE'}</dd></div>
                   <div><dt>Build slot</dt><dd>{slot ?? 'Unmapped'}</dd></div>
                   {specEntries.filter((entry) => !['Component slot'].includes(entry.label)).map((entry) => (
                     <div key={`${entry.label}-${entry.value}`}><dt>{entry.label}</dt><dd>{entry.value}</dd></div>
                   ))}
                 </dl>
                 <p className="part-detail__fine">
-                  These attributes are read directly from the demo specification text and drive FORGE&apos;s compatibility checks.
+                  These attributes are read directly from the part specification text and drive FORGE&apos;s compatibility checks.
                 </p>
               </section>
 
@@ -253,7 +253,7 @@ export default function ComponentDetailPage() {
                         <div>
                           <strong>No issues detected with the other parts in your build</strong>
                           <p>
-                            FORGE checked this {meta?.name?.toLowerCase() ?? 'part'} against your selected components using explicit demo specs.
+                            FORGE checked this {meta?.name?.toLowerCase() ?? 'part'} against your selected components using the listed part specifications.
                           </p>
                         </div>
                       </div>
@@ -279,7 +279,7 @@ export default function ComponentDetailPage() {
                   <li>Radiator clearance warning when case support is not listed</li>
                 </ul>
                 <p className="part-detail__fine">
-                  Not checked because the demo data does not list them: GPU length, air-cooler height, case fan support, and exact component power draw. Always verify physical clearances and PSU requirements for real purchases.
+                  Not checked: GPU length, air-cooler height, case fan support, and exact component power draw. Always verify physical clearances and PSU requirements before purchasing.
                 </p>
               </section>
             </div>

@@ -2,8 +2,9 @@ import http from 'node:http'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { resolveApiRoute } from './routes/agentRoutes.js'
+import { resolveApiRoute } from './routes/apiRoutes.js'
 import { applyCors, HttpError, sendJson } from './middleware/http.js'
+import { createFileStore, resolveDataDir } from './store/fileStore.js'
 
 const DEFAULT_DIST_DIR = fileURLToPath(new URL('../../client/dist', import.meta.url))
 
@@ -111,6 +112,8 @@ function serveStatic(req, res, distDir) {
 }
 
 export function createForgeServer({ distDir = DEFAULT_DIST_DIR, env = process.env } = {}) {
+  const store = createFileStore(resolveDataDir(env))
+  const context = { env, store }
   return http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url || '/', 'http://localhost')
@@ -138,7 +141,7 @@ export function createForgeServer({ distDir = DEFAULT_DIST_DIR, env = process.en
           )
           return
         }
-        await match.handler(req, res)
+        await match.handler(req, res, context)
         return
       }
 
@@ -151,6 +154,7 @@ export function createForgeServer({ distDir = DEFAULT_DIST_DIR, env = process.en
           error: {
             code: isHttpError ? error.code : 'internal_error',
             message: isHttpError ? error.message : 'Something went wrong on the FORGE server.',
+            ...(isHttpError && error.fields ? { fields: error.fields } : {}),
           },
         })
       } else {

@@ -16,8 +16,8 @@ const DEFAULT_STARTERS = [
 
 const MODE_COPY = {
   ai: { label: 'AI connected', note: 'AI replies can be inaccurate. Verify hardware details before buying.' },
-  local: { label: 'Local guide', note: 'Local guide. Answers come from live FORGE demo data and build rules, not a language model.' },
-  offline: { label: 'API offline', note: 'The assistant API is unreachable. Run the FORGE server (npm run dev) to use the guide.' },
+  local: { label: 'Local guide', note: 'Local guide. Answers come from the live FORGE catalog and build rules, not a language model.' },
+  offline: { label: 'API offline', note: 'The assistant service is unreachable right now. Check your connection and try again.' },
   checking: { label: 'Connecting…', note: 'Checking assistant status.' },
 }
 
@@ -187,7 +187,7 @@ export default function AIAgentWidget() {
             <h3>How can I help with your next PC?</h3>
             <p>
               I read the current FORGE page and your saved build, so I can review compatibility,
-              search the demo catalog, suggest budget plans, and explain game targets.
+              search the component catalog, suggest budget plans, and explain game targets.
             </p>
             <div className="agent-welcome__starters">
               {starters.map((question) => (

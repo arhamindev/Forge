@@ -11,27 +11,27 @@ const steps = [
   },
   {
     title: 'Pick your components',
-    description: 'Browse eight demo categories with search, filters, and sorting, then add parts to your build or cart, or load a complete plan.',
+    description: 'Browse eight component categories with search, filters, and sorting, then add parts to your build or cart, or load a complete plan.',
     icon: Cpu,
-    note: '80 fictional demo parts with clearly marked sample artwork.',
+    note: '80 parts across processors, graphics, motherboards, memory, storage, power supplies, cases, and coolers.',
   },
   {
     title: 'Check compatibility',
     description: 'FORGE checks CPU and motherboard sockets, cooler mounting, case form factor support, memory generation, and radiator warnings as you build.',
     icon: CheckCircle2,
-    note: 'Checks use explicit demo specs. GPU length, cooler height, and power draw are disclosed as not calculated.',
+    note: 'Checks cover socket, mounting, form factor, memory generation, and radiator clearance. GPU length, cooler height, and power draw are not calculated.',
   },
   {
     title: 'Understand fit',
-    description: 'Compare your build’s demo metrics against illustrative game and software planning targets by minimum and recommended tier.',
+    description: 'Compare your build’s estimated scores against game and software planning targets by minimum and recommended tier.',
     icon: Gauge,
-    note: 'Suitability is an estimate from demo metrics, not benchmark or frame-rate data.',
+    note: 'Suitability is an estimate from spec-based scores, not benchmark or frame-rate data.',
   },
   {
     title: 'Review and iterate',
-    description: 'See your estimated demo total, save your build in this browser, compare budget strategies, and load plans back into the Builder.',
+    description: 'See your estimated total, save your build in this browser, compare budget strategies, and load plans back into the Builder.',
     icon: ClipboardList,
-    note: 'Builds auto-save locally. Nothing is purchased and prices are fictional.',
+    note: 'Builds auto-save locally in your browser.',
   },
 ]
 
@@ -48,7 +48,7 @@ export default function HowItWorks() {
         </header>
 
         <p className="how-it-works__status">
-          <span aria-hidden="true" /> The PC Builder, Budget finder, and compatibility checks are live using FORGE&apos;s fictional demo catalog.
+          <span aria-hidden="true" /> The PC Builder, Budget finder, and compatibility checks all run on the same FORGE catalog and build rules.
         </p>
 
         <ol className="how-steps">

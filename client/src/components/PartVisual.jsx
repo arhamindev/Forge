@@ -9,7 +9,7 @@ export default function PartVisual({ product, size = 'md' }) {
     <div
       className={`parts-art parts-art--${size}`}
       role="img"
-      aria-label={`Illustrative placeholder artwork for ${product.name}; product photo not supplied`}
+      aria-label={`Product illustration for ${product.name}`}
     >
       <span className="parts-art__ring" aria-hidden="true" />
       <span className="parts-art__chip" aria-hidden="true"><Icon size={42} strokeWidth={1.25} /></span>

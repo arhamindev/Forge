@@ -92,9 +92,9 @@ export default function BudgetPage() {
     if (!Number.isFinite(numericBudget) || numericBudget <= 0) {
       budgetError = 'Enter a valid budget amount in USD.'
     } else if (numericBudget < 300) {
-      budgetError = 'Enter a budget of at least $300 to generate a complete demo plan.'
+      budgetError = 'Enter a budget of at least $300 to generate a complete plan.'
     } else if (numericBudget > 20000) {
-      budgetError = 'For this demo catalog, enter a budget of $20,000 or less.'
+      budgetError = 'Enter a budget of $20,000 or less.'
     }
   }
 
@@ -180,11 +180,11 @@ export default function BudgetPage() {
         eyebrow="Budget finder"
         title="A clear plan for every"
         accent="budget."
-        description="Enter your own budget and choose a specific workload. FORGE builds complete, compatibility-checked plans from the demo catalog and updates them live as you adjust either choice."
+        description="Enter your own budget and choose a specific workload. FORGE builds complete, compatibility-checked plans from the catalog and updates them live as you adjust either choice."
         meta={(
           <>
             <strong>Compatible plans, explained live</strong>
-            Uses explicit demo specs and demo prices. Not a live retail quote.
+            Estimated prices from the FORGE catalog. Confirm final pricing before purchase.
           </>
         )}
       />
@@ -224,7 +224,7 @@ export default function BudgetPage() {
                 </div>
               </div>
               <p className="budget-form__hint">
-                {minimumBudget ? `Complete compatible demo builds start at about ${formatUSD(minimumBudget)}. Presets only fill the budget field.` : 'Complete compatible plans are generated from the demo catalog.'}
+                {minimumBudget ? `Complete compatible plans start at about ${formatUSD(minimumBudget)}. Presets only fill the budget field.` : 'Complete compatible plans are generated from the catalog.'}
               </p>
             </div>
 
@@ -300,7 +300,7 @@ export default function BudgetPage() {
               <div className="budget-intro__card">
                 <Info size={20} aria-hidden="true" />
                 <h2>Honest limits</h2>
-                <p>Checks cover CPU socket, cooler mounting, motherboard form factor, memory generation, and radiator warnings from the demo specs.</p>
+                <p>Checks cover CPU socket, cooler mounting, motherboard form factor, memory generation, and radiator clearance.</p>
               </div>
             </section>
           )}
@@ -347,8 +347,8 @@ export default function BudgetPage() {
                   <div className="budget-results__note panel">
                     <Info size={16} aria-hidden="true" />
                     <p>
-                      These are planning suggestions generated from fictional demo parts and prices. They are compatibility-checked against the
-                      demo specs but are not verified retail builds, benchmarks, or live quotes. Confirm real part dimensions, power needs, and prices before buying.
+                      These are planning suggestions generated from FORGE catalog parts and prices. They are compatibility-checked
+                      but are not verified retail builds, benchmarks, or quotes. Confirm final part dimensions, power needs, and prices before purchasing.
                     </p>
                   </div>
                 </>
@@ -362,7 +362,7 @@ export default function BudgetPage() {
         open={Boolean(pendingBuild)}
         title="Replace your current build?"
         description={pendingBuild
-          ? `This replaces the ${selectedParts.length} ${selectedParts.length === 1 ? 'part' : 'parts'} in your current saved build with “${pendingBuild.name}” for ${activeUseCase?.label ?? 'your selected workload'} (${formatUSD(pendingBuild.total)} demo total) and opens it in the PC Builder.`
+          ? `This replaces the ${selectedParts.length} ${selectedParts.length === 1 ? 'part' : 'parts'} in your current saved build with “${pendingBuild.name}” for ${activeUseCase?.label ?? 'your selected workload'} (${formatUSD(pendingBuild.total)} estimated total) and opens it in the PC Builder.`
           : ''}
         confirmLabel="Replace build"
         cancelLabel="Keep my build"

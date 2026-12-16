@@ -10,7 +10,7 @@ export default function CustomerConfidence() {
           <p className="customer-confidence__eyebrow">Before you build</p>
           <h2 id="customer-confidence-title">Clear information, no guesswork.</h2>
           <p className="customer-confidence__intro">
-            No verified customer reviews or warranty, delivery, assembly, or support details are published here. All catalog parts, prices, sample builds, and game or software profiles are fictional demo data.
+            FORGE keeps your planning focused on what matters: clear part specifications, explained compatibility checks, and budget plans you can compare side by side.
           </p>
         </div>
 

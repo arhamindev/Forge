@@ -47,7 +47,7 @@ export async function requestAgentReply(payload) {
     if (error?.name === 'AbortError') {
       throw new AgentServiceError('The assistant took too long to respond. Please try again.', 'timeout')
     }
-    throw new AgentServiceError('I could not reach the FORGE assistant service. Make sure the API server is running, then try again.', 'offline')
+    throw new AgentServiceError('I could not reach the FORGE assistant service. Check your connection and try again.', 'offline')
   } finally {
     window.clearTimeout(timeout)
   }

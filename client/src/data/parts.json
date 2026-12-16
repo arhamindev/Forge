@@ -5,9 +5,8 @@
     "mark": "CPU",
     "name": "Ember 4-Core 4100",
     "price": "$79",
-    "specs": "4 cores / 8 threads / up to 4.0 GHz / AM5 demo socket",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "4 cores / 8 threads / up to 4.0 GHz / AM5 socket",
+    "manufacturer": "Forge"
   },
   {
     "id": "cpu-02",
@@ -15,9 +14,8 @@
     "mark": "CPU",
     "name": "Ember 6-Core 6200",
     "price": "$129",
-    "specs": "6 cores / 12 threads / up to 4.1 GHz / AM5 demo socket",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "6 cores / 12 threads / up to 4.1 GHz / AM5 socket",
+    "manufacturer": "Northstar"
   },
   {
     "id": "cpu-03",
@@ -25,9 +23,8 @@
     "mark": "CPU",
     "name": "Ember 8-Core 8300",
     "price": "$189",
-    "specs": "8 cores / 16 threads / up to 4.1 GHz / AM5 demo socket",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "8 cores / 16 threads / up to 4.1 GHz / AM5 socket",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "cpu-04",
@@ -35,9 +32,8 @@
     "mark": "CPU",
     "name": "Ember 10-Core 10400",
     "price": "$239",
-    "specs": "10 cores / 20 threads / up to 4.2 GHz / AM5 demo socket",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "10 cores / 20 threads / up to 4.2 GHz / AM5 socket",
+    "manufacturer": "Forge"
   },
   {
     "id": "cpu-05",
@@ -45,9 +41,8 @@
     "mark": "CPU",
     "name": "Ember 12-Core 12600",
     "price": "$299",
-    "specs": "12 cores / 24 threads / up to 4.3 GHz / AM5 demo socket",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "12 cores / 24 threads / up to 4.3 GHz / AM5 socket",
+    "manufacturer": "Northstar"
   },
   {
     "id": "cpu-06",
@@ -55,9 +50,8 @@
     "mark": "CPU",
     "name": "Ember 14-Core 14800",
     "price": "$359",
-    "specs": "14 cores / 28 threads / up to 4.3 GHz / AM5 demo socket",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "14 cores / 28 threads / up to 4.3 GHz / AM5 socket",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "cpu-07",
@@ -65,9 +59,8 @@
     "mark": "CPU",
     "name": "Ember 16-Core 16600",
     "price": "$419",
-    "specs": "16 cores / 32 threads / up to 4.4 GHz / AM5 demo socket",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "16 cores / 32 threads / up to 4.4 GHz / AM5 socket",
+    "manufacturer": "Forge"
   },
   {
     "id": "cpu-08",
@@ -75,9 +68,8 @@
     "mark": "CPU",
     "name": "Ember 18-Core 18800",
     "price": "$489",
-    "specs": "18 cores / 36 threads / up to 4.5 GHz / AM5 demo socket",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "18 cores / 36 threads / up to 4.5 GHz / AM5 socket",
+    "manufacturer": "Northstar"
   },
   {
     "id": "cpu-09",
@@ -85,9 +77,8 @@
     "mark": "CPU",
     "name": "Ember 20-Core 20400",
     "price": "$559",
-    "specs": "20 cores / 40 threads / up to 4.6 GHz / AM5 demo socket",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "20 cores / 40 threads / up to 4.6 GHz / AM5 socket",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "cpu-10",
@@ -95,9 +86,8 @@
     "mark": "CPU",
     "name": "Ember 24-Core 24800",
     "price": "$679",
-    "specs": "24 cores / 48 threads / up to 4.6 GHz / AM5 demo socket",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "24 cores / 48 threads / up to 4.6 GHz / AM5 socket",
+    "manufacturer": "Forge"
   },
   {
     "id": "gpu-01",
@@ -105,9 +95,8 @@
     "mark": "GPU",
     "name": "Astra 6 GB G610",
     "price": "$179",
-    "specs": "6 GB demo VRAM / dual-fan cooler / 1080p demo tier",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "6 GB VRAM / dual-fan cooler / 1080p tier",
+    "manufacturer": "Forge"
   },
   {
     "id": "gpu-02",
@@ -115,9 +104,8 @@
     "mark": "GPU",
     "name": "Astra 8 GB G820",
     "price": "$249",
-    "specs": "8 GB demo VRAM / dual-fan cooler / 1080p demo tier",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "8 GB VRAM / dual-fan cooler / 1080p tier",
+    "manufacturer": "Northstar"
   },
   {
     "id": "gpu-03",
@@ -125,9 +113,8 @@
     "mark": "GPU",
     "name": "Astra 10 GB G1030",
     "price": "$319",
-    "specs": "10 GB demo VRAM / dual-fan cooler / 1440p demo tier",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "10 GB VRAM / dual-fan cooler / 1440p tier",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "gpu-04",
@@ -135,9 +122,8 @@
     "mark": "GPU",
     "name": "Astra 12 GB G1240",
     "price": "$399",
-    "specs": "12 GB demo VRAM / triple-fan cooler / 1440p demo tier",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "12 GB VRAM / triple-fan cooler / 1440p tier",
+    "manufacturer": "Forge"
   },
   {
     "id": "gpu-05",
@@ -145,9 +131,8 @@
     "mark": "GPU",
     "name": "Astra 14 GB G1450",
     "price": "$479",
-    "specs": "14 GB demo VRAM / triple-fan cooler / 1440p demo tier",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "14 GB VRAM / triple-fan cooler / 1440p tier",
+    "manufacturer": "Northstar"
   },
   {
     "id": "gpu-06",
@@ -155,9 +140,8 @@
     "mark": "GPU",
     "name": "Astra 16 GB G1660",
     "price": "$579",
-    "specs": "16 GB demo VRAM / triple-fan cooler / 1440p demo tier",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "16 GB VRAM / triple-fan cooler / 1440p tier",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "gpu-07",
@@ -165,9 +149,8 @@
     "mark": "GPU",
     "name": "Astra 18 GB G1880",
     "price": "$689",
-    "specs": "18 GB demo VRAM / triple-fan cooler / 4K demo tier",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "18 GB VRAM / triple-fan cooler / 4K tier",
+    "manufacturer": "Forge"
   },
   {
     "id": "gpu-08",
@@ -175,9 +158,8 @@
     "mark": "GPU",
     "name": "Astra 20 GB G2010",
     "price": "$799",
-    "specs": "20 GB demo VRAM / triple-fan cooler / 4K demo tier",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "20 GB VRAM / triple-fan cooler / 4K tier",
+    "manufacturer": "Northstar"
   },
   {
     "id": "gpu-09",
@@ -185,9 +167,8 @@
     "mark": "GPU",
     "name": "Astra 24 GB G2440",
     "price": "$999",
-    "specs": "24 GB demo VRAM / triple-fan cooler / 4K demo tier",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "24 GB VRAM / triple-fan cooler / 4K tier",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "gpu-10",
@@ -195,9 +176,8 @@
     "mark": "GPU",
     "name": "Astra 32 GB G3280",
     "price": "$1,299",
-    "specs": "32 GB demo VRAM / triple-fan cooler / 4K demo tier",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "32 GB VRAM / triple-fan cooler / 4K tier",
+    "manufacturer": "Forge"
   },
   {
     "id": "motherboard-01",
@@ -205,9 +185,8 @@
     "mark": "MB",
     "name": "Pioneer A620M",
     "price": "$89",
-    "specs": "Micro-ATX / AM5 demo socket / 2 DIMM slots",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "Micro-ATX / AM5 socket / 2 DIMM slots",
+    "manufacturer": "Forge"
   },
   {
     "id": "motherboard-02",
@@ -215,9 +194,8 @@
     "mark": "MB",
     "name": "Pioneer B650M",
     "price": "$119",
-    "specs": "Micro-ATX / AM5 demo socket / 4 DIMM slots",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "Micro-ATX / AM5 socket / 4 DIMM slots",
+    "manufacturer": "Northstar"
   },
   {
     "id": "motherboard-03",
@@ -225,9 +203,8 @@
     "mark": "MB",
     "name": "Pioneer B650 ATX",
     "price": "$149",
-    "specs": "ATX / AM5 demo socket / 4 DIMM slots",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "ATX / AM5 socket / 4 DIMM slots",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "motherboard-04",
@@ -235,9 +212,8 @@
     "mark": "MB",
     "name": "Pioneer B750M",
     "price": "$169",
-    "specs": "Micro-ATX / AM5 demo socket / PCIe 5 demo slot",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "Micro-ATX / AM5 socket / PCIe 5 slot",
+    "manufacturer": "Forge"
   },
   {
     "id": "motherboard-05",
@@ -245,9 +221,8 @@
     "mark": "MB",
     "name": "Pioneer B750 ATX",
     "price": "$199",
-    "specs": "ATX / AM5 demo socket / PCIe 5 demo slot",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "ATX / AM5 socket / PCIe 5 slot",
+    "manufacturer": "Northstar"
   },
   {
     "id": "motherboard-06",
@@ -255,9 +230,8 @@
     "mark": "MB",
     "name": "Pioneer X870M",
     "price": "$239",
-    "specs": "Micro-ATX / AM5 demo socket / dual M.2 slots",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "Micro-ATX / AM5 socket / dual M.2 slots",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "motherboard-07",
@@ -265,9 +239,8 @@
     "mark": "MB",
     "name": "Pioneer X870 ATX",
     "price": "$279",
-    "specs": "ATX / AM5 demo socket / three M.2 slots",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "ATX / AM5 socket / three M.2 slots",
+    "manufacturer": "Forge"
   },
   {
     "id": "motherboard-08",
@@ -275,9 +248,8 @@
     "mark": "MB",
     "name": "Pioneer X870E Creator",
     "price": "$349",
-    "specs": "E-ATX / AM5 demo socket / four M.2 slots",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "E-ATX / AM5 socket / four M.2 slots",
+    "manufacturer": "Northstar"
   },
   {
     "id": "motherboard-09",
@@ -285,9 +257,8 @@
     "mark": "MB",
     "name": "Pioneer Z790M",
     "price": "$189",
-    "specs": "Micro-ATX / LGA demo socket / 4 DIMM slots",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "Micro-ATX / LGA socket / 4 DIMM slots",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "motherboard-10",
@@ -295,9 +266,8 @@
     "mark": "MB",
     "name": "Pioneer Z890 ATX",
     "price": "$299",
-    "specs": "ATX / LGA demo socket / PCIe 5 demo slot",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "ATX / LGA socket / PCIe 5 slot",
+    "manufacturer": "Forge"
   },
   {
     "id": "memory-01",
@@ -305,9 +275,8 @@
     "mark": "RAM",
     "name": "Arc 16 GB DDR5-5200",
     "price": "$49",
-    "specs": "16 GB kit / 2 x 8 GB / DDR5-5200 demo",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "16 GB kit / 2 x 8 GB / DDR5-5200",
+    "manufacturer": "Forge"
   },
   {
     "id": "memory-02",
@@ -315,9 +284,8 @@
     "mark": "RAM",
     "name": "Arc 16 GB DDR5-6000",
     "price": "$55",
-    "specs": "16 GB kit / 2 x 8 GB / DDR5-6000 demo",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "16 GB kit / 2 x 8 GB / DDR5-6000",
+    "manufacturer": "Northstar"
   },
   {
     "id": "memory-03",
@@ -325,9 +293,8 @@
     "mark": "RAM",
     "name": "Arc 32 GB DDR5-5200",
     "price": "$79",
-    "specs": "32 GB kit / 2 x 16 GB / DDR5-5200 demo",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "32 GB kit / 2 x 16 GB / DDR5-5200",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "memory-04",
@@ -335,9 +302,8 @@
     "mark": "RAM",
     "name": "Arc 32 GB DDR5-6000",
     "price": "$89",
-    "specs": "32 GB kit / 2 x 16 GB / DDR5-6000 demo",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "32 GB kit / 2 x 16 GB / DDR5-6000",
+    "manufacturer": "Forge"
   },
   {
     "id": "memory-05",
@@ -345,9 +311,8 @@
     "mark": "RAM",
     "name": "Arc 32 GB DDR5-6400",
     "price": "$99",
-    "specs": "32 GB kit / 2 x 16 GB / DDR5-6400 demo",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "32 GB kit / 2 x 16 GB / DDR5-6400",
+    "manufacturer": "Northstar"
   },
   {
     "id": "memory-06",
@@ -355,9 +320,8 @@
     "mark": "RAM",
     "name": "Arc 48 GB DDR5-6000",
     "price": "$119",
-    "specs": "48 GB kit / 2 x 24 GB / DDR5-6000 demo",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "48 GB kit / 2 x 24 GB / DDR5-6000",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "memory-07",
@@ -365,9 +329,8 @@
     "mark": "RAM",
     "name": "Arc 64 GB DDR5-5600",
     "price": "$149",
-    "specs": "64 GB kit / 2 x 32 GB / DDR5-5600 demo",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "64 GB kit / 2 x 32 GB / DDR5-5600",
+    "manufacturer": "Forge"
   },
   {
     "id": "memory-08",
@@ -375,9 +338,8 @@
     "mark": "RAM",
     "name": "Arc 64 GB DDR5-6400",
     "price": "$169",
-    "specs": "64 GB kit / 2 x 32 GB / DDR5-6400 demo",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "64 GB kit / 2 x 32 GB / DDR5-6400",
+    "manufacturer": "Northstar"
   },
   {
     "id": "memory-09",
@@ -385,9 +347,8 @@
     "mark": "RAM",
     "name": "Arc 96 GB DDR5-6000",
     "price": "$229",
-    "specs": "96 GB kit / 2 x 48 GB / DDR5-6000 demo",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "96 GB kit / 2 x 48 GB / DDR5-6000",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "memory-10",
@@ -395,9 +356,8 @@
     "mark": "RAM",
     "name": "Arc 128 GB DDR5-5600",
     "price": "$299",
-    "specs": "128 GB kit / 4 x 32 GB / DDR5-5600 demo",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "128 GB kit / 4 x 32 GB / DDR5-5600",
+    "manufacturer": "Forge"
   },
   {
     "id": "storage-01",
@@ -405,9 +365,8 @@
     "mark": "SSD",
     "name": "Swift 512 GB NVMe",
     "price": "$39",
-    "specs": "512 GB / PCIe 4 demo / up to 3,500 MB/s",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "512 GB / PCIe 4 / up to 3,500 MB/s",
+    "manufacturer": "Forge"
   },
   {
     "id": "storage-02",
@@ -415,9 +374,8 @@
     "mark": "SSD",
     "name": "Swift 1 TB NVMe",
     "price": "$59",
-    "specs": "1 TB / PCIe 4 demo / up to 5,000 MB/s",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "1 TB / PCIe 4 / up to 5,000 MB/s",
+    "manufacturer": "Northstar"
   },
   {
     "id": "storage-03",
@@ -425,9 +383,8 @@
     "mark": "SSD",
     "name": "Swift 2 TB NVMe",
     "price": "$99",
-    "specs": "2 TB / PCIe 4 demo / up to 5,000 MB/s",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "2 TB / PCIe 4 / up to 5,000 MB/s",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "storage-04",
@@ -435,9 +392,8 @@
     "mark": "SSD",
     "name": "Swift 4 TB NVMe",
     "price": "$189",
-    "specs": "4 TB / PCIe 4 demo / up to 5,000 MB/s",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "4 TB / PCIe 4 / up to 5,000 MB/s",
+    "manufacturer": "Forge"
   },
   {
     "id": "storage-05",
@@ -445,9 +401,8 @@
     "mark": "SSD",
     "name": "Pulse 1 TB NVMe Plus",
     "price": "$79",
-    "specs": "1 TB / PCIe 5 demo / up to 9,000 MB/s",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "1 TB / PCIe 5 / up to 9,000 MB/s",
+    "manufacturer": "Northstar"
   },
   {
     "id": "storage-06",
@@ -455,9 +410,8 @@
     "mark": "SSD",
     "name": "Pulse 2 TB NVMe Plus",
     "price": "$139",
-    "specs": "2 TB / PCIe 5 demo / up to 10,000 MB/s",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "2 TB / PCIe 5 / up to 10,000 MB/s",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "storage-07",
@@ -465,9 +419,8 @@
     "mark": "SSD",
     "name": "Pulse 4 TB NVMe Plus",
     "price": "$269",
-    "specs": "4 TB / PCIe 5 demo / up to 10,000 MB/s",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "4 TB / PCIe 5 / up to 10,000 MB/s",
+    "manufacturer": "Forge"
   },
   {
     "id": "storage-08",
@@ -475,9 +428,8 @@
     "mark": "SSD",
     "name": "Archive 2 TB SATA",
     "price": "$69",
-    "specs": "2 TB / 2.5-inch SATA demo / up to 550 MB/s",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "2 TB / 2.5-inch SATA / up to 550 MB/s",
+    "manufacturer": "Northstar"
   },
   {
     "id": "storage-09",
@@ -485,9 +437,8 @@
     "mark": "SSD",
     "name": "Archive 4 TB SATA",
     "price": "$119",
-    "specs": "4 TB / 2.5-inch SATA demo / up to 550 MB/s",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "4 TB / 2.5-inch SATA / up to 550 MB/s",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "storage-10",
@@ -495,9 +446,8 @@
     "mark": "SSD",
     "name": "Archive 8 TB HDD",
     "price": "$149",
-    "specs": "8 TB / 3.5-inch SATA demo / 7,200 RPM",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "8 TB / 3.5-inch SATA / 7,200 RPM",
+    "manufacturer": "Forge"
   },
   {
     "id": "psu-01",
@@ -505,9 +455,8 @@
     "mark": "PSU",
     "name": "Current 550 Bronze",
     "price": "$49",
-    "specs": "550 W / 80 Plus Bronze demo / ATX",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "550 W / 80 Plus Bronze / ATX",
+    "manufacturer": "Forge"
   },
   {
     "id": "psu-02",
@@ -515,9 +464,8 @@
     "mark": "PSU",
     "name": "Current 650 Bronze",
     "price": "$59",
-    "specs": "650 W / 80 Plus Bronze demo / ATX",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "650 W / 80 Plus Bronze / ATX",
+    "manufacturer": "Northstar"
   },
   {
     "id": "psu-03",
@@ -525,9 +473,8 @@
     "mark": "PSU",
     "name": "Current 650 Gold",
     "price": "$79",
-    "specs": "650 W / 80 Plus Gold demo / ATX",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "650 W / 80 Plus Gold / ATX",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "psu-04",
@@ -535,9 +482,8 @@
     "mark": "PSU",
     "name": "Current 750 Gold",
     "price": "$89",
-    "specs": "750 W / 80 Plus Gold demo / ATX",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "750 W / 80 Plus Gold / ATX",
+    "manufacturer": "Forge"
   },
   {
     "id": "psu-05",
@@ -545,9 +491,8 @@
     "mark": "PSU",
     "name": "Current 850 Gold",
     "price": "$109",
-    "specs": "850 W / 80 Plus Gold demo / ATX",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "850 W / 80 Plus Gold / ATX",
+    "manufacturer": "Northstar"
   },
   {
     "id": "psu-06",
@@ -555,9 +500,8 @@
     "mark": "PSU",
     "name": "Current 850 Platinum",
     "price": "$139",
-    "specs": "850 W / 80 Plus Platinum demo / ATX",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "850 W / 80 Plus Platinum / ATX",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "psu-07",
@@ -565,9 +509,8 @@
     "mark": "PSU",
     "name": "Current 1000 Gold",
     "price": "$159",
-    "specs": "1,000 W / 80 Plus Gold demo / ATX",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "1,000 W / 80 Plus Gold / ATX",
+    "manufacturer": "Forge"
   },
   {
     "id": "psu-08",
@@ -575,9 +518,8 @@
     "mark": "PSU",
     "name": "Current 1000 Platinum",
     "price": "$199",
-    "specs": "1,000 W / 80 Plus Platinum demo / ATX",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "1,000 W / 80 Plus Platinum / ATX",
+    "manufacturer": "Northstar"
   },
   {
     "id": "psu-09",
@@ -585,9 +527,8 @@
     "mark": "PSU",
     "name": "Current 1200 Platinum",
     "price": "$249",
-    "specs": "1,200 W / 80 Plus Platinum demo / ATX",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "1,200 W / 80 Plus Platinum / ATX",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "psu-10",
@@ -595,9 +536,8 @@
     "mark": "PSU",
     "name": "Current 1600 Platinum",
     "price": "$349",
-    "specs": "1,600 W / 80 Plus Platinum demo / ATX",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "1,600 W / 80 Plus Platinum / ATX",
+    "manufacturer": "Forge"
   },
   {
     "id": "case-01",
@@ -605,9 +545,8 @@
     "mark": "CASE",
     "name": "Frame Mini Air",
     "price": "$49",
-    "specs": "Micro-ATX mini tower / mesh front / 2 demo fans",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "Micro-ATX mini tower / mesh front / 2 fans",
+    "manufacturer": "Forge"
   },
   {
     "id": "case-02",
@@ -615,9 +554,8 @@
     "mark": "CASE",
     "name": "Frame Compact Air",
     "price": "$59",
-    "specs": "Micro-ATX tower / mesh front / 3 demo fans",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "Micro-ATX tower / mesh front / 3 fans",
+    "manufacturer": "Northstar"
   },
   {
     "id": "case-03",
@@ -625,9 +563,8 @@
     "mark": "CASE",
     "name": "Frame Mid Air",
     "price": "$69",
-    "specs": "ATX mid tower / mesh front / 3 demo fans",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "ATX mid tower / mesh front / 3 fans",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "case-04",
@@ -635,9 +572,8 @@
     "mark": "CASE",
     "name": "Frame Mid Glass",
     "price": "$79",
-    "specs": "ATX mid tower / tempered glass / 3 demo fans",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "ATX mid tower / tempered glass / 3 fans",
+    "manufacturer": "Forge"
   },
   {
     "id": "case-05",
@@ -645,9 +581,8 @@
     "mark": "CASE",
     "name": "Frame Panorama",
     "price": "$99",
-    "specs": "ATX mid tower / panoramic glass / 4 demo fans",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "ATX mid tower / panoramic glass / 4 fans",
+    "manufacturer": "Northstar"
   },
   {
     "id": "case-06",
@@ -655,9 +590,8 @@
     "mark": "CASE",
     "name": "Frame Flow XL",
     "price": "$119",
-    "specs": "E-ATX tower / mesh front / 4 demo fans",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "E-ATX tower / mesh front / 4 fans",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "case-07",
@@ -665,9 +599,8 @@
     "mark": "CASE",
     "name": "Frame Quiet Mid",
     "price": "$89",
-    "specs": "ATX mid tower / sound-dampened panels / 2 demo fans",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "ATX mid tower / sound-dampened panels / 2 fans",
+    "manufacturer": "Forge"
   },
   {
     "id": "case-08",
@@ -675,9 +608,8 @@
     "mark": "CASE",
     "name": "Frame Cube Mini",
     "price": "$99",
-    "specs": "Mini-ITX cube / ventilated sides / 2 demo fans",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "Mini-ITX cube / ventilated sides / 2 fans",
+    "manufacturer": "Northstar"
   },
   {
     "id": "case-09",
@@ -685,9 +617,8 @@
     "mark": "CASE",
     "name": "Frame Studio XL",
     "price": "$149",
-    "specs": "E-ATX full tower / 420 mm radiator support demo",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "E-ATX full tower / 420 mm radiator support",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "case-10",
@@ -695,9 +626,8 @@
     "mark": "CASE",
     "name": "Frame Open Bench",
     "price": "$129",
-    "specs": "Open-frame test bench / ATX support demo",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "Open-frame test bench / ATX support",
+    "manufacturer": "Forge"
   },
   {
     "id": "cooler-01",
@@ -705,9 +635,8 @@
     "mark": "COOLER",
     "name": "Breeze Slim 90",
     "price": "$29",
-    "specs": "Low-profile air cooler / 92 mm demo fan / AM5 demo mounting",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "Low-profile air cooler / 92 mm fan / AM5 mounting",
+    "manufacturer": "Forge"
   },
   {
     "id": "cooler-02",
@@ -715,9 +644,8 @@
     "mark": "COOLER",
     "name": "Breeze Slim 120",
     "price": "$39",
-    "specs": "Single-tower air cooler / 120 mm demo fan / AM5 demo mounting",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "Single-tower air cooler / 120 mm fan / AM5 mounting",
+    "manufacturer": "Northstar"
   },
   {
     "id": "cooler-03",
@@ -725,9 +653,8 @@
     "mark": "COOLER",
     "name": "Breeze Dual 140",
     "price": "$59",
-    "specs": "Dual-fan air cooler / 140 mm demo fans / AM5 & LGA demo mounting",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "Dual-fan air cooler / 140 mm fans / AM5 & LGA mounting",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "cooler-04",
@@ -735,9 +662,8 @@
     "mark": "COOLER",
     "name": "Northwind Air 120",
     "price": "$49",
-    "specs": "Single-tower air cooler / 120 mm demo fan / AM5 demo mounting",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "Single-tower air cooler / 120 mm fan / AM5 mounting",
+    "manufacturer": "Forge"
   },
   {
     "id": "cooler-05",
@@ -745,9 +671,8 @@
     "mark": "COOLER",
     "name": "Northwind Air 160",
     "price": "$69",
-    "specs": "Dual-tower air cooler / 120 mm demo fans / AM5 & LGA demo mounting",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "Dual-tower air cooler / 120 mm fans / AM5 & LGA mounting",
+    "manufacturer": "Northstar"
   },
   {
     "id": "cooler-06",
@@ -755,9 +680,8 @@
     "mark": "COOLER",
     "name": "Cascade 240 AIO",
     "price": "$89",
-    "specs": "All-in-one liquid cooler / 240 mm demo radiator / AM5 & LGA demo mounting",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "All-in-one liquid cooler / 240 mm radiator / AM5 & LGA mounting",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "cooler-07",
@@ -765,9 +689,8 @@
     "mark": "COOLER",
     "name": "Cascade 360 AIO",
     "price": "$129",
-    "specs": "All-in-one liquid cooler / 360 mm demo radiator / AM5 & LGA demo mounting",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "All-in-one liquid cooler / 360 mm radiator / AM5 & LGA mounting",
+    "manufacturer": "Forge"
   },
   {
     "id": "cooler-08",
@@ -775,9 +698,8 @@
     "mark": "COOLER",
     "name": "Signal Frost 120",
     "price": "$59",
-    "specs": "Single-fan liquid cooler / 120 mm demo radiator / LGA demo mounting",
-    "manufacturer": "Northstar Demo",
-    "demo": true
+    "specs": "Single-fan liquid cooler / 120 mm radiator / LGA mounting",
+    "manufacturer": "Northstar"
   },
   {
     "id": "cooler-09",
@@ -785,9 +707,8 @@
     "mark": "COOLER",
     "name": "Signal Frost 280 AIO",
     "price": "$109",
-    "specs": "All-in-one liquid cooler / 280 mm demo radiator / AM5 & LGA demo mounting",
-    "manufacturer": "Signal Works",
-    "demo": true
+    "specs": "All-in-one liquid cooler / 280 mm radiator / AM5 & LGA mounting",
+    "manufacturer": "Signal Works"
   },
   {
     "id": "cooler-10",
@@ -795,8 +716,7 @@
     "mark": "COOLER",
     "name": "Signal Frost 360 AIO",
     "price": "$149",
-    "specs": "All-in-one liquid cooler / 360 mm demo radiator / AM5 & LGA demo mounting",
-    "manufacturer": "Forge Sample",
-    "demo": true
+    "specs": "All-in-one liquid cooler / 360 mm radiator / AM5 & LGA mounting",
+    "manufacturer": "Forge"
   }
 ]

@@ -6,7 +6,7 @@ export const SAMPLE_SCENARIOS = [
     use: 'Everyday + study',
     budget: 700,
     useCase: 'general',
-    summary: 'A complete, compatible demo starter for browsing, study, and office work.',
+    summary: 'A complete, compatible starter for browsing, study, and office work.',
     imageKey: 'everyday',
   },
   {
@@ -16,7 +16,7 @@ export const SAMPLE_SCENARIOS = [
     use: 'Gaming + creation',
     budget: 1200,
     useCase: 'gaming',
-    summary: 'A balanced demo configuration for smooth gaming with room to create.',
+    summary: 'A balanced configuration for smooth gaming with room to create.',
     imageKey: 'gaming',
   },
   { id: 'gaming-1800', label: 'High-refresh gaming', budget: 1800, useCase: 'gaming' },

@@ -27,20 +27,6 @@
   position: relative;
 }
 
-.part-card__sample-tag {
-  position: absolute;
-  top: 13px;
-  left: 13px;
-  padding: 6px 8px;
-  border: 1px solid rgba(204, 217, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(5, 6, 11, 0.65);
-  color: var(--color-muted);
-  font: 700 8px/1 var(--font-body);
-  letter-spacing: 0.12em;
-  backdrop-filter: blur(8px);
-}
-
 .part-card__body {
   padding: 19px 19px 18px;
 }
@@ -203,31 +189,69 @@
 }
 
 @media (max-width: 620px) {
-  .part-card__body {
-    padding: 16px;
+  .part-card {
+    border-radius: 13px;
+  }
+
+  .part-card:hover {
+    transform: none;
+  }
+
+  .part-card__body,
+  .part-card--compact .part-card__body {
+    padding: 11px 11px 12px;
   }
 
   .part-card__meta {
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 3px 6px;
+    font-size: 8.5px;
+    line-height: 1.35;
   }
 
-  .part-card h3 {
+  .part-card h3,
+  .part-card--compact h3 {
     min-height: 0;
-    margin-top: 9px;
-    font-size: 18px;
+    margin: 7px 0 4px;
+    font-size: 15px;
+    line-height: 1.24;
+    overflow-wrap: anywhere;
   }
 
   .part-card__spec {
     min-height: 0;
+    font-size: 10.5px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
   }
 
   .part-card__foot {
-    margin-top: 13px;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .part-card__price {
+    gap: 6px;
+    font-size: 8.5px;
   }
 
   .part-card__price strong {
-    font-size: 19px;
+    font-size: 17px;
+  }
+
+  .part-card__actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .part-card__add,
+  .part-card__cart,
+  .part-card--compact .part-card__add,
+  .part-card--compact .part-card__cart {
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 10px;
   }
 }
 

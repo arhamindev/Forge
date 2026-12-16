@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom'
 import UseCaseSlider from '../components/UseCaseSlider.jsx'
 import ReadyMadeBuilds from '../components/ReadyMadeBuilds.jsx'
 import HowItWorks from '../components/HowItWorks.jsx'
-import TrustSection from '../components/TrustSection.jsx'
 import CustomerConfidence from '../components/CustomerConfidence.jsx'
 import {
   HomeBudgetStrip,
@@ -73,7 +72,6 @@ export default function HomePage() {
       <ReadyMadeBuilds />
       <HomeGamesPreview />
       <HowItWorks />
-      <TrustSection />
       <CustomerConfidence />
     </div>
   )

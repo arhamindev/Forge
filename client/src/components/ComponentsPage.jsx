@@ -143,7 +143,7 @@ export default function ComponentsPage() {
         accent="components."
         description={activeMeta
           ? activeMeta.blurb
-          : 'Explore every category of the fictional demo catalog. Search, filter, and sort parts, then add them straight into your compatibility-checked build.'}
+          : 'Explore the FORGE catalog by category. Search, filter, and sort parts, then add them straight into your compatibility-checked build.'}
         actions={(
           <>
             <Link className="btn btn--primary btn--sm" to="/builder">
@@ -154,8 +154,8 @@ export default function ComponentsPage() {
         )}
         meta={(
           <>
-            <strong>{loadState === 'ready' ? `${categoryProducts.length} demo parts` : 'Loading catalog'}</strong>
-            {CATALOG_CATEGORIES.length} categories · Fictional sample data
+            <strong>{loadState === 'ready' ? `${categoryProducts.length} parts` : 'Loading catalog'}</strong>
+            {CATALOG_CATEGORIES.length} categories · Compatibility-checked
           </>
         )}
       />
@@ -242,7 +242,7 @@ export default function ComponentsPage() {
                   <select value={activeManufacturer} onChange={(event) => setManufacturer(event.target.value)}>
                     <option value="all">All manufacturers</option>
                     {manufacturers.map((name) => <option key={name} value={name}>{name}</option>)}
-                    <option value="unspecified">{manufacturers.length ? 'Not listed' : 'Not specified in sample'}</option>
+                    <option value="unspecified">Not listed</option>
                   </select>
                 </label>
                 <label>
@@ -269,10 +269,9 @@ export default function ComponentsPage() {
               <div className="sample-notice">
                 <span className="sample-notice__dot" aria-hidden="true" />
                 <p>
-                  <strong>Demo catalog · {products.length || '80'} fictional sample parts</strong>
+                  <strong>Add parts your way · {products.length || '80'} components</strong>
                   <span>
-                    All product names, maker labels, specifications, and prices are fictional demo data, not real products or live offers.
-                    Artwork is illustrative. “Add to cart” buys a single demo component; “Add to build” saves to your local build and runs FORGE&apos;s compatibility checks in the Builder.
+                    “Add to cart” adds a single component to your cart. “Add to build” saves the part to your local build and runs FORGE&apos;s compatibility checks in the Builder.
                   </span>
                 </p>
               </div>
@@ -281,14 +280,14 @@ export default function ComponentsPage() {
                 <div className="parts-state" role="status">
                   <span className="parts-loader" aria-hidden="true" />
                   <h3>Loading the catalog</h3>
-                  <p>Getting the available demo sample components.</p>
+                  <p>Loading components from the FORGE catalog.</p>
                 </div>
               )}
 
               {loadState === 'error' && (
                 <div className="parts-state parts-state--error panel" role="alert">
                   <h3>We couldn&apos;t load the catalog</h3>
-                  <p>Something went wrong while loading the local demo parts. Please try again.</p>
+                  <p>Something went wrong while loading the catalog. Please try again.</p>
                   <button type="button" className="parts-retry" onClick={loadCatalog}>
                     Try again <ArrowUpRight size={15} aria-hidden="true" />
                   </button>
@@ -301,7 +300,7 @@ export default function ComponentsPage() {
                   <h3>No components found</h3>
                   <p>
                     {categoryProducts.length === 0
-                      ? 'There are no demo parts in this category yet.'
+                      ? 'There are no parts in this category yet.'
                       : 'No parts match your current search and filters. Try a different term or clear the filters.'}
                   </p>
                   {hasAnyFilter && (

@@ -136,9 +136,9 @@ export default function PartPickerModal({ slot, onClose, onSelected }) {
                 </div>
                 <div className="picker__info">
                   <div className="picker__meta">
-                    <span>{manufacturerOf(part) || 'Demo maker'}</span>
+                    <span>{manufacturerOf(part) || 'FORGE'}</span>
                     <span aria-hidden="true">·</span>
-                    <span>Demo sample</span>
+                    <span>{part.category}</span>
                   </div>
                   <h3>{part.name}</h3>
                   <p>{part.specs}</p>
@@ -175,8 +175,8 @@ export default function PartPickerModal({ slot, onClose, onSelected }) {
         </div>
 
         <footer className="picker__foot">
-          <span>{candidates.length} {candidates.length === 1 ? 'part' : 'parts'} in the demo catalog for this slot</span>
-          <span>Checks use demo specs only.</span>
+          <span>{candidates.length} {candidates.length === 1 ? 'part' : 'parts'} available for this slot</span>
+          <span>Compatibility is checked against your current build.</span>
         </footer>
       </div>
     </div>

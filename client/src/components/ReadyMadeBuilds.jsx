@@ -39,7 +39,7 @@ export default function ReadyMadeBuilds() {
             <p className="ready-builds__eyebrow">Ready when you are</p>
             <h2 className="ready-builds__title" id="ready-builds-title">Built to get you started</h2>
             <p className="ready-builds__intro">
-              Explore complete demo configurations generated from the catalog, then load one into the Builder and make it yours.
+              Explore complete configurations generated from the catalog, then load one into the Builder and make it yours.
             </p>
           </div>
           <Link className="ready-builds__all" to="/builds">
@@ -65,7 +65,7 @@ export default function ReadyMadeBuilds() {
                   <div className="ready-build-card__title-row">
                     <h3>{scenario.cardTitle}</h3>
                     <div className="ready-build-card__price">
-                      <span>Demo total</span>
+                      <span>Estimated total</span>
                       <strong>{formatUSD(build.total)}</strong>
                     </div>
                   </div>

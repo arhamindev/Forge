@@ -125,7 +125,7 @@
 
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 16px;
   align-items: start;
 }
@@ -314,6 +314,29 @@
 @media (max-width: 620px) {
   .games-toolbar {
     padding: 11px;
+  }
+
+  .games-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .game-card {
+    padding: 17px;
+    gap: 11px;
+  }
+
+  .game-card h2 {
+    font-size: 21px;
+  }
+
+  .game-card__targets {
+    font-size: 10.5px;
+  }
+
+  .game-card__targets > div {
+    gap: 6px;
+    padding: 7px 10px;
   }
 
   .games-search {

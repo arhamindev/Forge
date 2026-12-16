@@ -1,10 +1,36 @@
 export class HttpError extends Error {
-  constructor(status, code, message) {
+  constructor(status, code, message, fields = null) {
     super(message)
     this.name = 'HttpError'
     this.status = status
     this.code = code
+    this.fields = fields
   }
+}
+
+export function parseCookies(req) {
+  const header = req?.headers?.cookie
+  if (!header || typeof header !== 'string') return {}
+  const cookies = {}
+  for (const part of header.split(';')) {
+    const index = part.indexOf('=')
+    if (index === -1) continue
+    const key = part.slice(0, index).trim()
+    if (!key) continue
+    try {
+      cookies[key] = decodeURIComponent(part.slice(index + 1).trim())
+    } catch {
+      cookies[key] = part.slice(index + 1).trim()
+    }
+  }
+  return cookies
+}
+
+export function serializeCookie(name, value, { maxAgeSeconds, secure = false } = {}) {
+  const parts = [`${name}=${encodeURIComponent(value)}`, 'Path=/', 'HttpOnly', 'SameSite=Lax']
+  if (typeof maxAgeSeconds === 'number') parts.push(`Max-Age=${Math.max(0, Math.floor(maxAgeSeconds))}`)
+  if (secure) parts.push('Secure')
+  return parts.join('; ')
 }
 
 export function sendJson(res, status, payload, extraHeaders = {}) {
@@ -30,8 +56,9 @@ export function applyCors(req, res, env = process.env) {
     ? configured
     : ['http://127.0.0.1:5173', 'http://localhost:5173', 'http://127.0.0.1:4173', 'http://localhost:4173']
   if (!allowed.includes(origin) && !allowed.includes('*')) return false
-  res.setHeader('Access-Control-Allow-Origin', allowed.includes('*') ? '*' : origin)
-  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS')
+  res.setHeader('Access-Control-Allow-Origin', origin)
+  res.setHeader('Access-Control-Allow-Credentials', 'true')
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,OPTIONS')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
   res.setHeader('Vary', 'Origin')
   return true

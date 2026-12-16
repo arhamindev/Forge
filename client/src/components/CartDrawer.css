@@ -82,7 +82,6 @@
 
 .cart-drawer-line,
 .cart-drawer-build,
-.cart-drawer-order,
 .cart-drawer-empty {
   border: 1px solid var(--color-border);
   border-radius: 16px;
@@ -397,92 +396,6 @@
   margin-top: 8px;
 }
 
-.cart-drawer-order {
-  display: grid;
-  gap: 14px;
-  padding: 18px;
-}
-
-.cart-drawer-order__head {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.cart-drawer-order__icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(var(--color-accent-rgb), 0.35);
-  border-radius: 13px;
-  background: rgba(var(--color-accent-rgb), 0.08);
-  color: var(--color-accent);
-}
-
-.cart-drawer-order__head .eyebrow {
-  margin-bottom: 0;
-}
-
-.cart-drawer-order__head h3 {
-  margin: 6px 0 5px;
-  font: 600 21px/1.15 var(--font-display);
-  letter-spacing: -0.04em;
-}
-
-.cart-drawer-order__head p:last-child {
-  margin: 0;
-  color: var(--color-muted);
-  font: 400 11.5px/1.55 var(--font-body);
-}
-
-.cart-drawer-order__head strong {
-  color: var(--color-text);
-}
-
-.cart-drawer-order__items {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: rgba(5, 6, 11, 0.24);
-  list-style: none;
-}
-
-.cart-drawer-order__items li {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-top: 1px solid rgba(204, 217, 255, 0.055);
-  font: 500 11.5px/1.45 var(--font-body);
-}
-
-.cart-drawer-order__items li:first-child {
-  border-top: 0;
-}
-
-.cart-drawer-order__items li span:first-child {
-  color: var(--color-muted);
-}
-
-.cart-drawer-order__items li strong {
-  color: var(--color-text);
-}
-
-.cart-drawer-order__items li > span:last-child {
-  flex: 0 0 auto;
-}
-
-.cart-drawer-order__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .cart-drawer__foot {
   display: grid;
   flex: 0 0 auto;
@@ -620,10 +533,6 @@
 
   .cart-drawer-build {
     padding: 13px;
-  }
-
-  .cart-drawer-order__head {
-    flex-direction: column;
   }
 }
 

@@ -17,7 +17,7 @@ export const CATALOG_CATEGORIES = [
     icon: 'gpu',
     Icon: Monitor,
     short: 'GPUs',
-    blurb: 'Demo VRAM tiers and cooling designs for visual workloads.',
+    blurb: 'VRAM tiers and cooling designs for visual workloads.',
   },
   {
     name: 'Motherboards',
@@ -35,7 +35,7 @@ export const CATALOG_CATEGORIES = [
     icon: 'memory',
     Icon: MemoryStick,
     short: 'RAM',
-    blurb: 'DDR5 kits by capacity and demo speed rating.',
+    blurb: 'DDR5 kits by capacity and speed rating.',
   },
   {
     name: 'Storage',
@@ -71,7 +71,7 @@ export const CATALOG_CATEGORIES = [
     icon: 'cooler',
     Icon: Fan,
     short: 'Coolers',
-    blurb: 'Air and liquid cooling with demo socket mounting support.',
+    blurb: 'Air and liquid cooling with socket mounting support.',
   },
 ]
 

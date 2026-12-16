@@ -45,14 +45,14 @@ const PATHS = [
   {
     icon: LayoutGrid,
     title: 'Component catalog',
-    description: 'Search and filter 80 fictional demo parts across eight categories, then add them to your build or cart.',
+    description: 'Search and filter 80 components across eight categories, then add them to your build or cart.',
     to: '/products',
     cta: 'Browse parts',
   },
   {
     icon: Gamepad2,
     title: 'Games & software',
-    description: 'Compare your saved build with illustrative planning targets for games, video, design, 3D, audio, and code.',
+    description: 'Compare your saved build with planning targets for games, video, design, 3D, audio, and code.',
     to: '/games',
     cta: 'View profiles',
   },
@@ -92,7 +92,7 @@ export function HomePaths() {
             <p className="eyebrow"><span aria-hidden="true" /> Four ways in</p>
             <h2 id="home-paths-title">Where do you want to start?</h2>
           </div>
-          <p className="home-section__intro">Every entry point shares the same demo catalog, compatibility rules, and saved build.</p>
+          <p className="home-section__intro">Every entry point shares the same catalog, compatibility rules, and saved build.</p>
         </div>
         <div className="home-paths__grid">
           {PATHS.map(({ icon: Icon, title, description, to, cta }, index) => (
@@ -127,10 +127,10 @@ export function HomeFeatured() {
         <div className="home-section__head">
           <div>
             <p className="eyebrow"><span aria-hidden="true" /> Hardware discovery</p>
-            <h2 id="home-featured-title">Featured demo components</h2>
+            <h2 id="home-featured-title">Featured components</h2>
           </div>
           <div className="home-section__aside">
-            <p className="home-section__intro">A sample across processors, graphics, memory, and storage. Every part is fictional demo data.</p>
+            <p className="home-section__intro">A selection across processors, graphics, memory, and storage.</p>
             <Link className="home-section__link" to="/products">Browse all 80 parts <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </div>
@@ -179,7 +179,7 @@ export function HomeBudgetStrip() {
               ))}
             </div>
             {minimumBudget && (
-              <p className="home-budget__hint">Complete compatible demo plans start at about {formatUSD(minimumBudget)}.</p>
+              <p className="home-budget__hint">Complete compatible plans start at about {formatUSD(minimumBudget)}.</p>
             )}
             <Link className="btn btn--primary btn--sm" to="/budget">
               Open Budget finder <ArrowRight size={15} aria-hidden="true" />
@@ -223,7 +223,7 @@ export function HomeGamesPreview() {
             <h2 id="home-games-title">Check targets before you commit.</h2>
           </div>
           <div className="home-section__aside">
-            <p className="home-section__intro">Compare minimum and recommended planning targets with your saved build&rsquo;s demo metrics.</p>
+            <p className="home-section__intro">Compare minimum and recommended planning targets with your saved build&rsquo;s estimated scores.</p>
             <Link className="home-section__link" to="/games">Explore all profiles <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </div>
@@ -253,7 +253,7 @@ export function HomeGamesPreview() {
         </div>
         <p className="home-games__note">
           <Info size={14} aria-hidden="true" />
-          Profiles are illustrative planning targets created for this demo, not verified publisher system requirements.
+          Profiles are planning targets, not published publisher system requirements.
         </p>
       </div>
     </section>

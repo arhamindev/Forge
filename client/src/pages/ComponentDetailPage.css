@@ -302,6 +302,24 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .part-detail__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .part-detail__cta {
+    padding: 20px 17px;
+  }
+
+  .part-detail__cta-actions {
+    width: 100%;
+  }
+
+  .part-detail__cta-actions .btn {
+    flex: 1 1 160px;
+    justify-content: center;
+  }
+
   .part-detail__price-card p {
     text-align: left;
   }

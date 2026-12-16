@@ -90,7 +90,7 @@ export default function GameDetailPage() {
   })
 
   if (!profile) {
-    return <NotFoundPage title="That profile was not found" message="The game or software profile you opened does not exist in the demo dataset." />
+    return <NotFoundPage title="That profile was not found" message="The game or software profile you opened does not exist in the FORGE catalog." />
   }
 
   const KindIcon = profile.kind === 'Game' ? Gamepad2 : MonitorPlay
@@ -146,7 +146,7 @@ export default function GameDetailPage() {
           <div className="notice notice--warning game-detail__disclaimer">
             <Info size={17} aria-hidden="true" />
             <p>
-              <strong>Illustrative profile, not a verified requirement list.</strong> {profile.notes}
+              <strong>Planning profile, not a verified requirement list.</strong> {profile.notes}
             </p>
           </div>
 
@@ -155,10 +155,10 @@ export default function GameDetailPage() {
               <section className="panel game-detail__section" aria-labelledby="targets-heading">
                 <div className="game-detail__section-head">
                   <div>
-                    <p className="eyebrow">Illustrative planning targets</p>
+                    <p className="eyebrow">Planning targets</p>
                     <h2 id="targets-heading">Targets vs. your build</h2>
                     <p>
-                      These numbers are demo planning targets, not official publisher specifications. Compare them with the demo metrics from your saved build.
+                      These numbers are planning targets, not official publisher specifications. Compare them with the scores from your saved build.
                     </p>
                   </div>
                   <span className="tag tag--accent">Estimate only</span>
@@ -186,7 +186,7 @@ export default function GameDetailPage() {
                   })}
                 </div>
                 <p className="game-detail__fine">
-                  Values come from the demo specifications of your selected parts. This model does not measure real frame rates, resolution, settings, or application benchmarks.
+                  Values come from the specifications of your selected parts. This model does not measure real frame rates, resolution, settings, or application benchmarks.
                 </p>
               </section>
 
@@ -197,7 +197,7 @@ export default function GameDetailPage() {
                       <p className="eyebrow">PC recommendation</p>
                       <h2 id="plan-heading">A balanced plan for this profile</h2>
                       <p>
-                        Generated from the demo catalog for a {formatUSD(profile.planningBudget)} planning budget and the
+                        Generated from the FORGE catalog for a {formatUSD(profile.planningBudget)} planning budget and the
                         {' '}{useCaseMeta?.label ?? profile.useCase} use case. Treat it as one starting point, not a verified benchmark build.
                       </p>
                     </div>
@@ -271,7 +271,7 @@ export default function GameDetailPage() {
                   )}
                 </div>
                 <p className="fit-card__note">
-                  Suitability is calculated only from the four demo metrics above. It is an estimate, not a performance guarantee.
+                  Suitability is calculated only from the four metrics above. It is an estimate, not a performance guarantee.
                 </p>
               </section>
             </aside>
@@ -283,7 +283,7 @@ export default function GameDetailPage() {
         open={Boolean(pendingPlan)}
         title="Replace your current build?"
         description={pendingPlan
-          ? `This replaces the ${selectedParts.length} ${selectedParts.length === 1 ? 'part' : 'parts'} in your current saved build with the “${pendingPlan.name}” suggestion for ${profile.name} (${formatUSD(pendingPlan.total)} demo total) and opens it in the PC Builder.`
+          ? `This replaces the ${selectedParts.length} ${selectedParts.length === 1 ? 'part' : 'parts'} in your current saved build with the “${pendingPlan.name}” suggestion for ${profile.name} (${formatUSD(pendingPlan.total)} estimated total) and opens it in the PC Builder.`
           : ''}
         confirmLabel="Replace build"
         cancelLabel="Keep my build"

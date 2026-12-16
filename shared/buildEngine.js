@@ -288,7 +288,7 @@ export function checkBuild(selected = {}) {
         'warning',
         'cooler-socket-unknown',
         'Cooler socket support is not listed',
-        `${items.cooler.name} does not list supported CPU sockets in the demo data.`,
+        `${items.cooler.name} does not list supported CPU sockets in its specifications.`,
         ['cpu', 'cooler'],
       ))
     } else if (!socketsMatch(cpu.socket, cooler.sockets)) {
@@ -316,7 +316,7 @@ export function checkBuild(selected = {}) {
         'warning',
         'memory-type-unknown',
         'Memory generation is not confirmed for this motherboard',
-        `The demo specs for ${items.motherboard.name} do not list a DDR generation. Check the board's supported memory before buying.`,
+        `The specifications for ${items.motherboard.name} do not list a DDR generation. Check the board's supported memory before buying.`,
         ['memory', 'motherboard'],
       ))
     }
@@ -327,7 +327,7 @@ export function checkBuild(selected = {}) {
       'warning',
       'radiator-clearance',
       'Radiator clearance is not confirmed',
-      `${items.cooler.name} uses a ${cooler.radiatorMM} mm radiator, but ${items.case.name} does not list radiator support in the demo data.`,
+      `${items.cooler.name} uses a ${cooler.radiatorMM} mm radiator, but ${items.case.name} does not list radiator support in its specifications.`,
       ['cooler', 'case'],
     ))
   }
@@ -336,7 +336,7 @@ export function checkBuild(selected = {}) {
     infos.push(makeIssue(
       'info',
       'data-limits',
-      'Some checks are outside the demo data',
+      'Some checks are outside the listed specifications',
       'GPU length, air-cooler height, case fan support, and component power draw are not listed, so those physical and wattage checks are not calculated.',
     ))
   }
@@ -432,13 +432,13 @@ function reasonForSlot(slotKey, part, useCase) {
   const attrs = parsePart(part)
   switch (slotKey) {
     case 'cpu':
-      return `${attrs.cpuCores ?? 'Multi'}-core demo processor for ${useCase.label.toLowerCase()} workloads.`
+      return `${attrs.cpuCores ?? 'Multi'}-core processor for ${useCase.label.toLowerCase()} workloads.`
     case 'gpu':
-      return `${attrs.vramGB ?? 'N/A'} GB demo VRAM to cover the graphics target of this plan.`
+      return `${attrs.vramGB ?? 'N/A'} GB VRAM to cover the graphics target of this plan.`
     case 'memory':
       return `${attrs.ramGB ?? 'N/A'} GB ${attrs.memoryType ?? ''} kit for multitasking headroom.`.replace(/\s+/g, ' ').trim()
     case 'storage':
-      return `${formatCapacity(attrs.storageGB)} of demo storage capacity for apps and projects.`
+      return `${formatCapacity(attrs.storageGB)} of storage capacity for apps and projects.`
     case 'motherboard':
       return `${attrs.formFactor ?? 'Compatible'} board matched to the selected ${attrs.socket ?? 'CPU'} socket.`
     case 'cooler':
@@ -509,7 +509,7 @@ export function generateRecommendations(parts, { budget, useCase } = {}) {
     return {
       builds: [],
       minimumBudget: null,
-      message: 'The demo catalog is missing a compatible base configuration. Check that all component categories are loaded.',
+      message: 'The catalog is missing a compatible base configuration. Check that all component categories are loaded.',
     }
   }
 
@@ -518,7 +518,7 @@ export function generateRecommendations(parts, { budget, useCase } = {}) {
     return {
       builds: [],
       minimumBudget,
-      message: `A complete compatible build from the demo catalog starts at about ${formatUSD(minimumBudget)}. Increase the budget to see plans.`,
+      message: `A complete compatible build from the catalog starts at about ${formatUSD(minimumBudget)}. Increase the budget to see plans.`,
     }
   }
 
@@ -609,7 +609,7 @@ export function generateRecommendations(parts, { budget, useCase } = {}) {
     builds,
     minimumBudget,
     useCase: selectedUseCase,
-    message: builds.length ? null : `No complete plan fits that budget. A compatible demo build starts at about ${formatUSD(minimumBudget)}.`,
+    message: builds.length ? null : `No complete plan fits that budget. A compatible build starts at about ${formatUSD(minimumBudget)}.`,
   }
 }
 
@@ -646,9 +646,9 @@ export function evaluateSuitability(selected = {}, profile) {
   const summaries = {
     'no-build': 'Start a build in the PC Builder to compare your parts with this profile.',
     incomplete: 'Your build is missing one or more parts needed for this comparison.',
-    'below-minimum': 'At least one selected part falls below the profile minimum in the demo data.',
+    'below-minimum': 'At least one selected part falls below the profile minimum.',
     'meets-minimum': 'Your build meets the minimum targets, with room to improve toward the recommended tier.',
-    'meets-recommended': 'Your build meets or exceeds every recommended target in this demo profile.',
+    'meets-recommended': 'Your build meets or exceeds every recommended target in this profile.',
   }
 
   return { overall, rows, summary: summaries[overall], selectedCount, evaluation }
@@ -709,12 +709,12 @@ export function getRelatedGroups(part, parts) {
   if (slot === 'memory') {
     pushGroup(
       'Motherboards with matching memory support',
-      `${attrs.memoryType ?? 'Matching'} boards in the demo catalog.`,
+      `${attrs.memoryType ?? 'Matching'} boards in the catalog.`,
       inCategory('Motherboard').filter((board) => parsePart(board).memoryType === attrs.memoryType),
     )
   }
 
-  pushGroup(`More ${part.category.toLowerCase()} options`, 'Other demo parts in the same category.', sameCategory)
+  pushGroup(`More ${part.category.toLowerCase()} options`, 'Other parts in the same category.', sameCategory)
   return groups
 }
 

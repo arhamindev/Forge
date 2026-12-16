@@ -59,7 +59,7 @@ export default function BuildRecommendationCard({ build, onLoad, onOpen, budget,
       </details>
 
       <footer className="rec-card__foot">
-        <p>Generated from demo catalog prices and explicit demo specs. Not a live retail quote.</p>
+        <p>Estimated prices from the FORGE catalog. Confirm final pricing before purchase.</p>
         <div className="rec-card__actions">
           {inCart ? (
             <button type="button" className="btn btn--secondary btn--sm" onClick={openDrawer}>

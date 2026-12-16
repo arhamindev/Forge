@@ -1,4 +1,16 @@
 [
-  {"id":"everyday","use":"Everyday + study","name":"The Everyday Build","summary":"A demo configuration for browsing the ready-made PC layout.","price":"$650"},
-  {"id":"creator","use":"Gaming + creation","name":"The Creator Build","summary":"Illustrative sample configuration; not a live quote.","price":"$1,250"}
+  {
+    "id": "everyday",
+    "use": "Everyday + study",
+    "name": "The Everyday Build",
+    "summary": "A ready-made configuration built around everyday tasks and study.",
+    "price": "$650"
+  },
+  {
+    "id": "creator",
+    "use": "Gaming + creation",
+    "name": "The Creator Build",
+    "summary": "A ready-made configuration for gaming and content creation.",
+    "price": "$1,250"
+  }
 ]

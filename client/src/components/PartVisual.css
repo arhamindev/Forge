@@ -139,4 +139,33 @@
   .parts-art--lg {
     height: clamp(230px, 66vw, 320px);
   }
+
+  .part-card .parts-art {
+    height: clamp(112px, 32vw, 170px);
+  }
+
+  .part-card .parts-art__ring {
+    width: 86px;
+    box-shadow: 0 0 0 12px rgba(var(--color-accent-rgb), 0.025), 0 0 0 24px rgba(var(--color-accent-rgb), 0.018);
+  }
+
+  .part-card .parts-art__chip {
+    width: 50px;
+    border-radius: 14px;
+  }
+
+  .part-card .parts-art__chip svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .part-card .parts-art__label {
+    right: 9px;
+    bottom: 8px;
+    font-size: 7px;
+  }
+
+  .part-card .parts-art__trace {
+    height: 18px;
+  }
 }

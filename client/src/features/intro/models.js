@@ -4,7 +4,6 @@ import motherboard from '../../assets/models/motherboard.glb?url'
 import nvmeSsd from '../../assets/models/nvme-ssd.glb?url'
 import pcCase from '../../assets/models/pc-case.glb?url'
 import powerSupply from '../../assets/models/power-supply.glb?url'
-import ramKit from '../../assets/models/ram-kit.glb?url'
 
 export const HARDWARE_MODEL_URLS = {
   desktopProcessor,
@@ -13,5 +12,4 @@ export const HARDWARE_MODEL_URLS = {
   nvmeSsd,
   pcCase,
   powerSupply,
-  ramKit,
 }

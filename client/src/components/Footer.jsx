@@ -20,7 +20,6 @@ const columns = [
     links: [
       { label: 'Sample builds', to: '/builds' },
       { label: 'How it works', to: '/#how-it-works' },
-      { label: 'Why FORGE', to: '/#why-forge' },
     ],
   },
 ]
@@ -35,7 +34,7 @@ export default function Footer() {
             <span className="site-footer__wordmark">FORGE<span>.</span></span>
           </Link>
           <p>Configure. Optimize. Build. A clear, compatibility-aware way to plan your next PC.</p>
-          <span className="site-footer__status"><span aria-hidden="true" /> Demo catalog · Planning tool</span>
+          <span className="site-footer__status"><span aria-hidden="true" /> Compatibility-aware PC planning</span>
         </div>
 
         <div className="site-footer__columns">
@@ -56,8 +55,8 @@ export default function Footer() {
 
       <div className="site-footer__bottom">
         <div className="site-footer__bottom-inner">
-          <p>© {COPYRIGHT_YEAR} FORGE. All product names, specifications, and prices in the demo catalog are fictional.</p>
-          <p>Compatibility checks cover only the attributes listed in the demo data. Always verify real hardware before buying.</p>
+          <p>© {COPYRIGHT_YEAR} FORGE. Prices and specifications are planning estimates.</p>
+          <p>Compatibility checks cover CPU socket, cooler mounting, motherboard form factor, memory generation, and radiator clearance. Confirm final details with the seller before purchasing.</p>
         </div>
       </div>
     </footer>

@@ -87,11 +87,11 @@ export default function GamesPage() {
         eyebrow="Games & software"
         title="Know what your PC can"
         accent="handle."
-        description="Browse illustrative game and software profiles, compare minimum and recommended planning targets, and see how your saved build stacks up."
+        description="Browse game and software profiles, compare minimum and recommended planning targets, and see how your saved build stacks up."
         meta={(
           <>
-            <strong>{profiles.length} demo profiles</strong>
-            Illustrative planning targets, not verified publisher requirements.
+            <strong>{profiles.length} profiles</strong>
+            Planning targets, not verified publisher requirements.
           </>
         )}
       />
@@ -101,8 +101,8 @@ export default function GamesPage() {
           <div className="notice notice--warning games-disclaimer">
             <Info size={17} aria-hidden="true" />
             <p>
-              <strong>Demo profiles, not official specs.</strong> The targets below are illustrative planning guides created for this demo catalog,
-              not the published system requirements of any real game or application. Suitability results are estimates from your build&apos;s demo metrics.
+              <strong>Planning guides, not official specs.</strong> The targets below are planning guides for this catalog,
+              not the published system requirements of any game or application. Suitability results are estimates from your build&apos;s hardware scores.
             </p>
           </div>
 
@@ -194,9 +194,9 @@ export default function GamesPage() {
                     <h2><Link to={`/games/${profile.id}`}>{profile.name}</Link></h2>
                     <p className="game-card__summary">{profile.summary}</p>
 
-                    <div className="game-card__targets" aria-label={`Illustrative planning targets for ${profile.name}`}>
+                    <div className="game-card__targets" aria-label={`Planning targets for ${profile.name}`}>
                       <div className="game-card__targets-head">
-                        <span>Illustrative targets</span>
+                        <span>Planning targets</span>
                         <span>Minimum</span>
                         <span>Recommended</span>
                       </div>
@@ -209,7 +209,7 @@ export default function GamesPage() {
                     <div className={`game-card__fit game-card__fit--${suitability.overall}`}>
                       <p className="game-card__fit-label"><FitIcon overall={suitability.overall} /> {FIT_LABELS[suitability.overall]}</p>
                       <p className="game-card__fit-copy">
-                        {buildReady ? suitability.summary : 'Add parts in the PC Builder to compare your hardware with this demo profile.'}
+                        {buildReady ? suitability.summary : 'Add parts in the PC Builder to compare your hardware with this profile.'}
                       </p>
                       {!buildReady && <Link className="link-accent" to="/builder">Open PC Builder <ArrowUpRight size={13} aria-hidden="true" /></Link>}
                     </div>

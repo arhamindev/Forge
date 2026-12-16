@@ -43,20 +43,19 @@ export default function PartCard({ product, compact = false, onAction }) {
       <Link className="part-card__visual-link" to={detailPath} aria-label={`View details for ${product.name}`}>
         <div className="part-card__visual">
           <PartVisual product={product} size={compact ? 'sm' : 'md'} />
-          <span className="part-card__sample-tag">SAMPLE</span>
         </div>
       </Link>
       <div className="part-card__body">
         <div className="part-card__meta">
           <span>{product.category}</span>
           <span className="part-card__dot" aria-hidden="true" />
-          <span>{manufacturerOf(product) || 'Demo maker'}</span>
+          <span>{manufacturerOf(product) || 'FORGE'}</span>
         </div>
         <h3><Link to={detailPath}>{product.name}</Link></h3>
-        <p className="part-card__spec">{product.specs || 'Demo specifications not supplied.'}</p>
+        <p className="part-card__spec">{product.specs || 'Specifications not listed.'}</p>
         <div className="part-card__foot">
           <div className="part-card__price">
-            <span>Demo price</span>
+            <span>Price</span>
             <strong>{product.price}</strong>
           </div>
           <div className="part-card__actions">
