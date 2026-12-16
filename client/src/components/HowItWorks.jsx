@@ -11,7 +11,7 @@ const steps = [
   },
   {
     title: 'Pick your components',
-    description: 'Browse eight demo categories with search, filters, and sorting, then add parts to your build or cart — or load a complete plan.',
+    description: 'Browse eight demo categories with search, filters, and sorting, then add parts to your build or cart, or load a complete plan.',
     icon: Cpu,
     note: '80 fictional demo parts with clearly marked sample artwork.',
   },

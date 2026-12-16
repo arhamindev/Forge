@@ -101,7 +101,7 @@ function makeResult(reply, { actions = [], suggestions, page } = {}) {
 }
 
 function partLine(part) {
-  return `${part.name} — ${part.price} (${part.specs})`
+  return `${part.name}: ${part.price} (${part.specs})`
 }
 
 function findPartMentioned(text) {
@@ -184,7 +184,7 @@ function reviewBuild(context, page) {
     )
   }
 
-  const lines = [`Build review — ${filled.length}/${BUILD_SLOTS.length} slots filled · estimated total ${formatUSD(evaluation.total)} in demo USD.`]
+  const lines = [`Build review: ${filled.length}/${BUILD_SLOTS.length} slots filled · estimated total ${formatUSD(evaluation.total)} in demo USD.`]
   if (evaluation.errors.length) {
     lines.push('', 'Compatibility errors to resolve:')
     for (const issue of evaluation.errors) lines.push(`• ${issue.title}: ${issue.detail}`)
@@ -239,7 +239,7 @@ function explainRules(page) {
       'Also: a build is only complete when all 8 required slots are filled.',
       'Not checked because the demo data does not list it: GPU length, air-cooler height, case fan support, and power draw vs PSU wattage.',
       '',
-      'Games & software suitability is a separate comparison of four demo metrics (CPU cores, VRAM, RAM, storage) against illustrative planning profiles — those profiles are not real products’ published system requirements, and catalog prices are fictional demo USD.',
+      'Games & software suitability is a separate comparison of four demo metrics (CPU cores, VRAM, RAM, storage) against illustrative planning profiles. Those profiles are not real products’ published system requirements, and catalog prices are fictional demo USD.',
     ].join('\n'),
     {
       page,
@@ -258,7 +258,7 @@ function buyingChecklist(page) {
       'Before buying, work through this checklist:',
       '• Fill all 8 slots and clear every red compatibility error in the PC Builder.',
       '• Review amber warnings: unlisted cooler socket support, unconfirmed memory generation, or radiator clearance.',
-      '• Confirm physical fit yourself — GPU length, air-cooler height, and case fan mounts are not in the demo specs.',
+      '• Confirm physical fit yourself: GPU length, air-cooler height, and case fan mounts are not in the demo specs.',
       '• Check the power supply against the real graphics card and CPU power requirements; wattage draw is not calculated here.',
       '• Remember the catalog is fictional demo data with demo USD prices, so verify real model numbers, prices, and return policies with a retailer.',
     ].join('\n'),
@@ -280,7 +280,7 @@ function explainPart(part, context, page) {
   const existing = slot ? selected[slot] : null
   const hasOtherParts = Object.values(selected).some((item) => item && item.id !== part.id)
   const lines = [
-    `${part.name} — ${part.price} · ${part.category} · demo catalog part ${part.id}.`,
+    `${part.name}: ${part.price} · ${part.category} · demo catalog part ${part.id}.`,
     `Specs: ${part.specs}.`,
   ]
 
@@ -313,7 +313,7 @@ function explainPart(part, context, page) {
     .join('\n')
 
   if (relatedLine) lines.push('', `Related demo options:\n${relatedLine}`)
-  lines.push('', `Parsed attributes: socket ${attrs.socket ?? 'n/a'} · form factor ${attrs.formFactor ?? 'n/a'} · memory ${attrs.memoryType ?? 'n/a'}. Demo data only — confirm full physical and power details on the real product.`)
+  lines.push('', `Parsed attributes: socket ${attrs.socket ?? 'n/a'} · form factor ${attrs.formFactor ?? 'n/a'} · memory ${attrs.memoryType ?? 'n/a'}. Demo data only. Confirm full physical and power details on the real product.`)
 
   return makeResult(lines.join('\n'), {
     page,
@@ -362,7 +362,7 @@ function budgetAdvice(text, context, page) {
       const budgetState = hasPageBudget ? `${formatUSD(pageBudget)}, ${useCaseLabel ?? 'workload not selected yet'}` : ''
       const message = [
         `I can see you are on the Budget finder${budgetState ? ` (${budgetState})` : ''}.`,
-        'Enter a budget from $300 to $20,000 and pick what you will use the PC for — plans update live as soon as both are set. You can also ask me about plans at a specific amount like “$1,200 video editing PC”.',
+        'Enter a budget from $300 to $20,000 and pick what you will use the PC for. Plans update live as soon as both are set. You can also ask me about plans at a specific amount like “$1,200 video editing PC”.',
       ].join(' ')
       return makeResult(message, {
         page,
@@ -370,7 +370,7 @@ function budgetAdvice(text, context, page) {
       })
     }
     return makeResult(
-      'Tell me a budget — for example “$1,200 gaming PC” — and I will summarize the demo plans from the budget generator. You can also open the Budget finder and set the amount there.',
+      'Tell me a budget (for example, “$1,200 gaming PC”) and I will summarize the demo plans from the budget generator. You can also open the Budget finder and set the amount there.',
       {
         page,
         actions: [
@@ -404,12 +404,12 @@ function budgetAdvice(text, context, page) {
   }
 
   lines.push(
-    `Budget plans for ${formatUSD(budget)} · ${useCase.label}${detectedUse || pageUse ? '' : ' (no workload detected, so I used Everyday & office — ask for gaming, video editing, motion graphics, graphic design, 3D modeling, audio production, or software development for different priorities)'}:`,
+    `Budget plans for ${formatUSD(budget)} · ${useCase.label}${detectedUse || pageUse ? '' : ' (no workload detected, so I used Everyday & office. Ask for gaming, video editing, motion graphics, graphic design, 3D modeling, audio production, or software development for different priorities)'}:`,
     '',
   )
   for (const build of result.builds) {
     lines.push(
-      `• ${build.name} — ${formatUSD(build.total)} (${formatUSD(build.remaining)} under budget)`,
+      `• ${build.name}: ${formatUSD(build.total)} (${formatUSD(build.remaining)} under budget)`,
       `  ${build.items.cpu.name}, ${build.items.gpu.name}, ${build.items.memory.name}, ${build.items.storage.name}`,
     )
   }
@@ -458,7 +458,7 @@ function findProfileMentioned(text) {
 
 function describeProfileMatch(profile, selected) {
   const lines = [
-    `${profile.name} (${profile.kind} · ${profile.genre}) — ${profile.summary}`,
+    `${profile.name} (${profile.kind} · ${profile.genre}): ${profile.summary}`,
     'Illustrative demo targets, not a real product’s published system requirements:',
     `• Processor: ${profile.minimum.cpuCores} cores minimum / ${profile.recommended.cpuCores} recommended`,
     `• Graphics: ${profile.minimum.gpuVramGB} GB VRAM minimum / ${profile.recommended.gpuVramGB} GB recommended`,
@@ -474,7 +474,7 @@ function describeProfileMatch(profile, selected) {
       const value = row.key === 'storageGB' ? formatCapacity(row.buildValue) : `${row.buildValue}${unit}`
       const minimum = row.key === 'storageGB' ? formatCapacity(row.minimum) : `${row.minimum}${unit}`
       const recommended = row.key === 'storageGB' ? formatCapacity(row.recommended) : `${row.recommended}${unit}`
-      lines.push(`• ${row.label}: you have ${value} vs ${minimum} min / ${recommended} rec — ${formatStatus(row.status)}`)
+      lines.push(`• ${row.label}: you have ${value} vs ${minimum} min / ${recommended} rec, ${formatStatus(row.status)}`)
     }
   } else {
     const minimumResult = generateRecommendations(PARTS, { budget: 0, useCase: 'general' })
@@ -507,11 +507,11 @@ function profileAdvice(text, context, page) {
     const lines = ['Comparison of your current build with the illustrative demo profiles:']
     if (strong.length) {
       lines.push('', 'Meets minimum or recommended targets:')
-      for (const entry of strong) lines.push(`• ${entry.profile.name} (${entry.profile.kind}) — ${formatStatus(entry.suitability.overall)}`)
+      for (const entry of strong) lines.push(`• ${entry.profile.name} (${entry.profile.kind}): ${formatStatus(entry.suitability.overall)}`)
     }
     if (weak.length) {
       lines.push('', 'Below minimum in at least one demo metric:')
-      for (const entry of weak) lines.push(`• ${entry.profile.name} — ${entry.suitability.summary}`)
+      for (const entry of weak) lines.push(`• ${entry.profile.name}: ${entry.suitability.summary}`)
     }
     if (incomplete.length) {
       lines.push('', `Cannot fully compare ${incomplete.length} profile${incomplete.length === 1 ? '' : 's'} because required parts are missing.`)
@@ -529,7 +529,7 @@ function profileAdvice(text, context, page) {
 
   const lines = [
     `FORGE includes ${PROFILES.length} illustrative demo profiles for games and software (minimum and recommended planning targets):`,
-    ...PROFILES.map((profile) => `• ${profile.name} (${profile.kind}) — planning budget around ${formatUSD(profile.planningBudget)}`),
+    ...PROFILES.map((profile) => `• ${profile.name} (${profile.kind}): planning budget around ${formatUSD(profile.planningBudget)}`),
     '',
     'These are illustrative planning targets, not real products’ published system requirements. Add parts in the PC Builder to compare your build against them, or open a profile for details.',
   ]
@@ -553,9 +553,9 @@ function catalogAdvice(text, context, page) {
     const lines = ['The demo catalog has 80 fictional parts across 8 categories:']
     for (const item of CATEGORY_META) {
       const group = PARTS.filter((part) => part.category === item.category).sort((left, right) => parsePrice(left.price) - parsePrice(right.price))
-      lines.push(`• ${item.name}: ${group.length} parts, ${group[0].price}–${group[group.length - 1].price}`)
+      lines.push(`• ${item.name}: ${group.length} parts, ${group[0].price} to ${group[group.length - 1].price}`)
     }
-    lines.push('', 'Tell me a category and an optional limit — for example “graphics cards under $350” — or open the Components page to search and filter all of them.')
+    lines.push('', 'Tell me a category and an optional limit, for example “graphics cards under $350”, or open the Components page to search and filter all of them.')
     return makeResult(lines.join('\n'), {
       page,
       actions: [
@@ -595,7 +595,7 @@ function catalogAdvice(text, context, page) {
   }
 
   const lines = [
-    `${meta.name} in the demo catalog${cap ? ` under ${formatUSD(cap)}` : ''}${socketMention ? ` with ${socketMention} support` : ''} — ${pool.length} match${pool.length === 1 ? '' : 'es'} (sorted ${wantsPremium ? 'highest price first' : 'lowest price first'}):`,
+    `${meta.name} in the demo catalog${cap ? ` under ${formatUSD(cap)}` : ''}${socketMention ? ` with ${socketMention} support` : ''}: ${pool.length} match${pool.length === 1 ? '' : 'es'}, sorted ${wantsPremium ? 'highest price first' : 'lowest price first'}:`,
     ...pool.slice(0, 4).map((part) => `• ${partLine(part)}`),
   ]
   if (pool.length > 4) lines.push(`…and ${pool.length - 4} more in the catalog.`)
@@ -634,7 +634,7 @@ function planComparison(text, context, page) {
   for (const build of result.builds) {
     lines.push(
       '',
-      `${build.name} — ${formatUSD(build.total)} (${formatUSD(build.remaining)} left): ${explanatory[build.strategyId] ?? build.summary}`,
+      `${build.name}: ${formatUSD(build.total)} (${formatUSD(build.remaining)} left). ${explanatory[build.strategyId] ?? build.summary}`,
       `  Key parts: ${build.items.cpu.name}, ${build.items.gpu.name}, ${build.items.memory.name}, ${build.items.storage.name}, ${build.items.psu.name}.`,
     )
   }
@@ -688,7 +688,7 @@ function upgradeAdvice(context, page) {
   const lines = ['Next compatible demo upgrades for your saved build (each was checked against the rest of your parts):']
   for (const entry of suggestionsList.slice(0, 5)) {
     const delta = parsePrice(entry.upgrade.price) - parsePrice(entry.current.price)
-    lines.push(`• ${entry.slot.label}: ${entry.current.name} → ${entry.upgrade.name} (${entry.upgrade.price}, +${formatUSD(delta)}) — ${entry.upgrade.specs}`)
+    lines.push(`• ${entry.slot.label}: ${entry.current.name} → ${entry.upgrade.name} (${entry.upgrade.price}, +${formatUSD(delta)}). ${entry.upgrade.specs}`)
   }
   lines.push('', 'Demo prices are fictional. Any slot not listed has no higher-priced compatible demo part available. Physical and power checks are still not calculated.')
   return makeResult(lines.join('\n'), {
@@ -709,7 +709,7 @@ function sampleBuildsAdvice(text, context, page) {
     useCase
       ? `Sample builds suited to ${useCase.label.toLowerCase()}:`
       : `The ${samples.length} sample builds on this page, generated from the demo catalog:`,
-    ...pool.map((sample) => `• ${sample.label} — ${formatUSD(sample.budget)} target, demo total ${formatUSD(sample.total)} (${sample.useCase})`),
+    ...pool.map((sample) => `• ${sample.label}: ${formatUSD(sample.budget)} target, demo total ${formatUSD(sample.total)} (${sample.useCase})`),
     '',
     'Each sample is a complete, checked demo plan with fictional prices. Open one from the Sample builds page to load it into the PC Builder, or generate fresh options in the Budget finder.',
   ]
@@ -729,7 +729,7 @@ function pageOverview(context, page) {
   const map = {
     home: ['You are on the FORGE home page. From here you can open the PC Builder, browse the demo component catalog, plan by budget, check games & software profiles, view sample builds, or review your cart.', [{ label: 'Start your build', to: '/builder' }, { label: 'Browse components', to: '/products' }, { label: 'Plan by budget', to: '/budget' }]],
     builder: ['You are in the PC Builder. Pick one part per slot, use Change to swap parts with compatibility flags, and watch the right-hand panel for errors, warnings, and missing slots. Your build saves in this browser automatically, and a complete compatible build can be added to your cart as one PC package.', [{ label: 'Open Budget finder', to: '/budget' }, { label: 'Browse components', to: '/products' }]],
-    budget: ['You are on the Budget finder. Enter a budget and pick what you will use the PC for — compatible plans update live and refresh whenever either choice changes. You can load a plan into the PC Builder or add it to your cart.', [{ label: 'Open PC Builder', to: '/builder' }, { label: 'Sample builds', to: '/builds' }]],
+    budget: ['You are on the Budget finder. Enter a budget and pick what you will use the PC for. Compatible plans update live and refresh whenever either choice changes. You can load a plan into the PC Builder or add it to your cart.', [{ label: 'Open PC Builder', to: '/builder' }, { label: 'Sample builds', to: '/builds' }]],
     games: [`You are on Games & software. The ${PROFILES.length} profiles are illustrative planning targets covering games and specific software workloads; open one to compare its demo requirements with your saved build or see a matching budget plan.`, [{ label: 'Open PC Builder', to: '/builder' }]],
     'game-detail': ['You are viewing a Games & software profile. The comparison uses four demo build metrics against illustrative targets; it is an estimate, not a verified benchmark.', [{ label: 'Games & software', to: '/games' }, { label: 'Open PC Builder', to: '/builder' }]],
     'part-detail': ['You are viewing a component detail page. You can check its demo specs, see how it fits your current build, and add it to your cart or add or replace it in your build from here.', [{ label: 'Open PC Builder', to: '/builder' }, { label: 'Browse components', to: '/products' }]],
@@ -812,7 +812,7 @@ export function buildLocalAgentReply(payload = {}) {
         : `Demo parts related to ${relatedPart.name} (${attrs.socket ?? attrs.memoryType ?? relatedPart.category}):`,
     ]
     for (const group of groups) {
-      lines.push('', `${group.title} — ${group.reason}`, ...group.items.slice(0, 4).map((part) => `• ${partLine(part)}`))
+      lines.push('', `${group.title}: ${group.reason}`, ...group.items.slice(0, 4).map((part) => `• ${partLine(part)}`))
     }
     lines.push('', 'Related groups come from socket, form factor, memory generation, or shared category in the demo data. Physical clearance and power draw are not checked.')
     return makeResult(lines.join('\n'), {
@@ -878,7 +878,7 @@ export function buildLocalAgentReply(payload = {}) {
       const related = getRelatedGroups(pagePart, PARTS)
       const lines = [`Parts related to ${pagePart.name} in the demo catalog:`]
       for (const group of related.slice(0, 3)) {
-        lines.push('', `${group.title} — ${group.reason}`, ...group.items.slice(0, 3).map((part) => `• ${partLine(part)}`))
+        lines.push('', `${group.title}: ${group.reason}`, ...group.items.slice(0, 3).map((part) => `• ${partLine(part)}`))
       }
       return makeResult(lines.join('\n'), {
         page,

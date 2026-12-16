@@ -124,7 +124,7 @@ export function formatUSD(value) {
 }
 
 export function formatCapacity(gb) {
-  if (!gb) return '—'
+  if (!gb) return 'N/A'
   if (gb >= 1024) {
     const tb = gb / 1024
     return `${Number.isInteger(tb) ? tb : tb.toFixed(1)} TB`
@@ -434,9 +434,9 @@ function reasonForSlot(slotKey, part, useCase) {
     case 'cpu':
       return `${attrs.cpuCores ?? 'Multi'}-core demo processor for ${useCase.label.toLowerCase()} workloads.`
     case 'gpu':
-      return `${attrs.vramGB ?? '—'} GB demo VRAM to cover the graphics target of this plan.`
+      return `${attrs.vramGB ?? 'N/A'} GB demo VRAM to cover the graphics target of this plan.`
     case 'memory':
-      return `${attrs.ramGB ?? '—'} GB ${attrs.memoryType ?? ''} kit for multitasking headroom.`.replace(/\s+/g, ' ').trim()
+      return `${attrs.ramGB ?? 'N/A'} GB ${attrs.memoryType ?? ''} kit for multitasking headroom.`.replace(/\s+/g, ' ').trim()
     case 'storage':
       return `${formatCapacity(attrs.storageGB)} of demo storage capacity for apps and projects.`
     case 'motherboard':
@@ -444,7 +444,7 @@ function reasonForSlot(slotKey, part, useCase) {
     case 'cooler':
       return `Listed mounting support for ${attrs.sockets.join(', ') || 'the selected CPU socket'}.`
     case 'psu':
-      return `${attrs.watts ?? '—'} W unit; compare it with real component power requirements before buying.`
+      return `${attrs.watts ?? 'N/A'} W unit; compare it with real component power requirements before buying.`
     case 'case':
       return `${attrs.formFactor ?? 'Compatible'} case supporting ${attrs.supportedFormFactors.join(', ')}.`
     default:

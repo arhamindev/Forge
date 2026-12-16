@@ -264,11 +264,11 @@ export default function BuilderPage() {
                 <section className="builder-snapshot panel" aria-label="Build snapshot">
                   <h2>Build snapshot</h2>
                   <dl>
-                    <div><dt>CPU cores</dt><dd>{evaluation.metrics.cpuCores || '—'}</dd></div>
-                    <div><dt>GPU VRAM</dt><dd>{evaluation.metrics.gpuVramGB ? `${evaluation.metrics.gpuVramGB} GB` : '—'}</dd></div>
-                    <div><dt>Memory</dt><dd>{evaluation.metrics.ramGB ? `${evaluation.metrics.ramGB} GB` : '—'}</dd></div>
-                    <div><dt>Storage</dt><dd>{evaluation.metrics.storageGB ? `${evaluation.metrics.storageGB} GB` : '—'}</dd></div>
-                    <div><dt>PSU listed</dt><dd>{evaluation.metrics.psuWatts ? `${evaluation.metrics.psuWatts} W` : '—'}</dd></div>
+                    <div><dt>CPU cores</dt><dd>{evaluation.metrics.cpuCores || 'N/A'}</dd></div>
+                    <div><dt>GPU VRAM</dt><dd>{evaluation.metrics.gpuVramGB ? `${evaluation.metrics.gpuVramGB} GB` : 'N/A'}</dd></div>
+                    <div><dt>Memory</dt><dd>{evaluation.metrics.ramGB ? `${evaluation.metrics.ramGB} GB` : 'N/A'}</dd></div>
+                    <div><dt>Storage</dt><dd>{evaluation.metrics.storageGB ? `${evaluation.metrics.storageGB} GB` : 'N/A'}</dd></div>
+                    <div><dt>PSU listed</dt><dd>{evaluation.metrics.psuWatts ? `${evaluation.metrics.psuWatts} W` : 'N/A'}</dd></div>
                     <div><dt>Parts priced</dt><dd>{formatUSD(evaluation.total)}</dd></div>
                   </dl>
                   <p className="builder-snapshot__note">

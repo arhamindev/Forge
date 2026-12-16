@@ -91,7 +91,7 @@ export default function GamesPage() {
         meta={(
           <>
             <strong>{profiles.length} demo profiles</strong>
-            Illustrative planning targets — not verified publisher requirements.
+            Illustrative planning targets, not verified publisher requirements.
           </>
         )}
       />
@@ -155,7 +155,7 @@ export default function GamesPage() {
                 </>
               ) : (
                 <>
-                  <span>No saved build yet — suitability will appear after you add parts.</span>
+                  <span>No saved build yet. Suitability will appear after you add parts.</span>
                   <Link className="link-accent" to="/builder">Start a build <ArrowUpRight size={13} aria-hidden="true" /></Link>
                 </>
               )}

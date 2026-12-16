@@ -5,20 +5,26 @@ import { defineConfig } from 'vite'
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url))
 
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@shared': fileURLToPath(new URL('../shared', import.meta.url)),
+export default defineConfig(({ command }) => {
+  const devSession = command === 'serve' ? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}` : ''
+  return {
+    define: {
+      'globalThis.__FORGE_DEV_SESSION__': JSON.stringify(devSession),
     },
-  },
-  server: {
-    fs: {
-      allow: [projectRoot],
+    plugins: [react(), tailwindcss()],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@shared': fileURLToPath(new URL('../shared', import.meta.url)),
+      },
     },
-    proxy: {
-      '/api': 'http://127.0.0.1:3001',
+    server: {
+      fs: {
+        allow: [projectRoot],
+      },
+      proxy: {
+        '/api': 'http://127.0.0.1:3001',
+      },
     },
-  },
+  }
 })

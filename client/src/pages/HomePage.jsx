@@ -41,7 +41,7 @@ export default function HomePage() {
             A better PC starts with <span>what you need.</span>
           </h1>
           <p className="home-hero__description">
-            Pick compatible parts, compare budget plans, and see what your build can handle — with clear rules and a guide that explains the tradeoffs.
+            Pick compatible parts, compare budget plans, and see what your build can handle, with clear rules and a guide that explains the tradeoffs.
           </p>
           <div className="home-hero__actions">
             <Link className="home-hero__primary" to="/builder">

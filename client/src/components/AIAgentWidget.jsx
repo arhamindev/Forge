@@ -16,7 +16,7 @@ const DEFAULT_STARTERS = [
 
 const MODE_COPY = {
   ai: { label: 'AI connected', note: 'AI replies can be inaccurate. Verify hardware details before buying.' },
-  local: { label: 'Local guide', note: 'Local guide — answers come from live FORGE demo data and build rules, not a language model.' },
+  local: { label: 'Local guide', note: 'Local guide. Answers come from live FORGE demo data and build rules, not a language model.' },
   offline: { label: 'API offline', note: 'The assistant API is unreachable. Run the FORGE server (npm run dev) to use the guide.' },
   checking: { label: 'Connecting…', note: 'Checking assistant status.' },
 }

@@ -139,7 +139,7 @@ test('profile replies separate illustrative targets from verified requirements a
 
   const compared = ask('Tell me about Video Editing Workstation', buildContext(['cpu-03', 'motherboard-02', 'cooler-02', 'memory-01', 'gpu-02', 'storage-02', 'psu-02', 'case-02']))
   assert.match(compared.reply, /Against your current build/)
-  assert.match(compared.reply, /Memory: you have 16 GB vs 32 GB min \/ 64 GB rec — below minimum/)
+  assert.match(compared.reply, /Memory: you have 16 GB vs 32 GB min \/ 64 GB rec, below minimum/)
 
   const all = ask('Which profiles does my build meet?', buildContext(['cpu-03', 'motherboard-02', 'cooler-02', 'memory-01', 'gpu-02', 'storage-02', 'psu-02', 'case-02']))
   assert.match(all.reply, /Competitive Shooter/)

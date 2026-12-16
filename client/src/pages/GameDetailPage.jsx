@@ -42,7 +42,7 @@ const ROW_STATUS = {
 }
 
 function formatValue(row, value) {
-  if (!value) return '—'
+  if (!value) return 'N/A'
   return `${value} ${row.unit}`
 }
 
@@ -146,7 +146,7 @@ export default function GameDetailPage() {
           <div className="notice notice--warning game-detail__disclaimer">
             <Info size={17} aria-hidden="true" />
             <p>
-              <strong>Illustrative profile — not a verified requirement list.</strong> {profile.notes}
+              <strong>Illustrative profile, not a verified requirement list.</strong> {profile.notes}
             </p>
           </div>
 
