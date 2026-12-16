@@ -188,6 +188,13 @@
   padding-inline: 7px;
 }
 
+@media (min-width: 621px) and (max-width: 900px) {
+  .part-card__add,
+  .part-card__cart {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 620px) {
   .part-card {
     border-radius: 13px;
@@ -211,11 +218,16 @@
 
   .part-card h3,
   .part-card--compact h3 {
+    display: -webkit-box;
     min-height: 0;
     margin: 7px 0 4px;
+    overflow: hidden;
     font-size: 15px;
     line-height: 1.24;
     overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   .part-card__spec {
@@ -249,9 +261,9 @@
   .part-card__cart,
   .part-card--compact .part-card__add,
   .part-card--compact .part-card__cart {
-    min-height: 36px;
+    min-height: 44px;
     padding: 0 8px;
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 

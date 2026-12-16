@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ShoppingCart, UserRound, X } from 'lucide-react'
 import forgeLogo from '../assets/images/forge-logo.webp'
@@ -15,16 +15,24 @@ const menuLinks = [
 
 export default function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false)
+  const orbRef = useRef(null)
   const { itemCount, isDrawerOpen, openDrawer } = useCart()
   const { user, accountOpen, openAccount, openAuth } = useAuth()
-  const closeMenu = () => setIsOpen(false)
+  const closeMenu = () => {
+    const menuEl = document.getElementById('site-menu')
+    if (menuEl?.contains(document.activeElement)) orbRef.current?.focus()
+    setIsOpen(false)
+  }
 
   useEffect(() => {
     if (!isOpen) return undefined
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     function onKeyDown(event) {
-      if (event.key === 'Escape') setIsOpen(false)
+      if (event.key === 'Escape') {
+        orbRef.current?.focus()
+        setIsOpen(false)
+      }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => {
@@ -84,6 +92,7 @@ export default function SiteHeader() {
         <button
           className={`menu-orb${isOpen ? ' menu-orb--open' : ''}`}
           type="button"
+          ref={orbRef}
           aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isOpen}
           aria-controls="site-menu"

@@ -472,3 +472,15 @@
     transition: none;
   }
 }
+
+@media (max-width: 600px) {
+  .home-section,
+  .home-budget {
+    padding-block: 44px;
+    padding-inline: 20px;
+  }
+
+  .home-paths {
+    padding-top: 30px;
+  }
+}

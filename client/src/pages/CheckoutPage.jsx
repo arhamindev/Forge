@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
+  ChevronDown,
   CircleAlert,
   CreditCard,
   Info,
@@ -47,58 +48,79 @@ function formatOrderDate(iso) {
 }
 
 function OrderSummary({ lines, itemCount, subtotal }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const detailsId = useId()
   return (
-    <aside className="checkout-summary panel" aria-label="Order summary">
-      <h2 className="checkout-summary__title">Order summary</h2>
-      <ul className="checkout-summary__lines">
-        {lines.map((line) => line.kind === 'part' ? (
-          <li className="checkout-line" key={line.id}>
-            <Link className="checkout-line__thumb" to={`/products/part/${line.part.id}`} aria-label={`View ${line.part.name}`}>
-              <PartVisual product={line.part} size="sm" />
-            </Link>
-            <div className="checkout-line__info">
-              <span className="checkout-line__kind">{line.part.category} · Single component</span>
-              <Link className="checkout-line__name" to={`/products/part/${line.part.id}`}>{line.part.name}</Link>
-              <span className="checkout-line__meta">Qty {line.qty} × {formatUSD(line.unitPrice)}</span>
-            </div>
-            <strong className="checkout-line__total">{formatUSD(line.total)}</strong>
-          </li>
-        ) : (
-          <li className="checkout-line checkout-line--build" key={line.id}>
-            <div className="checkout-line__info">
-              <span className="checkout-line__kind">Complete PC build · {line.useCaseLabel}</span>
-              <strong className="checkout-line__name">{line.name}</strong>
-              <span className="checkout-line__meta">{line.strategyName} · {line.parts.length} parts</span>
-              <details className="checkout-line__details">
-                <summary>View {line.parts.length} parts</summary>
-                <ul>
-                  {line.parts.map((part) => {
-                    const slot = getSlotForPart(part)
-                    return (
-                      <li key={part.id}>
-                        <span>
-                          <small>{SLOT_BY_KEY[slot]?.label ?? part.category}</small>
-                          <Link to={`/products/part/${part.id}`}>{part.name}</Link>
-                        </span>
-                        <span>{formatUSD(parsePrice(part.price))}</span>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </details>
-            </div>
-            <strong className="checkout-line__total">{formatUSD(line.total)}</strong>
-          </li>
-        ))}
-      </ul>
-      <dl className="checkout-summary__totals">
-        <div><dt>Items</dt><dd>{itemCount}</dd></div>
-        <div><dt>Subtotal</dt><dd>{formatUSD(subtotal)}</dd></div>
-        <div className="checkout-summary__grand"><dt>Total due on delivery</dt><dd>{formatUSD(subtotal)}</dd></div>
-      </dl>
-      <p className="checkout-summary__note">
-        <Truck size={15} aria-hidden="true" /> Pay on delivery. FORGE does not collect card or bank details online.
-      </p>
+    <aside className={`checkout-summary panel${isOpen ? ' is-open' : ''}`} aria-label="Order summary">
+      <div className="checkout-summary__head">
+        <div className="checkout-summary__heading">
+          <h2 className="checkout-summary__title">Order summary</h2>
+          <p className="checkout-summary__brief">
+            {itemCount} {itemCount === 1 ? 'item' : 'items'} · Total <strong>{formatUSD(subtotal)}</strong>
+          </p>
+        </div>
+        <button
+          type="button"
+          className="checkout-summary__toggle"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls={detailsId}
+        >
+          {isOpen ? 'Hide details' : 'Show details'}
+          <ChevronDown size={15} aria-hidden="true" />
+        </button>
+      </div>
+      <div className="checkout-summary__details" id={detailsId}>
+        <ul className="checkout-summary__lines">
+          {lines.map((line) => line.kind === 'part' ? (
+            <li className="checkout-line" key={line.id}>
+              <Link className="checkout-line__thumb" to={`/products/part/${line.part.id}`} aria-label={`View ${line.part.name}`}>
+                <PartVisual product={line.part} size="sm" />
+              </Link>
+              <div className="checkout-line__info">
+                <span className="checkout-line__kind">{line.part.category} · Single component</span>
+                <Link className="checkout-line__name" to={`/products/part/${line.part.id}`}>{line.part.name}</Link>
+                <span className="checkout-line__meta">Qty {line.qty} × {formatUSD(line.unitPrice)}</span>
+              </div>
+              <strong className="checkout-line__total">{formatUSD(line.total)}</strong>
+            </li>
+          ) : (
+            <li className="checkout-line checkout-line--build" key={line.id}>
+              <div className="checkout-line__info">
+                <span className="checkout-line__kind">Complete PC build · {line.useCaseLabel}</span>
+                <strong className="checkout-line__name">{line.name}</strong>
+                <span className="checkout-line__meta">{line.strategyName} · {line.parts.length} parts</span>
+                <details className="checkout-line__details">
+                  <summary>View {line.parts.length} parts</summary>
+                  <ul>
+                    {line.parts.map((part) => {
+                      const slot = getSlotForPart(part)
+                      return (
+                        <li key={part.id}>
+                          <span>
+                            <small>{SLOT_BY_KEY[slot]?.label ?? part.category}</small>
+                            <Link to={`/products/part/${part.id}`}>{part.name}</Link>
+                          </span>
+                          <span>{formatUSD(parsePrice(part.price))}</span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </details>
+              </div>
+              <strong className="checkout-line__total">{formatUSD(line.total)}</strong>
+            </li>
+          ))}
+        </ul>
+        <dl className="checkout-summary__totals">
+          <div><dt>Items</dt><dd>{itemCount}</dd></div>
+          <div><dt>Subtotal</dt><dd>{formatUSD(subtotal)}</dd></div>
+          <div className="checkout-summary__grand"><dt>Total due on delivery</dt><dd>{formatUSD(subtotal)}</dd></div>
+        </dl>
+        <p className="checkout-summary__note">
+          <Truck size={15} aria-hidden="true" /> Pay on delivery. FORGE does not collect card or bank details online.
+        </p>
+      </div>
     </aside>
   )
 }

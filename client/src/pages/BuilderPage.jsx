@@ -85,6 +85,22 @@ export default function BuilderPage() {
     [selectedParts],
   )
   const customBuildInCart = Boolean(canAddBuildToCart && customBuild && isBuildInCart(customBuild))
+  const nextMissingSlot = BUILD_SLOTS.find((slot) => !evaluation.items[slot.key]) ?? null
+
+  let mobileStatusLabel = 'Incomplete build'
+  let mobileStatusTone = 'neutral'
+  if (!evaluation.compatible) {
+    mobileStatusLabel = 'Needs attention'
+    mobileStatusTone = 'error'
+  } else if (evaluation.warnings.length > 0) {
+    mobileStatusLabel = evaluation.complete ? 'Compatible · warnings' : 'Warnings found'
+    mobileStatusTone = 'warn'
+  } else if (evaluation.complete) {
+    mobileStatusLabel = 'Complete & compatible'
+    mobileStatusTone = 'ok'
+  } else if (filledCount === 0) {
+    mobileStatusLabel = 'No parts yet'
+  }
 
   usePageContext({
     page: 'builder',
@@ -143,6 +159,17 @@ export default function BuilderPage() {
   function handleConfirm() {
     if (confirmAction === 'clear') handleClear()
     if (confirmAction === 'quickStart') runQuickStart()
+  }
+
+  function handleMobileContinue() {
+    if (nextMissingSlot) {
+      setPickerSlot(nextMissingSlot.key)
+      return
+    }
+    const target = document.querySelector('.builder-aside')
+    if (!target) return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
   }
 
   return (
@@ -330,6 +357,34 @@ export default function BuilderPage() {
           </div>
         </div>
       </section>
+
+      <div className="builder-mobile-bar" role="region" aria-label="Build summary">
+        <div className="builder-mobile-bar__summary">
+          <strong>{formatUSD(evaluation.total)}</strong>
+          <span className="builder-mobile-bar__meta">
+            <span>{filledCount}/{BUILD_SLOTS.length} parts</span>
+            <span className={`builder-mobile-bar__status builder-mobile-bar__status--${mobileStatusTone}`}>
+              <span className="builder-mobile-bar__dot" aria-hidden="true" />
+              {mobileStatusLabel}
+            </span>
+          </span>
+        </div>
+        {canAddBuildToCart ? (
+          customBuildInCart ? (
+            <button type="button" className="btn btn--primary btn--sm builder-mobile-bar__cta" onClick={openDrawer}>
+              <ShoppingCart size={15} aria-hidden="true" /> View cart
+            </button>
+          ) : (
+            <button type="button" className="btn btn--primary btn--sm builder-mobile-bar__cta" onClick={handleAddBuildToCart}>
+              <ShoppingCart size={15} aria-hidden="true" /> Add to cart
+            </button>
+          )
+        ) : (
+          <button type="button" className="btn btn--primary btn--sm builder-mobile-bar__cta" onClick={handleMobileContinue}>
+            {nextMissingSlot ? 'Continue build' : 'Review issues'} <ArrowRight size={15} aria-hidden="true" />
+          </button>
+        )}
+      </div>
 
       {pickerSlot && (
         <PartPickerModal

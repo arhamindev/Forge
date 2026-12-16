@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import gamingImage from '../assets/images/use-gaming.webp'
 import designImage from '../assets/images/use-design.webp'
 import videoEditingImage from '../assets/images/use-video-editing.webp'
@@ -66,11 +66,27 @@ const useCases = [
   },
 ]
 
+const MARQUEE_SPEED = 28
+const AUTOPLAY_RESUME_DELAY = 4500
+
+function slideIndexFromTime(time, geometry) {
+  if (!geometry.cardWidth || !geometry.groupWidth || !geometry.duration) return 0
+  const progress = (((time % geometry.duration) + geometry.duration) % geometry.duration) / geometry.duration
+  const offset = progress * geometry.groupWidth
+  const step = geometry.cardWidth + geometry.gap
+  return Math.min(useCases.length - 1, Math.max(0, Math.round(offset / step)))
+}
+
 export default function UseCaseSlider() {
   const viewportRef = useRef(null)
   const trackRef = useRef(null)
   const touchStartRef = useRef(null)
+  const suspendTimerRef = useRef(null)
   const [geometry, setGeometry] = useState({ width: 0, cardWidth: 0, groupWidth: 0, gap: 20, duration: 90000 })
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [userPaused, setUserPaused] = useState(false)
+  const [autoSuspended, setAutoSuspended] = useState(false)
+  const [touchActive, setTouchActive] = useState(false)
 
   const measure = useCallback(() => {
     const element = viewportRef.current
@@ -80,7 +96,7 @@ export default function UseCaseSlider() {
     const gap = width <= 560 ? 14 : 20
     const cardWidth = (width - gap * (count - 1)) / count
     const groupWidth = cardWidth * useCases.length + gap * (useCases.length - 1)
-    const duration = (groupWidth / 28) * 1000
+    const duration = (groupWidth / MARQUEE_SPEED) * 1000
     setGeometry((current) => (
       current.width === width && current.gap === gap
         ? current
@@ -95,29 +111,123 @@ export default function UseCaseSlider() {
     return () => observer.disconnect()
   }, [measure])
 
+  useEffect(() => () => window.clearTimeout(suspendTimerRef.current), [])
+
+  const getAnimation = useCallback(() => {
+    const animations = trackRef.current?.getAnimations?.() ?? []
+    return animations.find((entry) => entry.animationName === 'use-cases-marquee') ?? animations[0] ?? null
+  }, [])
+
+  useEffect(() => {
+    if (!geometry.cardWidth || userPaused || touchActive || autoSuspended) return undefined
+    const id = window.setInterval(() => {
+      const animation = getAnimation()
+      if (!animation) return
+      const time = Number(animation.currentTime || 0)
+      if (!Number.isFinite(time)) return
+      const next = slideIndexFromTime(time, geometry)
+      setActiveIndex((prev) => (prev === next ? prev : next))
+    }, 300)
+    return () => window.clearInterval(id)
+  }, [geometry, userPaused, touchActive, autoSuspended, getAnimation])
+
+  const suspendAutoplay = useCallback(() => {
+    setAutoSuspended(true)
+    window.clearTimeout(suspendTimerRef.current)
+    suspendTimerRef.current = window.setTimeout(() => {
+      setAutoSuspended(false)
+      suspendTimerRef.current = null
+    }, AUTOPLAY_RESUME_DELAY)
+  }, [])
+
+  const shiftByCard = useCallback((direction, event) => {
+    if (event) event.preventDefault()
+    const step = geometry.cardWidth + geometry.gap
+    if (!step) return
+    const animation = getAnimation()
+    if (animation && geometry.duration) {
+      const stepMs = (step / MARQUEE_SPEED) * 1000
+      const current = Number(animation.currentTime || 0)
+      const nextTime = (((current + direction * stepMs) % geometry.duration) + geometry.duration) % geometry.duration
+      animation.currentTime = nextTime
+      setActiveIndex(slideIndexFromTime(nextTime, geometry))
+    } else {
+      const viewport = viewportRef.current
+      if (!viewport) return
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      viewport.scrollBy({ left: direction * step, behavior: reduceMotion ? 'auto' : 'smooth' })
+    }
+    suspendAutoplay()
+  }, [geometry, getAnimation, suspendAutoplay])
+
+  const goToSlide = useCallback((index) => {
+    const step = geometry.cardWidth + geometry.gap
+    if (!step) return
+    const animation = getAnimation()
+    if (animation && geometry.duration) {
+      animation.currentTime = (index * step / MARQUEE_SPEED) * 1000
+      setActiveIndex(index)
+    } else {
+      const viewport = viewportRef.current
+      if (!viewport) return
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      viewport.scrollTo({ left: index * step, behavior: reduceMotion ? 'auto' : 'smooth' })
+      setActiveIndex(index)
+    }
+    suspendAutoplay()
+  }, [geometry, getAnimation, suspendAutoplay])
+
+  function handleToggleAutoplay() {
+    if (userPaused) {
+      setUserPaused(false)
+      setAutoSuspended(false)
+      window.clearTimeout(suspendTimerRef.current)
+    } else {
+      setUserPaused(true)
+    }
+  }
+
   function handleKeyDown(event) {
     if (event.key === 'ArrowRight') shiftByCard(1, event)
     if (event.key === 'ArrowLeft') shiftByCard(-1, event)
   }
 
-  function shiftByCard(direction, event) {
-    if (event) event.preventDefault()
-    const animation = trackRef.current?.getAnimations()[0]
-    if (!animation || !geometry.duration) return
-    const cardStep = geometry.cardWidth + geometry.gap
-    animation.currentTime = Number(animation.currentTime || 0) + direction * (cardStep / 28) * 1000
-  }
-
   function handleTouchStart(event) {
-    touchStartRef.current = event.touches[0].clientX
+    const touch = event.touches[0]
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY }
+    setTouchActive(true)
+    window.clearTimeout(suspendTimerRef.current)
   }
 
   function handleTouchEnd(event) {
-    if (touchStartRef.current == null) return
-    const distance = event.changedTouches[0].clientX - touchStartRef.current
-    if (Math.abs(distance) > 45) shiftByCard(distance < 0 ? 1 : -1)
+    const start = touchStartRef.current
     touchStartRef.current = null
+    setTouchActive(false)
+    suspendAutoplay()
+    if (!start) return
+    const touch = event.changedTouches[0]
+    const dx = touch.clientX - start.x
+    const dy = touch.clientY - start.y
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) shiftByCard(dx < 0 ? 1 : -1)
   }
+
+  function handleTouchCancel() {
+    touchStartRef.current = null
+    setTouchActive(false)
+    suspendAutoplay()
+  }
+
+  function handleScroll() {
+    const animation = getAnimation()
+    if (animation) return
+    const viewport = viewportRef.current
+    const step = geometry.cardWidth + geometry.gap
+    if (!viewport || !step) return
+    const index = Math.min(useCases.length - 1, Math.max(0, Math.round(viewport.scrollLeft / step)))
+    setActiveIndex((prev) => (prev === index ? prev : index))
+  }
+
+  const isPaused = userPaused || touchActive || autoSuspended
 
   return (
     <section className="use-cases" aria-labelledby="use-cases-title">
@@ -131,7 +241,7 @@ export default function UseCaseSlider() {
         </div>
 
         <div
-          className="use-cases__viewport"
+          className={`use-cases__viewport${isPaused ? ' is-paused' : ''}`}
           ref={viewportRef}
           role="region"
           aria-roledescription="carousel"
@@ -140,6 +250,8 @@ export default function UseCaseSlider() {
           onKeyDown={handleKeyDown}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchCancel}
+          onScroll={handleScroll}
           style={{
             '--carousel-width': `${geometry.width}px`,
             '--card-width': `${geometry.cardWidth}px`,
@@ -172,6 +284,29 @@ export default function UseCaseSlider() {
           </div>
         </div>
 
+        <div className="use-cases__controls">
+          <div className="use-cases__dots" role="group" aria-label="Slide navigation">
+            {useCases.map((item, index) => (
+              <button
+                key={item.title}
+                type="button"
+                className={`use-case-dot${index === activeIndex ? ' is-active' : ''}`}
+                onClick={() => goToSlide(index)}
+                aria-label={`Show ${item.title} slide`}
+                aria-current={index === activeIndex ? 'true' : undefined}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            className="use-cases__toggle"
+            onClick={handleToggleAutoplay}
+            aria-label={userPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation'}
+          >
+            {userPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
+            <span>{userPaused ? 'Play' : 'Pause'}</span>
+          </button>
+        </div>
       </div>
     </section>
   )

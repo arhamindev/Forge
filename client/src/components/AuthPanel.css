@@ -166,4 +166,19 @@
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .auth-tab {
+    min-height: 44px;
+  }
+
+  .auth-link {
+    min-height: 36px;
+    padding: 6px 0;
+  }
+
+  .password-field__toggle {
+    right: 2px;
+    width: 44px;
+    height: 44px;
+  }
 }

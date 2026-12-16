@@ -426,6 +426,12 @@
   }
 }
 
+@media (min-width: 760px) and (max-width: 900px) {
+  .parts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 620px) {
   .parts-section__top {
     margin-bottom: 19px;
@@ -460,7 +466,17 @@
 
   .parts-sort select {
     max-width: 138px;
-    font-size: 11px;
+    font-size: 16px;
+  }
+
+  .parts-search input,
+  .parts-filter-panel select,
+  .parts-price-input input {
+    font-size: 16px;
+  }
+
+  .category-pill {
+    min-height: 44px;
   }
 
   .parts-filter-panel,

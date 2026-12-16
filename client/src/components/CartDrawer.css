@@ -508,6 +508,11 @@
     font-size: 26px;
   }
 
+  .cart-drawer__close {
+    width: 44px;
+    height: 44px;
+  }
+
   .cart-drawer__body {
     padding: 16px 18px 18px;
   }
@@ -529,6 +534,21 @@
 
   .cart-drawer-line__total {
     font-size: 16px;
+  }
+
+  .cart-drawer-qty button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cart-drawer-line__remove {
+    min-height: 36px;
+    padding: 4px 0;
+  }
+
+  .cart-drawer__clear {
+    min-height: 40px;
+    padding: 6px 2px;
   }
 
   .cart-drawer-build {
