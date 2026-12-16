@@ -1,55 +1,152 @@
-# FORGE: Build Your Perfect PC
+# FORGE: Plan, build, and understand your PC
 
-**FORGE** is a modern PC building and hardware recommendation platform designed to simplify the process of planning, configuring, and discovering custom PC builds.
+**FORGE** is a PC planning and hardware discovery demo. It combines a fictional component catalog, a compatibility-checked PC Builder, budget-based plan generation, illustrative games & software profiles, and a global FORGE AI Agent that works from live page and build context.
 
-Whether you're assembling your first gaming PC, upgrading an existing setup, or exploring hardware combinations for demanding workloads, FORGE aims to provide a streamlined experience for making informed hardware decisions.
+> **Demo data notice:** All product names, maker labels, specifications, prices, and images/artwork in the catalog are fictional demo data — not real products or live retail offers. Games & software profiles are illustrative planning targets, not published system requirements. FORGE checks only the attributes present in the demo data; see [Compatibility checks](#compatibility-checks) for what is and is not verified.
 
-The platform brings PC components, custom configurations, compatibility considerations, budget-oriented recommendations, and performance-focused insights into one cohesive environment.
+## Tech stack
 
-## Overview
+- **Frontend:** React 19, Vite 8, React Router 7, Lucide icons, custom CSS design system, Oxlint
+- **Domain engine:** plain ESM module in `shared/buildEngine.js` used by both client and server
+- **Backend:** zero-dependency Node.js HTTP server (`server/`) with OpenAI-compatible AI integration when configured
+- **Tests:** Node's built-in test runner (`node --test`)
 
-Building a PC can be overwhelming, especially for users unfamiliar with component compatibility, hardware specifications, performance differences, and budget optimization.
+## Quick start
 
-FORGE aims to bridge that gap by providing an intuitive platform where users can explore hardware, create custom configurations, and discover builds tailored to their requirements.
+Requirements: Node.js **20.12+** (developed on Node 24). No root or server npm dependencies are needed; the client dependencies live in `client/package.json`.
 
-Rather than simply listing components, the long-term vision is to develop an intelligent PC building ecosystem that combines hardware discovery, configuration tools, performance insights, and personalized recommendations.
+```bash
+# development: starts API server on :3001 and Vite client on :5173
+npm run dev
 
-## Core Features
+# or run them separately
+npm run dev:server
+npm run dev:client
 
-- **Custom PC Builder**: Configure a PC using individual hardware components and create personalized builds.
-- **Budget-Based Recommendations**: Discover component combinations and build suggestions based on available budgets.
-- **Hardware Discovery**: Explore processors, graphics cards, motherboards, memory, storage, power supplies, and other essential components.
-- **Compatibility Awareness**: Help users identify compatible hardware combinations and avoid common configuration mistakes.
-- **Performance-Oriented Suggestions**: Explore hardware recommendations for gaming, productivity, content creation, and other workloads.
-- **Game & Software Recommendations**: Discover hardware configurations suited to specific games and software requirements.
-- **Modern User Experience**: A clean, responsive interface focused on usability, clarity, and efficient navigation.
+# production build + serve the built SPA and API from one server
+npm run build
+npm start
 
-## Vision
+# quality checks
+npm run lint
+npm test
+```
 
-FORGE is envisioned as more than a component selection tool.
+Open http://127.0.0.1:5173 in development (Vite proxies `/api` to `http://127.0.0.1:3001`).
+In production after `npm run build`, `npm start` serves the built client and API from http://127.0.0.1:3001.
 
-The long-term goal is to evolve it into a comprehensive PC building platform where users can research hardware, compare configurations, discover optimized builds, and make better purchasing decisions without navigating multiple disconnected resources.
+Other scripts: `npm run preview` runs the Vite preview server for `client/dist`.
 
-## Tech Stack
+## Environment configuration
 
-The project is being developed as a full-stack web application, with technologies and architecture evolving throughout development.
+Copy `.env.example` to `.env` in the project root (the server loads it if present) or pass variables through your shell/process manager. `.env` is ignored by git.
 
-Planned areas include:
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | API server port, default `3001` |
+| `HOST` | API bind address, default `127.0.0.1` |
+| `CORS_ORIGIN` | Optional comma-separated origins allowed to call the API directly; otherwise dev localhost origins are allowed |
+| `AI_API_KEY` | Optional **server-side only** key for an OpenAI-compatible chat endpoint. Leave empty for local guide mode |
+| `AI_BASE_URL` | Optional base URL, default `https://api.openai.com/v1` |
+| `AI_MODEL` | Optional model name, default `gpt-4o-mini` |
+| `AI_TIMEOUT_MS` | Optional AI request timeout, default `25000` |
+| `VITE_AGENT_API_URL` | Optional client build-time override for the API base URL; normally leave empty so `/api` is same-origin/proxied |
 
-- Frontend: React
-- Backend: Node.js & Express
-- Database: MongoDB
-- API Integrations: Hardware and performance-related data sources
-- Additional technologies: To be introduced as the platform evolves.
+**AI security:** `AI_API_KEY` is read only in `server/src/services/agentService.js`. It is never included in API responses, logs, prompts sent to the client, or frontend code. `/api/agent/status` reports only the mode and model name.
 
-## Project Status
+### AI modes (honest behavior)
 
-🚧 **In Active Development**
+- **`local` (default, no credentials required):** The agent answers from the FORGE demo catalog, the build engine, and the live page/build context via `server/src/services/localAgent.js`. Replies are deterministic and clearly labeled as local guide output. The widget shows a `Local guide` badge.
+- **`ai` (requires `AI_API_KEY` on the server):** `/api/agent/chat` calls `${AI_BASE_URL}/chat/completions` with a server-built system prompt containing the current page context, saved build summary, demo catalog, and illustrative profiles. The model is instructed to return JSON with `reply`, safe internal `actions`, and `suggestions`. The widget shows an `AI provider` badge.
+- **Provider failure:** If the AI request fails, times out, or returns an unusable response, the server falls back to the local guide reply and appends a note explaining that the configured AI provider was unavailable. The response reports `mode: "local"` so the UI badge is updated honestly.
 
-FORGE is an evolving project focused on building practical full-stack development experience while creating a useful, scalable PC building platform.
+No external AI call is made from the browser.
 
-Features, integrations, and architecture may change as development progresses.
+## API
 
----
+| Method | Route | Description |
+| --- | --- | --- |
+| `GET` | `/api/health` | Server status, uptime, timestamp |
+| `GET` | `/api/agent/status` | Agent mode (`local` / `ai`), configured flag, model name, disclaimer |
+| `POST` | `/api/agent/chat` | Body: `{ messages: [{ role, content }], context: { page, build } }`. Returns `{ reply, mode, actions, suggestions }` |
 
-**FORGE — Configure. Optimize. Build.**
+`POST /api/agent/chat` validates the payload (non-empty message list ending in a user message, 16-message / 4000-char limits, 64 KB body limit), sanitizes actions to internal `/` paths, and returns JSON errors with `error.code` / `error.message`.
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Home with entry paths, featured components, use cases, budget strip, sample builds, games preview, how-it-works, trust |
+| `/products` | Component catalog with category strip, search, manufacturer/price filters, sort, states |
+| `/products/category/:categorySlug` | Catalog filtered to one of 8 categories |
+| `/products/part/:partId` | Component detail with demo specs, build compatibility, related parts |
+| `/builder` | PC Builder with 8 slots, picker modal, live compatibility panel, quick-start demo plan, auto-save |
+| `/budget` | Budget finder with preset budgets, four use cases, three strategies, dynamic minimum budget |
+| `/games` | Games & software profiles with search, kind filter, sort, suitability comparison |
+| `/games/:profileId` | Profile detail with demo targets vs saved build and a matching budget plan |
+| `/builds` | Five sample builds generated from the demo engine |
+| `*` | Not-found page |
+
+## Project structure
+
+```
+client/                  React + Vite frontend
+  src/assets/            Existing brand artwork + custom FORGE Agent mascot images
+  src/components/        Shared UI: header, footer, cards, picker modal, compatibility panel, AI widget
+  src/pages/             Home, Builder, Budget, Games, GameDetail, ComponentDetail, SampleBuilds, NotFound
+  src/context/           BuildContext (auto-saved build) and AgentContext (global chat/history/page context)
+  src/data/              Fictional demo catalog (80 parts) and illustrative profiles (8)
+  src/services/          Catalog loader (static JSON imports) and agent HTTP client
+  src/lib/               Category metadata and shared sample build scenarios
+  src/styles/            Shared UI primitives (ui.css)
+server/                  Zero-dependency Node HTTP API + static production serving
+  src/services/          AI provider integration + deterministic local agent
+  src/controllers/       Request validation and handlers
+  src/routes/            API route table
+  src/middleware/        JSON body/error/CORS helpers
+shared/buildEngine.js    Compatibility rules, budget generator, suitability, related parts
+scripts/dev.mjs          Runs API server and Vite together
+tests/                   Engine, local agent, AI service, and HTTP server tests
+```
+
+## Compatibility checks
+
+FORGE reports only what can be verified from the demo specs:
+
+- **CPU ↔ motherboard socket** must match (`AM5` or LGA-family matching).
+- **CPU cooler** must list mounting support for the CPU socket.
+- **Motherboard form factor ↔ case** must fit (`E-ATX → ATX → Micro-ATX → Mini-ITX` support hierarchy).
+- **Memory generation ↔ motherboard** must match (AM5 demo boards are treated as DDR5; unlisted board memory type produces a warning).
+- **Radiator clearance warning** when a liquid cooler lists a radiator size and the case does not list radiator support.
+- **Completeness:** all 8 required slots must be filled.
+
+Not calculated because the demo data does not list them: GPU length, air-cooler height, case fan support, and component power draw vs PSU wattage. These limits are disclosed in the Builder, component detail pages, and agent replies.
+
+## Budget engine and suitability
+
+- **Budget plans:** starts from the cheapest compatible 8-part base (`$562` in the demo catalog), then allocates remaining budget across value, balanced, and future-room strategies using use-case weights. Plans are deduplicated, sorted, complete, and checked.
+- **Suitability:** compares four demo metrics (CPU cores, GPU VRAM, RAM, storage) against minimum/recommended targets in the 8 illustrative profiles. Overall statuses: `no-build`, `incomplete`, `below-minimum`, `meets-minimum`, `meets-recommended`.
+- **Local storage keys:** saved build `forge.build.v1`, agent history `forge.agent.history.v1`, region preference `forge.country.v1`, cinematic intro completion `forge_intro_completed`.
+
+## Cinematic intro (development reset)
+
+On the first visit to `/` (when `forge_intro_completed` is not set in localStorage), FORGE plays the one-time cinematic 3D intro and waits for the visitor to press **EXPLORE FORGE** before persisting `forge_intro_completed = true` and revealing the homepage. Visiting any other route, reloading after completion, or navigating back to Home does not replay it. With `prefers-reduced-motion` or unavailable WebGL/model loading, a simplified static intro with the same CTA is shown.
+
+To replay the intro during development, clear the flag in the browser console (there is intentionally no visitor-facing reset button):
+
+```js
+localStorage.removeItem('forge_intro_completed')
+```
+
+Then reload the page on `/`. The 3D hardware uses the GLB files in `client/src/assets/models/` (`desktop-processor.glb`, `graphics-card.glb`, `motherboard.glb`, `nvme-ssd.glb`, `pc-case.glb`, `power-supply.glb`, `ram-kit.glb`); the black hole is procedurally built with Three.js shaders, geometry, and point particles.
+
+## FORGE Agent widget
+
+The widget is mounted once in `App.jsx` and is available on every page. It keeps conversation history across route navigation (persisted in localStorage), sends current page context plus the saved build summary with each request, shows typing/error/retry states, renders assistant action links, and uses the existing custom mascot files at `client/src/assets/agent-image.png` (launcher/avatar) and `client/src/assets/agent-full-body-image.png` (welcome panel).
+
+## External requirements / not included
+
+- Real hardware data, retail pricing, or stock APIs are **not** integrated; the catalog and profiles are fictional demo data.
+- AI mode requires your own OpenAI-compatible provider credentials (`AI_API_KEY`, optionally `AI_BASE_URL` and `AI_MODEL`) configured on the server.
+- User accounts, cloud sync, and persistent shareable builds are not implemented; the build and chat history are stored locally in the browser.
+- No database is used.

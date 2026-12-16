@@ -1,0 +1,140 @@
+.intro-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+}
+
+.intro-reveal-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #000;
+  pointer-events: none;
+  animation: intro-curtain-out 900ms cubic-bezier(0.38, 0, 0.2, 1) 160ms forwards;
+}
+
+@keyframes intro-curtain-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.site-shell.is-intro-revealing .site-header {
+  animation: intro-nav-in 720ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.site-shell.is-intro-revealing .home-hero__content > * {
+  animation: intro-rise-in 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.site-shell.is-intro-revealing .home-hero__content > :nth-child(1) {
+  animation-delay: 220ms;
+}
+
+.site-shell.is-intro-revealing .home-hero__content > :nth-child(2) {
+  animation-delay: 300ms;
+}
+
+.site-shell.is-intro-revealing .home-hero__content > :nth-child(3) {
+  animation-delay: 380ms;
+}
+
+.site-shell.is-intro-revealing .home-hero__content > :nth-child(4) {
+  animation-delay: 460ms;
+}
+
+.site-shell.is-intro-revealing .home-hero__content > :nth-child(5) {
+  animation-delay: 540ms;
+}
+
+.site-shell.is-intro-revealing .home-hero__visual {
+  animation: intro-fade-in 900ms ease 300ms both;
+}
+
+.site-shell.is-intro-revealing .home-page > :not(.home-hero) {
+  animation: intro-rise-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.site-shell.is-intro-revealing .home-page > :nth-child(2) {
+  animation-delay: 420ms;
+}
+
+.site-shell.is-intro-revealing .home-page > :nth-child(3) {
+  animation-delay: 460ms;
+}
+
+.site-shell.is-intro-revealing .home-page > :nth-child(4) {
+  animation-delay: 500ms;
+}
+
+.site-shell.is-intro-revealing .home-page > :nth-child(5) {
+  animation-delay: 540ms;
+}
+
+.site-shell.is-intro-revealing .home-page > :nth-child(6) {
+  animation-delay: 580ms;
+}
+
+.site-shell.is-intro-revealing .home-page > :nth-child(n + 7) {
+  animation-delay: 600ms;
+}
+
+.site-shell.is-intro-revealing .site-footer {
+  animation: intro-fade-in 800ms ease 650ms both;
+}
+
+.site-shell.is-intro-revealing .agent-launcher {
+  animation: intro-fade-in 700ms ease 750ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-reveal-curtain {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+
+  .site-shell.is-intro-revealing .site-header,
+  .site-shell.is-intro-revealing .home-hero__content > *,
+  .site-shell.is-intro-revealing .home-hero__visual,
+  .site-shell.is-intro-revealing .home-page > :not(.home-hero),
+  .site-shell.is-intro-revealing .site-footer,
+  .site-shell.is-intro-revealing .agent-launcher {
+    animation: none;
+  }
+}

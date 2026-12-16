@@ -5,19 +5,19 @@ import './TrustSection.css'
 const benefits = [
   {
     title: 'Start with what matters to you',
-    description: 'Explore six common PC goals, each with a short note on the kind of performance to prioritize.',
-    detail: 'Helpful starting points, not benchmark promises.',
+    description: 'Choose a workload in the Budget finder and get compatible plans that prioritize the parts that matter for it.',
+    detail: 'Weighted planning strategies, not benchmark promises.',
     icon: Compass,
   },
   {
-    title: 'See example builds up front',
-    description: 'Compare the Everyday and Creator examples by intended use, summary, and clearly marked demo price.',
-    detail: 'A simple way to see how a build can be presented.',
+    title: 'See example builds and plans up front',
+    description: 'Compare generated sample builds or value, balanced, and future-room budget plans with the reasoning shown.',
+    detail: 'Every plan can be loaded into the Builder and edited.',
     icon: PanelsTopLeft,
   },
   {
     title: 'Know what’s illustrative',
-    description: 'Sample configurations and demo prices are labeled, so they’re not mistaken for live product quotes.',
+    description: 'Demo catalog prices, placeholder artwork, and game profiles are labeled clearly, and compatibility limits are spelled out.',
     detail: 'Clear context while you explore.',
     icon: Eye,
   },
@@ -25,11 +25,11 @@ const benefits = [
 
 export default function TrustSection() {
   return (
-    <section className="trust-section" aria-labelledby="trust-section-title">
+    <section className="trust-section" id="why-forge" aria-labelledby="trust-section-title">
       <div className="trust-section__inner">
         <header className="trust-section__heading">
-          <p className="trust-section__eyebrow">Why Forge</p>
-          <h2 className="trust-section__title" id="trust-section-title">Why build with Forge?</h2>
+          <p className="trust-section__eyebrow">Why FORGE</p>
+          <h2 className="trust-section__title" id="trust-section-title">Why build with FORGE?</h2>
           <p className="trust-section__intro">
             Explore PC choices with clear context at every step.
           </p>

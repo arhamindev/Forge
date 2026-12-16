@@ -1,0 +1,27 @@
+export const SAMPLE_SCENARIOS = [
+  {
+    id: 'everyday-700',
+    label: 'Everyday & office starter',
+    cardTitle: 'The Everyday Build',
+    use: 'Everyday + study',
+    budget: 700,
+    useCase: 'general',
+    summary: 'A complete, compatible demo starter for browsing, study, and office work.',
+    imageKey: 'everyday',
+  },
+  {
+    id: 'gaming-1200',
+    label: 'Balanced 1440p-style gaming',
+    cardTitle: 'The Gaming Build',
+    use: 'Gaming + creation',
+    budget: 1200,
+    useCase: 'gaming',
+    summary: 'A balanced demo configuration for smooth gaming with room to create.',
+    imageKey: 'gaming',
+  },
+  { id: 'gaming-1800', label: 'High-refresh gaming', budget: 1800, useCase: 'gaming' },
+  { id: 'software-development-1100', label: 'Software development workstation', budget: 1100, useCase: 'software-development' },
+  { id: 'video-editing-1700', label: 'Video editing workstation', budget: 1700, useCase: 'video-editing' },
+  { id: 'motion-graphics-1500', label: 'Motion graphics & animation studio', budget: 1500, useCase: 'motion-graphics' },
+  { id: 'graphic-design-1000', label: 'Graphic design & branding desk', budget: 1000, useCase: 'graphic-design' },
+]

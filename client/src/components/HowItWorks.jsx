@@ -5,33 +5,33 @@ import './HowItWorks.css'
 const steps = [
   {
     title: 'Choose your goal',
-    description: 'Start with what you want to do: play, create, stream, or handle everyday tasks.',
+    description: 'Start from a workload in the Budget finder, a game or software profile, or jump straight into the PC Builder.',
     icon: Target,
-    note: 'Use the goals above for inspiration.',
+    note: 'Gaming, video editing, motion graphics, graphic design, 3D modeling, audio production, software development, and everyday use are supported.',
   },
   {
     title: 'Pick your components',
-    description: 'The CPU runs instructions, the graphics card draws visuals, memory keeps work flowing, and storage holds your files.',
+    description: 'Browse eight demo categories with search, filters, and sorting, then add parts to your build or cart — or load a complete plan.',
     icon: Cpu,
-    note: 'Learn what each part contributes.',
+    note: '80 fictional demo parts with clearly marked sample artwork.',
   },
   {
     title: 'Check compatibility',
-    description: 'Compare the processor socket, motherboard size, power needs, and connectors before buying.',
+    description: 'FORGE checks CPU and motherboard sockets, cooler mounting, case form factor support, memory generation, and radiator warnings as you build.',
     icon: CheckCircle2,
-    note: 'Manual check. Automated flags are not available yet.',
+    note: 'Checks use explicit demo specs. GPU length, cooler height, and power draw are disclosed as not calculated.',
   },
   {
-    title: 'Understand performance',
-    description: 'Match your processor, graphics, and memory to the apps and games you care about.',
+    title: 'Understand fit',
+    description: 'Compare your build’s demo metrics against illustrative game and software planning targets by minimum and recommended tier.',
     icon: Gauge,
-    note: 'Guidance only. Live benchmark estimates are not available yet.',
+    note: 'Suitability is an estimate from demo metrics, not benchmark or frame-rate data.',
   },
   {
-    title: 'Review your build',
-    description: 'Keep a list of your chosen parts and their prices so you can check the full plan before buying.',
+    title: 'Review and iterate',
+    description: 'See your estimated demo total, save your build in this browser, compare budget strategies, and load plans back into the Builder.',
     icon: ClipboardList,
-    note: 'Manual summary. Automatic totals are not available yet.',
+    note: 'Builds auto-save locally. Nothing is purchased and prices are fictional.',
   },
 ]
 
@@ -48,7 +48,7 @@ export default function HowItWorks() {
         </header>
 
         <p className="how-it-works__status">
-          <span aria-hidden="true" /> This is a planning guide. Forge's automated PC builder is not available yet.
+          <span aria-hidden="true" /> The PC Builder, Budget finder, and compatibility checks are live using FORGE&apos;s fictional demo catalog.
         </p>
 
         <ol className="how-steps">
@@ -72,11 +72,11 @@ export default function HowItWorks() {
 
         <div className="how-it-works__cta-row">
           <div>
-            <h3>Ready to explore parts?</h3>
-            <p>The builder is not connected yet. You can start with Forge's existing components link.</p>
+            <h3>Ready to start building?</h3>
+            <p>Open the PC Builder to pick parts, or ask the FORGE Agent in the corner for help.</p>
           </div>
-          <Link className="how-it-works__cta" to="/products">
-            Start building <ArrowUpRight size={18} aria-hidden="true" />
+          <Link className="how-it-works__cta" to="/builder">
+            Open PC Builder <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </div>

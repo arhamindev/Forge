@@ -2,5 +2,21 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
+import { BuildProvider } from './context/BuildContext.jsx'
+import { CartProvider } from './context/CartContext.jsx'
+import { AgentProvider } from './context/AgentContext.jsx'
 import './index.css'
-createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <BuildProvider>
+        <CartProvider>
+          <AgentProvider>
+            <App />
+          </AgentProvider>
+        </CartProvider>
+      </BuildProvider>
+    </BrowserRouter>
+  </StrictMode>,
+)

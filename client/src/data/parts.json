@@ -698,5 +698,105 @@
     "specs": "Open-frame test bench / ATX support demo",
     "manufacturer": "Forge Sample",
     "demo": true
+  },
+  {
+    "id": "cooler-01",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Breeze Slim 90",
+    "price": "$29",
+    "specs": "Low-profile air cooler / 92 mm demo fan / AM5 demo mounting",
+    "manufacturer": "Forge Sample",
+    "demo": true
+  },
+  {
+    "id": "cooler-02",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Breeze Slim 120",
+    "price": "$39",
+    "specs": "Single-tower air cooler / 120 mm demo fan / AM5 demo mounting",
+    "manufacturer": "Northstar Demo",
+    "demo": true
+  },
+  {
+    "id": "cooler-03",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Breeze Dual 140",
+    "price": "$59",
+    "specs": "Dual-fan air cooler / 140 mm demo fans / AM5 & LGA demo mounting",
+    "manufacturer": "Signal Works",
+    "demo": true
+  },
+  {
+    "id": "cooler-04",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Northwind Air 120",
+    "price": "$49",
+    "specs": "Single-tower air cooler / 120 mm demo fan / AM5 demo mounting",
+    "manufacturer": "Forge Sample",
+    "demo": true
+  },
+  {
+    "id": "cooler-05",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Northwind Air 160",
+    "price": "$69",
+    "specs": "Dual-tower air cooler / 120 mm demo fans / AM5 & LGA demo mounting",
+    "manufacturer": "Northstar Demo",
+    "demo": true
+  },
+  {
+    "id": "cooler-06",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Cascade 240 AIO",
+    "price": "$89",
+    "specs": "All-in-one liquid cooler / 240 mm demo radiator / AM5 & LGA demo mounting",
+    "manufacturer": "Signal Works",
+    "demo": true
+  },
+  {
+    "id": "cooler-07",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Cascade 360 AIO",
+    "price": "$129",
+    "specs": "All-in-one liquid cooler / 360 mm demo radiator / AM5 & LGA demo mounting",
+    "manufacturer": "Forge Sample",
+    "demo": true
+  },
+  {
+    "id": "cooler-08",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Signal Frost 120",
+    "price": "$59",
+    "specs": "Single-fan liquid cooler / 120 mm demo radiator / LGA demo mounting",
+    "manufacturer": "Northstar Demo",
+    "demo": true
+  },
+  {
+    "id": "cooler-09",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Signal Frost 280 AIO",
+    "price": "$109",
+    "specs": "All-in-one liquid cooler / 280 mm demo radiator / AM5 & LGA demo mounting",
+    "manufacturer": "Signal Works",
+    "demo": true
+  },
+  {
+    "id": "cooler-10",
+    "category": "CPU Cooler",
+    "mark": "COOLER",
+    "name": "Signal Frost 360 AIO",
+    "price": "$149",
+    "specs": "All-in-one liquid cooler / 360 mm demo radiator / AM5 & LGA demo mounting",
+    "manufacturer": "Forge Sample",
+    "demo": true
   }
 ]

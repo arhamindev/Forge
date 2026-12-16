@@ -10,7 +10,7 @@ export default function CustomerConfidence() {
           <p className="customer-confidence__eyebrow">Before you build</p>
           <h2 id="customer-confidence-title">Clear information, no guesswork.</h2>
           <p className="customer-confidence__intro">
-            No verified customer reviews or warranty, delivery, assembly, or support details are published here yet. The ready-made PCs above are demo configurations, not completed customer builds.
+            No verified customer reviews or warranty, delivery, assembly, or support details are published here. All catalog parts, prices, sample builds, and game or software profiles are fictional demo data.
           </p>
         </div>
 
@@ -20,7 +20,7 @@ export default function CustomerConfidence() {
           </div>
           <div className="customer-confidence__panel-copy">
             <h3>What you can explore today</h3>
-            <p>Read the planning guide or review the clearly labeled sample builds.</p>
+            <p>Build a PC, generate budget plans, compare game profiles, or review the planning guide.</p>
           </div>
           <div className="customer-confidence__actions">
             <Link className="customer-confidence__primary" to="/#how-it-works">

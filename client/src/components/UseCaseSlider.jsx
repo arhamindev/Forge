@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import gamingImage from '../assets/use-gaming.webp'
-import designImage from '../assets/use-design.webp'
-import videoEditingImage from '../assets/use-video-editing.webp'
-import streamingImage from '../assets/use-streaming.webp'
-import modelingImage from '../assets/use-3d-modeling.webp'
-import everydayImage from '../assets/use-everyday.webp'
+import gamingImage from '../assets/images/use-gaming.webp'
+import designImage from '../assets/images/use-design.webp'
+import videoEditingImage from '../assets/images/use-video-editing.webp'
+import streamingImage from '../assets/images/use-streaming.webp'
+import modelingImage from '../assets/images/use-3d-modeling.webp'
+import everydayImage from '../assets/images/use-everyday.webp'
 import './UseCaseSlider.css'
 
 const useCases = [
@@ -16,6 +16,8 @@ const useCases = [
     performance: 'Powerful GPU · High refresh',
     image: gamingImage,
     alt: 'A vivid gaming setup with a monitor and RGB-lit PC',
+    to: '/budget?budget=1200&use=gaming',
+    cta: 'Plan a gaming PC',
   },
   {
     title: 'Graphic Design',
@@ -23,6 +25,8 @@ const useCases = [
     performance: 'Color-accurate · Responsive',
     image: designImage,
     alt: 'Colorful design work displayed on a creative workspace',
+    to: '/budget?budget=1300&use=graphic-design',
+    cta: 'Plan a design PC',
   },
   {
     title: 'Video Editing',
@@ -30,6 +34,8 @@ const useCases = [
     performance: 'Many cores · Fast storage',
     image: videoEditingImage,
     alt: 'Video editing timeline and preview on a desktop monitor',
+    to: '/budget?budget=1800&use=video-editing',
+    cta: 'Plan an editing PC',
   },
   {
     title: 'YouTube & Streaming',
@@ -37,6 +43,8 @@ const useCases = [
     performance: 'Strong CPU · Clear capture',
     image: streamingImage,
     alt: 'A streaming desk with microphone, camera, and lighting',
+    to: '/budget?budget=1400&use=video-editing',
+    cta: 'Plan a streaming PC',
   },
   {
     title: '3D Modeling',
@@ -44,6 +52,8 @@ const useCases = [
     performance: 'GPU acceleration · More RAM',
     image: modelingImage,
     alt: 'A detailed three-dimensional digital model on screen',
+    to: '/budget?budget=2000&use=3d-modeling',
+    cta: 'Plan a 3D workstation',
   },
   {
     title: 'Everyday Use',
@@ -51,6 +61,8 @@ const useCases = [
     performance: 'Efficient · Dependable',
     image: everydayImage,
     alt: 'A clean everyday work desk with a computer',
+    to: '/budget?budget=700&use=general',
+    cta: 'Plan an everyday PC',
   },
 ]
 
@@ -114,7 +126,7 @@ export default function UseCaseSlider() {
           <div>
             <p className="use-cases__eyebrow">Start with what matters</p>
             <h2 className="use-cases__title" id="use-cases-title">What are you building for?</h2>
-            <p className="use-cases__intro">Choose your focus. We’ll help you find the right balance of performance.</p>
+            <p className="use-cases__intro">Choose your focus and jump into an interactive budget plan for that workload.</p>
           </div>
         </div>
 
@@ -141,7 +153,7 @@ export default function UseCaseSlider() {
               <div className="use-cases__group" key={isDuplicate ? 'duplicate' : 'primary'} aria-hidden={isDuplicate}>
                 {useCases.map((item, itemIndex) => (
                   <article className="use-case" key={item.title} role="group" aria-roledescription="slide" aria-label={`${item.title}, ${itemIndex + 1} of ${useCases.length}`}>
-                    <Link className="use-case__link" to="/builds" tabIndex={isDuplicate ? -1 : 0} aria-label={`${item.title}: ${item.description} Browse ready-made builds`}>
+                    <Link className="use-case__link" to={item.to} tabIndex={isDuplicate ? -1 : 0} aria-label={`${item.title}: ${item.description} ${item.cta}`}>
                       <div className="use-case__image-wrap">
                         <img className="use-case__image" src={item.image} alt={item.alt} loading="lazy" />
                         <span className="use-case__number">0{itemIndex + 1}</span>
