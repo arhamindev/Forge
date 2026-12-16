@@ -60,7 +60,7 @@ const SLOT_HINTS = {
 
 export default function BuilderPage() {
   const { selected, selectedParts, evaluation, removeSlot, clearBuild, loadFromArray } = useBuild()
-  const { addBuildToCart, isBuildInCart } = useCart()
+  const { addBuildToCart, isBuildInCart, openDrawer } = useCart()
   const [pickerSlot, setPickerSlot] = useState(null)
   const [notice, setNotice] = useState('')
   const [confirmAction, setConfirmAction] = useState(null)
@@ -279,9 +279,9 @@ export default function BuilderPage() {
                 <div className="builder-aside__actions">
                   {canAddBuildToCart ? (
                     customBuildInCart ? (
-                      <Link className="btn btn--primary" to="/cart">
+                      <button type="button" className="btn btn--primary" onClick={openDrawer}>
                         <ShoppingCart size={16} aria-hidden="true" /> In cart · View cart
-                      </Link>
+                      </button>
                     ) : (
                       <button type="button" className="btn btn--primary" onClick={handleAddBuildToCart}>
                         <ShoppingCart size={16} aria-hidden="true" /> Add complete build to cart

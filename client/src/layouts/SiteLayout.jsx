@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom'
 import ScrollManager from '../components/ScrollManager.jsx'
 import SiteHeader from '../components/SiteHeader.jsx'
 import Footer from '../components/Footer.jsx'
+import CartDrawer from '../components/CartDrawer.jsx'
 import AIAgentWidget from '../components/AIAgentWidget.jsx'
 import { useIntroEntryReveal } from '../features/intro/EntryBoundary.jsx'
 
@@ -17,6 +18,7 @@ export default function SiteLayout() {
         <Outlet />
       </main>
       <Footer />
+      <CartDrawer />
       <AIAgentWidget />
     </div>
   )

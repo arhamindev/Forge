@@ -23,6 +23,7 @@ import {
   generateRecommendations,
 } from '@shared/buildEngine.js'
 import { getPartsSync, getProfilesSync } from '../services/catalog.js'
+import { useCart } from '../context/CartContext.jsx'
 import PartCard from './PartCard.jsx'
 import './HomeDiscover.css'
 
@@ -113,6 +114,7 @@ export function HomePaths() {
 
 export function HomeFeatured() {
   const [notice, setNotice] = useState('')
+  const { openDrawer } = useCart()
   const parts = getPartsSync()
   const featured = useMemo(
     () => FEATURED_IDS.map((id) => parts.find((part) => part.id === id)).filter(Boolean),
@@ -142,7 +144,11 @@ export function HomeFeatured() {
           <div className="home-featured__notice" role="status">
             <Check size={15} aria-hidden="true" />
             <span>{notice}</span>
-            <Link to={/cart/i.test(notice) ? '/cart' : '/builder'}>{/cart/i.test(notice) ? 'View cart' : 'Open Builder'}</Link>
+            {/cart/i.test(notice) ? (
+              <button type="button" className="home-featured__notice-link" onClick={openDrawer}>View cart</button>
+            ) : (
+              <Link to="/builder">Open Builder</Link>
+            )}
           </div>
         )}
       </div>

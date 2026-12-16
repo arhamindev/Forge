@@ -8,51 +8,29 @@
 .hero-pc__fallback {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
-  opacity: 0.92;
-  transition: opacity 0.9s ease;
+  opacity: 0.94;
+  filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.5));
   user-select: none;
-  z-index: 0;
-}
-
-.hero-pc--live.hero-pc--ready .hero-pc__fallback {
-  opacity: 0;
+  animation: hero-pc-reveal 0.95s ease both;
 }
 
 .hero-pc__floor {
   position: absolute;
   left: 50%;
   bottom: 6%;
+  z-index: 0;
   width: 62%;
   height: 18%;
   transform: translateX(-50%);
   background: radial-gradient(ellipse at center, rgba(86, 116, 255, 0.24) 0%, rgba(176, 140, 255, 0.12) 40%, transparent 72%);
   filter: blur(18px);
   opacity: 0.9;
-  z-index: 0;
-}
-
-.hero-pc__stage {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0;
-  transform: scale(1.018);
-  transition: opacity 1.15s ease, transform 1.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.hero-pc--ready .hero-pc__stage {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.hero-pc__stage canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
+  animation: hero-floor-in 1.1s ease both;
 }
 
 .hero-pc__annotations {
@@ -67,6 +45,10 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+.hero-pc__anchor {
+  animation: hero-label-in 0.55s ease both;
 }
 
 .hero-pc-label {
@@ -85,6 +67,7 @@
   -webkit-backdrop-filter: blur(8px);
   white-space: nowrap;
   will-change: transform;
+  animation: hero-label-in 0.55s ease both;
 }
 
 .hero-pc-label__tag {
@@ -103,40 +86,44 @@
   color: rgba(242, 245, 255, 0.94);
 }
 
-.hero-pc--live .hero-pc-label,
-.hero-pc--live .hero-pc__anchor {
-  opacity: 0;
+.hero-pc-label--gpu,
+.hero-pc__anchor--gpu {
+  animation-delay: 0.22s;
 }
 
-.hero-pc--live.hero-pc--ready .hero-pc-label,
-.hero-pc--live.hero-pc--ready .hero-pc__anchor {
-  animation: hero-label-in 0.55s ease both;
+.hero-pc-label--ram,
+.hero-pc__anchor--ram {
+  animation-delay: 0.34s;
 }
 
-.hero-pc--live.hero-pc--ready .hero-pc-label--gpu,
-.hero-pc--live.hero-pc--ready .hero-pc__anchor--gpu {
-  animation-delay: 2.12s;
+.hero-pc-label--cpu,
+.hero-pc__anchor--cpu {
+  animation-delay: 0.46s;
 }
 
-.hero-pc--live.hero-pc--ready .hero-pc-label--ram,
-.hero-pc--live.hero-pc--ready .hero-pc__anchor--ram {
-  animation-delay: 2.26s;
+.hero-pc-label--cooling,
+.hero-pc__anchor--cooling {
+  animation-delay: 0.58s;
 }
 
-.hero-pc--live.hero-pc--ready .hero-pc-label--cpu,
-.hero-pc--live.hero-pc--ready .hero-pc__anchor--cpu {
-  animation-delay: 2.4s;
+@keyframes hero-pc-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 0.94;
+    transform: scale(1);
+  }
 }
 
-.hero-pc--live.hero-pc--ready .hero-pc-label--cooling,
-.hero-pc--live.hero-pc--ready .hero-pc__anchor--cooling {
-  animation-delay: 2.54s;
-}
-
-.hero-pc--fallback .hero-pc-label,
-.hero-pc--fallback .hero-pc__anchor {
-  opacity: 1;
-  animation: none;
+@keyframes hero-floor-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.9;
+  }
 }
 
 @keyframes hero-label-in {
@@ -187,13 +174,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-pc__fallback,
-  .hero-pc__stage {
-    transition: none;
-  }
-
-  .hero-pc--live .hero-pc-label,
-  .hero-pc--live .hero-pc__anchor {
-    opacity: 1;
+  .hero-pc__floor,
+  .hero-pc-label,
+  .hero-pc__anchor {
     animation: none;
   }
 }

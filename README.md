@@ -1,6 +1,6 @@
 # FORGE: Plan, build, and understand your PC
 
-**FORGE** is a PC planning and hardware discovery demo. It combines a cinematic 3D homepage hero, a fictional component catalog, a compatibility-checked PC Builder, budget-based plan generation, illustrative games & software profiles, and a global FORGE AI Agent that works from live page and build context.
+**FORGE** is a PC planning and hardware discovery demo. It combines a premium static 3D-rendered homepage hero, a fictional component catalog, a compatibility-checked PC Builder, budget-based plan generation, illustrative games & software profiles, and a global FORGE AI Agent that works from live page and build context.
 
 > **Demo data notice:** All product names, maker labels, specifications, prices, and images/artwork in the catalog are fictional demo data — not real products or live retail offers. Games & software profiles are illustrative planning targets, not published system requirements. FORGE checks only the attributes present in the demo data; see [Compatibility checks](#compatibility-checks) for what is and is not verified.
 
@@ -76,7 +76,7 @@ No external AI call is made from the browser.
 
 | Route | Page |
 | --- | --- |
-| `/` | Home with 3D PC hero, entry paths, featured components, use cases, budget strip, sample builds, games preview, how-it-works, trust |
+| `/` | Home with static PC hero visual, entry paths, featured components, use cases, budget strip, sample builds, games preview, how-it-works, trust |
 | `/products` | Component catalog with category strip, search, manufacturer/price filters, sort, states |
 | `/products/category/:categorySlug` | Catalog filtered to one of 8 categories |
 | `/products/part/:partId` | Component detail with demo specs, build compatibility, related parts |
@@ -91,12 +91,12 @@ No external AI call is made from the browser.
 
 ```
 client/                  React + Vite frontend
-  src/assets/            Local 3D hardware GLBs, hero fallback WebPs, existing brand artwork, and FORGE Agent mascot images
-  src/components/        Shared UI: header, footer, cards, picker modal, compatibility panel, AI widget
-  src/features/hero/     Homepage 3D PC assembly, lighting, labels, and fallback handling
+  src/assets/            Local 3D hardware GLBs for the intro, static hero WebPs, existing brand artwork, and FORGE Agent mascot images
+  src/components/        Shared UI: header, footer, cards, cart drawer, picker modal, compatibility panel, AI widget
+  src/features/hero/     Static homepage PC visual and responsive hardware labels
   src/features/intro/    One-time cinematic intro scene
   src/pages/             Home, Builder, Budget, Games, GameDetail, ComponentDetail, SampleBuilds, NotFound
-  src/context/           BuildContext (auto-saved build) and AgentContext (global chat/history/page context)
+  src/context/           BuildContext (auto-saved build), CartContext (local cart + drawer UI), and AgentContext (global chat/history/page context)
   src/data/              Fictional demo catalog (80 parts) and illustrative profiles (8)
   src/services/          Catalog loader (static JSON imports) and agent HTTP client
   src/lib/               Category metadata and shared sample build scenarios
@@ -128,15 +128,19 @@ Not calculated because the demo data does not list them: GPU length, air-cooler 
 
 - **Budget plans:** starts from the cheapest compatible 8-part base (`$562` in the demo catalog), then allocates remaining budget across value, balanced, and future-room strategies using use-case weights. Plans are deduplicated, sorted, complete, and checked.
 - **Suitability:** compares four demo metrics (CPU cores, GPU VRAM, RAM, storage) against minimum/recommended targets in the 8 illustrative profiles. Overall statuses: `no-build`, `incomplete`, `below-minimum`, `meets-minimum`, `meets-recommended`.
-- **Local storage keys:** saved build `forge.build.v1`, agent history `forge.agent.history.v1`, region preference `forge.country.v1`, cinematic intro completion `forge_intro_completed`.
+- **Local storage keys:** saved build `forge.build.v1`, cart `forge.cart.v1`, agent history `forge.agent.history.v1`, region preference `forge.country.v1`, cinematic intro completion `forge_intro_completed`.
 
 ## Homepage hero visual
 
-The homepage hero lazily loads a real-time 3D PC build using React Three Fiber, Three.js, and drei with only local assets. No external embeds, model hosts, or runtime network requests are used. The scene assembles the black tempered-glass case, motherboard, graphics card, RAM, and cooling from the GLB files in `client/src/assets/models/` (`pc-case.glb`, `motherboard.glb`, `graphics-card.glb`, `ram-kit.glb`).
+The homepage hero renders a pre-rendered, high-resolution 3D PC build as a static responsive `<picture>` element using three transparent WebP assets: `hero-pc-fallback.webp` (desktop), `hero-pc-fallback-tall.webp` (tablet/portrait), and `hero-pc-fallback-mobile.webp` (mobile). No WebGL scene, canvas, or 3D model is loaded or rendered in the hero. The cinematic intro remains the only place that loads Three.js, React Three Fiber, drei, and the GLB models.
 
-On desktop, the build plays a restrained entrance: the case emerges from the dark, blue and violet internal lighting turns on in sequence, the subtly exploded GPU, RAM, and cooling parts settle into place, and a soft light sweep passes through the case. The settled scene keeps low-amplitude idle motion and gentle pointer-driven rotation. Four floating labels (GPU, CPU, RAM, COOLING) stay anchored to the 3D hardware through responsive layout changes.
+The visual keeps the dark blue-violet case lighting, glass reflections, depth, floor shadow, and subtle reveal animation from the original render. Four floating labels (GPU, CPU, RAM, COOLING) are positioned over the image using a responsive anchor profile and contained-image aspect calculation, so they stay aligned across desktop, tablet, and mobile sizes without overflow. The reveal and label animations respect `prefers-reduced-motion`.
 
-The component adapts its camera framing and quality tier for desktop, tablet, and mobile. It respects `prefers-reduced-motion`, skips real-time WebGL when unavailable, and falls back to pre-rendered transparent WebP artwork (`hero-pc-fallback.webp`, `hero-pc-fallback-tall.webp`, `hero-pc-fallback-mobile.webp`) selected through a responsive `<picture>` element. The same labels are shown over the fallback, so layout and content remain stable when WebGL, model loading, or motion is unavailable.
+## Navigation, region picker, and cart drawer
+
+The header keeps the FORGE brand, an icon-only globe region trigger, the cart trigger, and the IRIS menu orb. The IRIS menu contains the six site destinations and intentionally does not include Cart. The globe button opens the existing country picker dialog and exposes selected-region state through its accessible label and title.
+
+The cart is a right-side slide-in drawer opened only by clicking the header cart button or an explicit "View cart" control. Adding a single component or complete build updates the cart count and local storage silently without opening the drawer. The drawer shows added items with visuals, names, specifications, unit and line prices, quantity controls, removal, subtotal, demo checkout, clear-cart confirmation, and an empty state. It closes from its close button, backdrop click, or Escape, restores focus, locks background scrolling, and preserves the cart across route changes and reloads. The demo checkout flow simulates an order, records a local confirmation snapshot, and clears the cart without processing payment. The legacy `/cart` URL redirects to `/`.
 
 ## Cinematic intro (development reset)
 

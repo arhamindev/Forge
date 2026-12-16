@@ -34,11 +34,10 @@ function getStaticProfile() {
   return 'desktop'
 }
 
-export function HeroLabels({ labelRefs, staticMode }) {
+export function HeroLabels({ labelRefs }) {
   const containerRef = useRef(null)
 
   useEffect(() => {
-    if (!staticMode) return undefined
     const container = containerRef.current
     if (!container) return undefined
 
@@ -91,7 +90,7 @@ export function HeroLabels({ labelRefs, staticMode }) {
       observer.disconnect()
       window.removeEventListener('resize', place)
     }
-  }, [staticMode, labelRefs])
+  }, [labelRefs])
 
   const bind = (key, field) => (element) => {
     if (!labelRefs.current[key]) labelRefs.current[key] = {}

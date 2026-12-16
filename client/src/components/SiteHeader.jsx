@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { ArrowUpRight, ChevronDown, Globe2, ShoppingCart, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, Globe2, ShoppingCart, X } from 'lucide-react'
 import forgeLogo from '../assets/images/forge-logo.webp'
 import { useCart } from '../context/CartContext.jsx'
 
@@ -13,7 +13,6 @@ const menuLinks = [
   { label: 'Budget finder', to: '/budget' },
   { label: 'Games & software', to: '/games' },
   { label: 'Sample builds', to: '/builds' },
-  { label: 'Cart', to: '/cart' },
   { label: 'How it works', to: '/#how-it-works' },
 ]
 
@@ -29,7 +28,7 @@ export default function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false)
   const [isCountryPickerOpen, setIsCountryPickerOpen] = useState(false)
   const [selectedCountry, setSelectedCountry] = useState(readStoredCountry)
-  const { itemCount } = useCart()
+  const { itemCount, isDrawerOpen, openDrawer } = useCart()
   const closeMenu = () => setIsOpen(false)
 
   useEffect(() => {
@@ -65,6 +64,11 @@ export default function SiteHeader() {
     }
   }
 
+  function handleCartOpen() {
+    closeMenu()
+    openDrawer()
+  }
+
   return (
     <>
       <header className="site-header">
@@ -74,27 +78,32 @@ export default function SiteHeader() {
         </Link>
 
         <button
-          className="site-country-trigger"
+          className={`site-country-trigger${selectedCountry ? ' is-selected' : ''}${isCountryPickerOpen ? ' is-open' : ''}`}
           type="button"
           onClick={() => setIsCountryPickerOpen(true)}
           aria-label={selectedCountry ? `Selected region: ${selectedCountry}. Change region` : 'Choose a region'}
+          aria-haspopup="dialog"
+          aria-expanded={isCountryPickerOpen}
+          aria-controls="country-picker"
+          title={selectedCountry ? `Region: ${selectedCountry}. Change region` : 'Choose a region'}
         >
-          <Globe2 size={16} aria-hidden="true" />
-          <span className="site-country-trigger__label">{selectedCountry || 'Region'}</span>
-          <ChevronDown className="site-country-trigger__chevron" size={14} aria-hidden="true" />
+          <Globe2 size={18} aria-hidden="true" />
         </button>
-        <NavLink
-          className={({ isActive }) => `site-cart-trigger${isActive ? ' is-active' : ''}`}
-          to="/cart"
-          onClick={closeMenu}
+        <button
+          className={`site-cart-trigger${isDrawerOpen ? ' is-active' : ''}`}
+          type="button"
+          onClick={handleCartOpen}
           aria-label={itemCount > 0 ? `Open cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : 'Open cart, empty'}
+          aria-haspopup="dialog"
+          aria-expanded={isDrawerOpen}
+          aria-controls="cart-drawer"
         >
           <ShoppingCart size={17} aria-hidden="true" />
           <span className="site-cart-trigger__label">Cart</span>
           {itemCount > 0 && (
             <span className="site-cart-trigger__count" aria-hidden="true">{itemCount > 99 ? '99+' : itemCount}</span>
           )}
-        </NavLink>
+        </button>
         <button
           className={`menu-orb${isOpen ? ' menu-orb--open' : ''}`}
           type="button"
@@ -133,7 +142,7 @@ export default function SiteHeader() {
           role="presentation"
           onMouseDown={(event) => { if (event.target === event.currentTarget) setIsCountryPickerOpen(false) }}
         >
-          <section className="country-picker" role="dialog" aria-modal="true" aria-labelledby="country-picker-title">
+          <section id="country-picker" className="country-picker" role="dialog" aria-modal="true" aria-labelledby="country-picker-title">
             <div className="country-picker__heading">
               <span className="country-picker__eyebrow">Your region</span>
               <button className="country-picker__close" type="button" onClick={() => setIsCountryPickerOpen(false)} aria-label="Close region selection"><X size={18} aria-hidden="true" /></button>

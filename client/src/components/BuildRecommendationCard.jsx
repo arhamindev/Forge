@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext.jsx'
 import './BuildRecommendationCard.css'
 
 export default function BuildRecommendationCard({ build, onLoad, onOpen, budget, ctaLabel = 'Open in Builder' }) {
-  const { addBuildToCart, isBuildInCart } = useCart()
+  const { addBuildToCart, isBuildInCart, openDrawer } = useCart()
   const remaining = typeof budget === 'number' ? budget - build.total : build.remaining
   const metrics = build.metrics ?? {}
   const inCart = isBuildInCart(build)
@@ -62,9 +62,9 @@ export default function BuildRecommendationCard({ build, onLoad, onOpen, budget,
         <p>Generated from demo catalog prices and explicit demo specs. Not a live retail quote.</p>
         <div className="rec-card__actions">
           {inCart ? (
-            <Link className="btn btn--secondary btn--sm" to="/cart">
+            <button type="button" className="btn btn--secondary btn--sm" onClick={openDrawer}>
               <ShoppingCart size={15} aria-hidden="true" /> In cart · View cart
-            </Link>
+            </button>
           ) : (
             <button type="button" className="btn btn--secondary btn--sm" onClick={handleAddToCart}>
               <ShoppingCart size={15} aria-hidden="true" /> Add build to cart

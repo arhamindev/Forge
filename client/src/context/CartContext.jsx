@@ -79,6 +79,7 @@ function readStoredCart() {
 
 export function CartProvider({ children }) {
   const [entries, setEntries] = useState(readStoredCart)
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
   useEffect(() => {
     try {
@@ -131,6 +132,8 @@ export function CartProvider({ children }) {
   }, [])
 
   const clearCart = useCallback(() => setEntries([]), [])
+  const openDrawer = useCallback(() => setIsDrawerOpen(true), [])
+  const closeDrawer = useCallback(() => setIsDrawerOpen(false), [])
 
   const lines = useMemo(() => entries.map((entry) => {
     if (entry.kind === 'part') {
@@ -154,17 +157,20 @@ export function CartProvider({ children }) {
     lines,
     itemCount,
     subtotal,
+    isDrawerOpen,
     addPartToCart,
     addBuildToCart,
     updateQty,
     removeEntry,
     clearCart,
+    openDrawer,
+    closeDrawer,
     partQuantity: (partId) => entries.find((entry) => entry.kind === 'part' && entry.partId === partId)?.qty ?? 0,
     isBuildInCart: (source) => {
       const entry = buildEntryFromSource(source)
       return Boolean(entry && entries.some((item) => item.id === entry.id))
     },
-  }), [entries, lines, itemCount, subtotal, addPartToCart, addBuildToCart, updateQty, removeEntry, clearCart])
+  }), [entries, lines, itemCount, subtotal, isDrawerOpen, addPartToCart, addBuildToCart, updateQty, removeEntry, clearCart, openDrawer, closeDrawer])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

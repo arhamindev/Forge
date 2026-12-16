@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import ComponentsPage from './components/ComponentsPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import ComponentDetailPage from './pages/ComponentDetailPage.jsx'
@@ -7,7 +7,6 @@ import BudgetPage from './pages/BudgetPage.jsx'
 import GamesPage from './pages/GamesPage.jsx'
 import GameDetailPage from './pages/GameDetailPage.jsx'
 import SampleBuildsPage from './pages/SampleBuildsPage.jsx'
-import CartPage from './pages/CartPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import EntryBoundary from './features/intro/EntryBoundary.jsx'
 import SiteLayout from './layouts/SiteLayout.jsx'
@@ -29,7 +28,7 @@ export default function App() {
             <Route path="games" element={<GamesPage />} />
             <Route path="games/:profileId" element={<GameDetailPage />} />
             <Route path="builds" element={<SampleBuildsPage />} />
-            <Route path="cart" element={<CartPage />} />
+            <Route path="cart" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Route>
