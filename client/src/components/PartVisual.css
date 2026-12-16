@@ -5,8 +5,8 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 52%, rgba(199, 243, 107, 0.095), transparent 54%),
-    linear-gradient(140deg, #161d1f, #0c1012 68%);
+    radial-gradient(ellipse at 50% 52%, rgba(var(--color-accent-rgb), 0.095), transparent 54%),
+    linear-gradient(140deg, var(--color-surface), var(--color-background) 68%);
   color: var(--color-accent);
 }
 
@@ -15,7 +15,7 @@
   position: absolute;
   width: 150%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(199, 243, 107, 0.19), transparent);
+  background: linear-gradient(90deg, transparent, rgba(var(--color-accent-rgb), 0.19), transparent);
   content: '';
   transform: rotate(32deg);
 }
@@ -28,9 +28,9 @@
   position: absolute;
   width: 150px;
   aspect-ratio: 1;
-  border: 1px solid rgba(199, 243, 107, 0.13);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.13);
   border-radius: 50%;
-  box-shadow: 0 0 0 20px rgba(199, 243, 107, 0.025), 0 0 0 42px rgba(199, 243, 107, 0.018);
+  box-shadow: 0 0 0 20px rgba(var(--color-accent-rgb), 0.025), 0 0 0 42px rgba(var(--color-accent-rgb), 0.018);
 }
 
 .parts-art__chip {
@@ -39,10 +39,10 @@
   width: 83px;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid rgba(199, 243, 107, 0.26);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.26);
   border-radius: 21px;
-  background: rgba(9, 13, 14, 0.73);
-  box-shadow: 0 0 40px rgba(199, 243, 107, 0.1);
+  background: rgba(5, 6, 11, 0.73);
+  box-shadow: 0 0 40px rgba(var(--color-accent-rgb), 0.1);
 }
 
 .parts-art__label {
@@ -50,7 +50,7 @@
   z-index: 1;
   right: 14px;
   bottom: 12px;
-  color: rgba(243, 246, 244, 0.48);
+  color: rgba(204, 217, 255, 0.48);
   font: 600 9px/1 var(--font-body);
   letter-spacing: 0.14em;
 }
@@ -60,8 +60,8 @@
   left: 16%;
   width: 25%;
   height: 28px;
-  border-top: 1px solid rgba(199, 243, 107, 0.22);
-  border-right: 1px solid rgba(199, 243, 107, 0.16);
+  border-top: 1px solid rgba(var(--color-accent-rgb), 0.22);
+  border-right: 1px solid rgba(var(--color-accent-rgb), 0.16);
 }
 
 .parts-art__trace--one {
@@ -81,7 +81,7 @@
 
 .parts-art--sm .parts-art__ring {
   width: 96px;
-  box-shadow: 0 0 0 14px rgba(199, 243, 107, 0.025), 0 0 0 28px rgba(199, 243, 107, 0.018);
+  box-shadow: 0 0 0 14px rgba(var(--color-accent-rgb), 0.025), 0 0 0 28px rgba(var(--color-accent-rgb), 0.018);
 }
 
 .parts-art--sm .parts-art__chip {
@@ -102,7 +102,7 @@
 
 .parts-art--lg .parts-art__ring {
   width: clamp(190px, 24vw, 280px);
-  box-shadow: 0 0 0 28px rgba(199, 243, 107, 0.028), 0 0 0 62px rgba(199, 243, 107, 0.018);
+  box-shadow: 0 0 0 28px rgba(var(--color-accent-rgb), 0.028), 0 0 0 62px rgba(var(--color-accent-rgb), 0.018);
 }
 
 .parts-art--lg .parts-art__chip {

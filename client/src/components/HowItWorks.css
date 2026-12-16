@@ -1,7 +1,7 @@
 .how-it-works {
   --how-gutter: clamp(24px, 7vw, 104px);
   padding: clamp(70px, 8vw, 112px) 0 clamp(76px, 8vw, 112px);
-  background: #101518;
+  background: var(--color-surface);
   color: var(--color-text);
 }
 
@@ -41,10 +41,10 @@
   gap: 9px;
   margin: 27px 0 34px;
   padding: 9px 13px;
-  border: 1px solid rgba(199, 243, 107, 0.22);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.22);
   border-radius: 999px;
-  background: rgba(199, 243, 107, 0.055);
-  color: #d1dfa9;
+  background: rgba(var(--color-accent-rgb), 0.055);
+  color: var(--color-accent);
   font: 500 12px/1.45 var(--font-body);
 }
 
@@ -54,7 +54,7 @@
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--color-accent);
-  box-shadow: 0 0 13px rgba(199, 243, 107, 0.5);
+  box-shadow: 0 0 13px rgba(var(--color-accent-rgb), 0.5);
 }
 
 .how-steps {
@@ -73,7 +73,7 @@
   right: 8%;
   left: 8%;
   height: 1px;
-  background: linear-gradient(90deg, rgba(199, 243, 107, 0.7), rgba(243, 246, 244, 0.16));
+  background: linear-gradient(90deg, rgba(var(--color-accent-rgb), 0.7), rgba(204, 217, 255, 0.16));
   content: '';
 }
 
@@ -90,10 +90,10 @@
   height: 44px;
   place-items: center;
   margin: 0 0 16px 18px;
-  border: 1px solid rgba(199, 243, 107, 0.56);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.56);
   border-radius: 50%;
-  background: #101518;
-  box-shadow: 0 0 0 6px #101518;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 6px var(--color-surface);
   color: var(--color-accent);
   font: 700 11px/1 var(--font-body);
   letter-spacing: 0.04em;
@@ -107,16 +107,16 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 20px 18px 18px;
-  border: 1px solid rgba(243, 246, 244, 0.12);
+  border: 1px solid rgba(204, 217, 255, 0.12);
   border-radius: 14px;
-  background: #151c1f;
+  background: var(--color-surface-raised);
   transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
 }
 
 .how-step__card:hover {
   transform: translateY(-3px);
-  border-color: rgba(199, 243, 107, 0.34);
-  background: #182023;
+  border-color: rgba(var(--color-accent-rgb), 0.34);
+  background: var(--color-surface-raised);
 }
 
 .how-step__icon {
@@ -126,9 +126,9 @@
   flex: 0 0 auto;
   place-items: center;
   margin-bottom: 16px;
-  border: 1px solid rgba(199, 243, 107, 0.18);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.18);
   border-radius: 11px;
-  background: rgba(199, 243, 107, 0.07);
+  background: rgba(var(--color-accent-rgb), 0.07);
   color: var(--color-accent);
 }
 
@@ -141,15 +141,15 @@
 
 .how-step__card p {
   margin: 10px 0 15px;
-  color: #b4bfba;
+  color: var(--color-muted);
   font: 400 13px/1.55 var(--font-body);
 }
 
 .how-step__note {
   margin-top: auto;
   padding-top: 11px;
-  border-top: 1px solid rgba(243, 246, 244, 0.1);
-  color: #bacb8d;
+  border-top: 1px solid rgba(204, 217, 255, 0.1);
+  color: var(--color-accent);
   font: 500 10px/1.45 var(--font-body);
 }
 
@@ -160,9 +160,9 @@
   gap: 24px;
   margin-top: 30px;
   padding: 23px 25px;
-  border: 1px solid rgba(243, 246, 244, 0.12);
+  border: 1px solid rgba(204, 217, 255, 0.12);
   border-radius: 15px;
-  background: linear-gradient(110deg, rgba(199, 243, 107, 0.07), rgba(20, 25, 29, 0.78) 48%);
+  background: linear-gradient(110deg, rgba(var(--color-accent-rgb), 0.07), rgba(14, 17, 32, 0.78) 48%);
 }
 
 .how-it-works__cta-row h3 {
@@ -187,7 +187,7 @@
   padding: 0 20px;
   border-radius: 999px;
   background: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-on-accent);
   font: 600 var(--text-sm)/1.2 var(--font-body);
   text-decoration: none;
   transition: transform 180ms ease, background 180ms ease;
@@ -195,7 +195,7 @@
 
 .how-it-works__cta:hover {
   transform: translateY(-2px);
-  background: #d5fa8f;
+  background: var(--color-accent-hover);
 }
 
 .how-it-works__cta:focus-visible {
@@ -273,7 +273,7 @@
     bottom: 0;
     left: 19px;
     width: 1px;
-    background: linear-gradient(rgba(199, 243, 107, 0.5), rgba(243, 246, 244, 0.12));
+    background: linear-gradient(rgba(var(--color-accent-rgb), 0.5), rgba(204, 217, 255, 0.12));
     content: '';
   }
 
@@ -281,7 +281,7 @@
     width: 40px;
     height: 40px;
     margin-top: 17px;
-    box-shadow: 0 0 0 5px #101518;
+    box-shadow: 0 0 0 5px var(--color-surface);
   }
 
   .how-step__card {

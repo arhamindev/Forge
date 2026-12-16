@@ -1,6 +1,6 @@
+import { Suspense, lazy } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import heroImage from '../assets/images/forge-hero.webp'
 import UseCaseSlider from '../components/UseCaseSlider.jsx'
 import ReadyMadeBuilds from '../components/ReadyMadeBuilds.jsx'
 import HowItWorks from '../components/HowItWorks.jsx'
@@ -14,6 +14,8 @@ import {
 } from '../components/HomeDiscover.jsx'
 import { useBuild } from '../context/BuildContext.jsx'
 import { usePageContext } from '../context/AgentContext.jsx'
+
+const HeroPCVisual = lazy(() => import('../features/hero/HeroPCVisual.jsx'))
 
 export default function HomePage() {
   const { selectedParts, evaluation } = useBuild()
@@ -58,7 +60,9 @@ export default function HomePage() {
 
         <div className="home-hero__visual" aria-hidden="true">
           <div className="home-hero__glow" />
-          <img src={heroImage} alt="" fetchPriority="high" />
+          <Suspense fallback={null}>
+            <HeroPCVisual />
+          </Suspense>
         </div>
       </section>
 

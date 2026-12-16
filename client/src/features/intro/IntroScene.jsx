@@ -161,7 +161,7 @@ function SceneContent({ director, scenes, quality, onContextLost }) {
 
   return (
     <>
-      <color attach="background" args={['#000000']} />
+      <color attach="background" args={['#05060B']} />
       <ContextGuard onLost={onContextLost} />
       <DirectorClock director={director} />
       <CameraRig director={director} layout={layout} />
@@ -226,7 +226,7 @@ function IntroScene({ director, quality, onProgress, onReady, onError }) {
         onCreated={({ gl }) => {
           gl.toneMapping = ACESFilmicToneMapping
           gl.toneMappingExposure = 1.16
-          gl.setClearColor('#000000', 1)
+          gl.setClearColor('#05060B', 1)
         }}
       >
         <SceneContent director={director} scenes={scenes} quality={quality} onContextLost={handleContextLost} />

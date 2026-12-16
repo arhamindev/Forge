@@ -26,13 +26,13 @@ export default function BuildRecommendationCard({ build, onLoad, onOpen, budget,
           <span>Estimated total</span>
           <strong>{formatUSD(build.total)}</strong>
           {typeof remaining === 'number' && (
-            <small>{remaining >= 0 ? `${formatUSD(remaining)} left in budget` : `${formatUSD(Math.abs(remaining))} over budget`}</small>
+            <small className={remaining >= 0 ? 'is-within' : 'is-over'}>{remaining >= 0 ? `${formatUSD(remaining)} left in budget` : `${formatUSD(Math.abs(remaining))} over budget`}</small>
           )}
         </div>
       </header>
 
       <div className="rec-card__badges">
-        <span className={`tag tag--accent`}><CheckCircle2 size={12} aria-hidden="true" /> Complete &amp; compatible</span>
+        <span className="tag tag--success"><CheckCircle2 size={12} aria-hidden="true" /> Complete &amp; compatible</span>
         <span className="tag"><Layers size={12} aria-hidden="true" /> {build.slotItems.length} parts</span>
         {metrics.cpuCores > 0 && <span className="tag"><Gauge size={12} aria-hidden="true" /> {metrics.cpuCores} CPU cores · {metrics.gpuVramGB}GB VRAM · {metrics.ramGB}GB RAM</span>}
       </div>

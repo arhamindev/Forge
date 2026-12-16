@@ -54,7 +54,7 @@
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: transparent;
-  color: #b0bab6;
+  color: var(--color-muted);
   cursor: pointer;
   font: 500 12px/1 var(--font-body);
   text-decoration: none;
@@ -63,8 +63,8 @@
 
 .category-pill:hover,
 .category-pill.is-active {
-  border-color: rgba(199, 243, 107, 0.58);
-  background: rgba(199, 243, 107, 0.09);
+  border-color: rgba(var(--color-accent-rgb), 0.58);
+  background: rgba(var(--color-accent-rgb), 0.09);
   color: var(--color-accent);
 }
 
@@ -83,7 +83,7 @@
   padding: 14px;
   border: 1px solid var(--color-border);
   border-radius: 15px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(204, 217, 255, 0.018);
 }
 
 .parts-search,
@@ -96,7 +96,7 @@
   padding: 0 13px;
   border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: rgba(5, 8, 9, 0.48);
+  background: rgba(5, 6, 11, 0.48);
   color: var(--color-muted);
 }
 
@@ -111,11 +111,11 @@
 }
 
 .parts-search input::placeholder {
-  color: #78837f;
+  color: var(--color-subtle);
 }
 
 .parts-search:focus-within {
-  border-color: rgba(199, 243, 107, 0.5);
+  border-color: rgba(var(--color-accent-rgb), 0.5);
 }
 
 .parts-filter-toggle {
@@ -126,7 +126,7 @@
 
 .parts-filter-toggle:hover,
 .parts-filter-toggle.is-active {
-  border-color: rgba(199, 243, 107, 0.52);
+  border-color: rgba(var(--color-accent-rgb), 0.52);
   color: var(--color-accent);
 }
 
@@ -169,7 +169,7 @@
   border: 1px solid var(--color-border);
   border-top: 0;
   border-radius: 0 0 15px 15px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(204, 217, 255, 0.018);
 }
 
 .parts-filter-panel.is-open {
@@ -200,7 +200,7 @@
 }
 
 .parts-filter-panel select {
-  background: #0d1113;
+  background: var(--color-surface);
 }
 
 .parts-price-input {
@@ -208,7 +208,7 @@
   align-items: center;
   gap: 8px;
   color: var(--color-muted);
-  background: #0d1113;
+  background: var(--color-surface);
 }
 
 .parts-price-input input {
@@ -221,11 +221,11 @@
 }
 
 .parts-price-input input::placeholder {
-  color: #78837f;
+  color: var(--color-subtle);
 }
 
 .parts-price-input:focus-within {
-  border-color: rgba(199, 243, 107, 0.5);
+  border-color: rgba(var(--color-accent-rgb), 0.5);
 }
 
 .parts-reset {
@@ -254,9 +254,9 @@
   gap: 12px;
   margin: 22px 0 25px;
   padding: 14px 16px;
-  border: 1px solid rgba(199, 243, 107, 0.2);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.2);
   border-radius: 11px;
-  background: rgba(199, 243, 107, 0.035);
+  background: rgba(var(--color-accent-rgb), 0.035);
 }
 
 .sample-notice__dot {
@@ -266,7 +266,7 @@
   margin-top: 5px;
   border-radius: 50%;
   background: var(--color-accent);
-  box-shadow: 0 0 10px rgba(199, 243, 107, 0.5);
+  box-shadow: 0 0 10px rgba(var(--color-accent-rgb), 0.5);
 }
 
 .sample-notice p {
@@ -331,7 +331,7 @@
 .parts-loader {
   width: 26px;
   aspect-ratio: 1;
-  border: 2px solid rgba(199, 243, 107, 0.2);
+  border: 2px solid rgba(var(--color-accent-rgb), 0.2);
   border-top-color: var(--color-accent);
   border-radius: 50%;
   animation: parts-spin 0.75s linear infinite;
@@ -344,7 +344,7 @@
 }
 
 .parts-state--error {
-  color: #f3b7aa;
+  color: var(--color-error);
 }
 
 .parts-retry {
@@ -372,9 +372,9 @@
   gap: 10px;
   margin: 18px auto 0;
   padding: 12px 14px;
-  border: 1px solid rgba(199, 243, 107, 0.35);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.35);
   border-radius: 11px;
-  background: #172019;
+  background: var(--color-surface-raised);
   color: var(--color-accent);
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
   font: 500 11px/1.45 var(--font-body);
@@ -414,7 +414,7 @@
 
 .build-list-note {
   margin: 16px 0 0;
-  color: #75807b;
+  color: var(--color-subtle);
   font: 400 10px/1.5 var(--font-body);
   text-align: center;
 }

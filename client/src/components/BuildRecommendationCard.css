@@ -21,9 +21,9 @@
   align-items: center;
   gap: 6px;
   padding: 5px 9px;
-  border: 1px solid rgba(199, 243, 107, 0.26);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.26);
   border-radius: 999px;
-  background: rgba(199, 243, 107, 0.06);
+  background: rgba(var(--color-accent-rgb), 0.06);
   color: var(--color-accent);
   font: 700 9.5px/1 var(--font-body);
   letter-spacing: 0.08em;
@@ -62,8 +62,12 @@
 }
 
 .rec-card__pricing small {
-  color: #b8d878;
+  color: var(--color-success);
   font: 500 10.5px/1.2 var(--font-body);
+}
+
+.rec-card__pricing small.is-over {
+  color: var(--color-error);
 }
 
 .rec-card__badges {
@@ -83,7 +87,7 @@
   gap: 12px;
   align-items: center;
   padding: 9px 0;
-  border-bottom: 1px solid rgba(243, 246, 244, 0.055);
+  border-bottom: 1px solid rgba(204, 217, 255, 0.055);
 }
 
 .rec-card__row:last-child {
@@ -99,7 +103,7 @@
 
 .rec-card__name {
   overflow: hidden;
-  color: #e2e8e4;
+  color: var(--color-text);
   font: 500 12.5px/1.4 var(--font-body);
   text-decoration: none;
   text-overflow: ellipsis;
@@ -112,7 +116,7 @@
 }
 
 .rec-card__price {
-  color: #c9d2cd;
+  color: var(--color-muted);
   font: 600 12.5px/1 var(--font-body);
 }
 
@@ -159,7 +163,7 @@
 }
 
 .rec-card__why li strong {
-  color: #d4dcd8;
+  color: var(--color-text);
   font-weight: 600;
 }
 
@@ -175,7 +179,7 @@
 .rec-card__foot p {
   flex: 1 1 220px;
   margin: 0;
-  color: #75807b;
+  color: var(--color-subtle);
   font: 400 10.5px/1.55 var(--font-body);
 }
 

@@ -11,15 +11,28 @@
   --font-display: "Space Grotesk", Inter, sans-serif;
 
   /* Brand colors */
-  --color-background: #0b0e10;
-  --color-surface: #14191d;
-  --color-text: #f3f6f4;
-  --color-muted: #9aa6a2;
-  --color-accent: #c7f36b;
-  --color-border: rgba(243, 246, 244, 0.12);
-  --color-scrollbar-track: #14191d;
-  --color-scrollbar-thumb: rgba(199, 243, 107, 0.5);
-  --color-scrollbar-thumb-hover: rgba(199, 243, 107, 0.78);
+  --color-background: #05060B;
+  --color-surface: #0E1120;
+  --color-surface-raised: #161B2E;
+  --color-text: #F2F5FF;
+  --color-muted: #A8B0C8;
+  --color-subtle: #7F88A3;
+  --color-border: rgba(204, 217, 255, 0.12);
+  --color-accent: #8F9DFF;
+  --color-accent-rgb: 143, 157, 255;
+  --color-accent-hover: #AAB5FF;
+  --color-violet: #B08CFF;
+  --color-violet-rgb: 176, 140, 255;
+  --color-on-accent: #070914;
+  --color-success: #6FD9A0;
+  --color-success-rgb: 111, 217, 160;
+  --color-warning: #F0C56B;
+  --color-warning-rgb: 240, 197, 107;
+  --color-error: #FF9C8F;
+  --color-error-rgb: 255, 156, 143;
+  --color-scrollbar-track: var(--color-surface);
+  --color-scrollbar-thumb: rgba(var(--color-accent-rgb), 0.5);
+  --color-scrollbar-thumb-hover: rgba(var(--color-accent-rgb), 0.78);
 
   /* Font sizes */
   --text-xs: 0.75rem;
@@ -64,7 +77,7 @@ button {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-on-accent);
 }
 
 * {

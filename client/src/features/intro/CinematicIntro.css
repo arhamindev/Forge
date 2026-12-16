@@ -16,7 +16,7 @@ html.intro-lock body {
   overflow: hidden;
   padding: 0;
   margin: 0;
-  background: #000;
+  background: #05060B;
   color: #f5f8ff;
   font-family: var(--font-body, Inter, sans-serif);
   isolation: isolate;
@@ -264,7 +264,7 @@ html.intro-lock body {
   position: absolute;
   inset: 0;
   z-index: 20;
-  background: #000;
+  background: #05060B;
   opacity: 0;
   pointer-events: none;
 }
@@ -279,7 +279,7 @@ html.intro-lock body {
   overflow-y: auto;
   background:
     radial-gradient(ellipse 60% 45% at 50% 38%, rgba(49, 74, 180, 0.2), transparent 70%),
-    #000;
+    #05060B;
   touch-action: auto;
 }
 
