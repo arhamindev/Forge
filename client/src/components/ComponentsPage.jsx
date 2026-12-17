@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowDownWideNarrow,
   ArrowUpRight,
-  Check,
   Search,
   SlidersHorizontal,
   X,
@@ -36,7 +35,6 @@ export default function ComponentsPage() {
   const [maxPrice, setMaxPrice] = useState('')
   const [sort, setSort] = useState('featured')
   const [filterOpen, setFilterOpen] = useState(false)
-  const [notice, setNotice] = useState('')
   const [categoryKey, setCategoryKey] = useState(activeMeta?.slug ?? 'all')
 
   const nextCategoryKey = activeMeta?.slug ?? 'all'
@@ -266,16 +264,6 @@ export default function ComponentsPage() {
                 )}
               </div>
 
-              <div className="sample-notice">
-                <span className="sample-notice__dot" aria-hidden="true" />
-                <p>
-                  <strong>Add parts your way · {products.length || '80'} components</strong>
-                  <span>
-                    “Add to cart” adds a single component to your cart. “Add to build” saves the part to your local build and runs FORGE&apos;s compatibility checks in the Builder.
-                  </span>
-                </p>
-              </div>
-
               {loadState === 'loading' && (
                 <div className="parts-state" role="status">
                   <span className="parts-loader" aria-hidden="true" />
@@ -315,17 +303,9 @@ export default function ComponentsPage() {
                 <>
                   <div className="parts-grid">
                     {visibleProducts.map((product) => (
-                      <PartCard key={product.id} product={product} onAction={setNotice} />
+                      <PartCard key={product.id} product={product} />
                     ))}
                   </div>
-                  {notice && (
-                    <div className="parts-live" role="status">
-                      <Check size={16} aria-hidden="true" />
-                      <span>{notice}</span>
-                      <Link to="/builder">View build</Link>
-                      <button type="button" aria-label="Dismiss message" onClick={() => setNotice('')}><X size={15} aria-hidden="true" /></button>
-                    </div>
-                  )}
                   <p className="build-list-note" aria-live="polite">
                     {selectedParts.length > 0
                       ? `${selectedParts.length} of 8 build slots filled · Estimated total ${formatUSD(evaluation.total)} · ${evaluation.compatible ? 'No blocking compatibility errors' : `${evaluation.errors.length} compatibility issue${evaluation.errors.length === 1 ? '' : 's'} to review`}`

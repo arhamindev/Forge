@@ -11,7 +11,6 @@ import CheckoutPage from './pages/CheckoutPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import EntryBoundary from './features/intro/EntryBoundary.jsx'
 import SiteLayout from './layouts/SiteLayout.jsx'
-import CursorGlow from './components/CursorGlow.jsx'
 import './App.css'
 
 export default function App() {
@@ -35,7 +34,6 @@ export default function App() {
           </Route>
         </Route>
       </Routes>
-      <CursorGlow />
     </>
   )
 }

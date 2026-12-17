@@ -297,7 +297,7 @@ export default function ComponentDetailPage() {
                   </div>
                   <div className="part-detail__grid">
                     {group.items.map((part) => (
-                      <PartCard key={part.id} product={part} compact onAction={setNotice} />
+                      <PartCard key={part.id} product={part} compact />
                     ))}
                   </div>
                 </section>

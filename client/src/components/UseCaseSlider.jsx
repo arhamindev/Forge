@@ -68,6 +68,14 @@ const useCases = [
 
 const MARQUEE_SPEED = 28
 const AUTOPLAY_RESUME_DELAY = 4500
+const MOBILE_QUERY = '(max-width: 900px)'
+const MOBILE_GAP = 12
+
+function matchesQuery(query) {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia(query).matches
+    : false
+}
 
 function slideIndexFromTime(time, geometry) {
   if (!geometry.cardWidth || !geometry.groupWidth || !geometry.duration) return 0
@@ -82,6 +90,7 @@ export default function UseCaseSlider() {
   const trackRef = useRef(null)
   const touchStartRef = useRef(null)
   const suspendTimerRef = useRef(null)
+  const [isMobile, setIsMobile] = useState(() => matchesQuery(MOBILE_QUERY))
   const [geometry, setGeometry] = useState({ width: 0, cardWidth: 0, groupWidth: 0, gap: 20, duration: 90000 })
   const [activeIndex, setActiveIndex] = useState(0)
   const [userPaused, setUserPaused] = useState(false)
@@ -92,13 +101,26 @@ export default function UseCaseSlider() {
     const element = viewportRef.current
     if (!element) return
     const width = element.clientWidth
-    const count = width <= 560 ? 1 : width <= 900 ? 2 : 3
-    const gap = width <= 560 ? 14 : 20
-    const cardWidth = (width - gap * (count - 1)) / count
+    const mobile = matchesQuery(MOBILE_QUERY)
+    let cardWidth
+    let gap
+
+    if (mobile) {
+      const styles = window.getComputedStyle(element)
+      const padding = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0)
+      const available = Math.max(0, width - padding)
+      gap = MOBILE_GAP
+      cardWidth = Math.min(260, Math.max(196, Math.round(available * 0.76)))
+    } else {
+      const count = 3
+      gap = 20
+      cardWidth = (width - gap * (count - 1)) / count
+    }
+
     const groupWidth = cardWidth * useCases.length + gap * (useCases.length - 1)
     const duration = (groupWidth / MARQUEE_SPEED) * 1000
     setGeometry((current) => (
-      current.width === width && current.gap === gap
+      current.width === width && current.gap === gap && current.cardWidth === cardWidth
         ? current
         : { width, cardWidth, groupWidth, gap, duration }
     ))
@@ -111,6 +133,25 @@ export default function UseCaseSlider() {
     return () => observer.disconnect()
   }, [measure])
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined
+    const media = window.matchMedia(MOBILE_QUERY)
+    const handleChange = (event) => setIsMobile(event.matches)
+    setIsMobile(media.matches)
+    media.addEventListener('change', handleChange)
+    return () => media.removeEventListener('change', handleChange)
+  }, [])
+
+  useEffect(() => {
+    if (!isMobile) return
+    const viewport = viewportRef.current
+    if (viewport) viewport.scrollTo({ left: 0 })
+    setActiveIndex(0)
+    setTouchActive(false)
+    setAutoSuspended(false)
+    window.clearTimeout(suspendTimerRef.current)
+  }, [isMobile])
+
   useEffect(() => () => window.clearTimeout(suspendTimerRef.current), [])
 
   const getAnimation = useCallback(() => {
@@ -119,7 +160,7 @@ export default function UseCaseSlider() {
   }, [])
 
   useEffect(() => {
-    if (!geometry.cardWidth || userPaused || touchActive || autoSuspended) return undefined
+    if (isMobile || !geometry.cardWidth || userPaused || touchActive || autoSuspended) return undefined
     const id = window.setInterval(() => {
       const animation = getAnimation()
       if (!animation) return
@@ -129,7 +170,7 @@ export default function UseCaseSlider() {
       setActiveIndex((prev) => (prev === next ? prev : next))
     }, 300)
     return () => window.clearInterval(id)
-  }, [geometry, userPaused, touchActive, autoSuspended, getAnimation])
+  }, [isMobile, geometry, userPaused, touchActive, autoSuspended, getAnimation])
 
   const suspendAutoplay = useCallback(() => {
     setAutoSuspended(true)
@@ -140,11 +181,18 @@ export default function UseCaseSlider() {
     }, AUTOPLAY_RESUME_DELAY)
   }, [])
 
+  const scrollToPosition = useCallback((left) => {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    const reduceMotion = matchesQuery('(prefers-reduced-motion: reduce)')
+    viewport.scrollTo({ left, behavior: reduceMotion ? 'auto' : 'smooth' })
+  }, [])
+
   const shiftByCard = useCallback((direction, event) => {
     if (event) event.preventDefault()
     const step = geometry.cardWidth + geometry.gap
     if (!step) return
-    const animation = getAnimation()
+    const animation = isMobile ? null : getAnimation()
     if (animation && geometry.duration) {
       const stepMs = (step / MARQUEE_SPEED) * 1000
       const current = Number(animation.currentTime || 0)
@@ -154,28 +202,25 @@ export default function UseCaseSlider() {
     } else {
       const viewport = viewportRef.current
       if (!viewport) return
-      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      const reduceMotion = matchesQuery('(prefers-reduced-motion: reduce)')
       viewport.scrollBy({ left: direction * step, behavior: reduceMotion ? 'auto' : 'smooth' })
     }
     suspendAutoplay()
-  }, [geometry, getAnimation, suspendAutoplay])
+  }, [geometry, getAnimation, isMobile, suspendAutoplay])
 
   const goToSlide = useCallback((index) => {
     const step = geometry.cardWidth + geometry.gap
     if (!step) return
-    const animation = getAnimation()
+    const animation = isMobile ? null : getAnimation()
     if (animation && geometry.duration) {
       animation.currentTime = (index * step / MARQUEE_SPEED) * 1000
       setActiveIndex(index)
     } else {
-      const viewport = viewportRef.current
-      if (!viewport) return
-      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      viewport.scrollTo({ left: index * step, behavior: reduceMotion ? 'auto' : 'smooth' })
+      scrollToPosition(index * step)
       setActiveIndex(index)
     }
     suspendAutoplay()
-  }, [geometry, getAnimation, suspendAutoplay])
+  }, [geometry, getAnimation, isMobile, scrollToPosition, suspendAutoplay])
 
   function handleToggleAutoplay() {
     if (userPaused) {
@@ -193,6 +238,7 @@ export default function UseCaseSlider() {
   }
 
   function handleTouchStart(event) {
+    if (isMobile) return
     const touch = event.touches[0]
     touchStartRef.current = { x: touch.clientX, y: touch.clientY }
     setTouchActive(true)
@@ -200,6 +246,7 @@ export default function UseCaseSlider() {
   }
 
   function handleTouchEnd(event) {
+    if (isMobile) return
     const start = touchStartRef.current
     touchStartRef.current = null
     setTouchActive(false)
@@ -212,13 +259,14 @@ export default function UseCaseSlider() {
   }
 
   function handleTouchCancel() {
+    if (isMobile) return
     touchStartRef.current = null
     setTouchActive(false)
     suspendAutoplay()
   }
 
   function handleScroll() {
-    const animation = getAnimation()
+    const animation = isMobile ? null : getAnimation()
     if (animation) return
     const viewport = viewportRef.current
     const step = geometry.cardWidth + geometry.gap
@@ -297,15 +345,17 @@ export default function UseCaseSlider() {
               />
             ))}
           </div>
-          <button
-            type="button"
-            className="use-cases__toggle"
-            onClick={handleToggleAutoplay}
-            aria-label={userPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation'}
-          >
-            {userPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
-            <span>{userPaused ? 'Play' : 'Pause'}</span>
-          </button>
+          {!isMobile && (
+            <button
+              type="button"
+              className="use-cases__toggle"
+              onClick={handleToggleAutoplay}
+              aria-label={userPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation'}
+            >
+              {userPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
+              <span>{userPaused ? 'Play' : 'Pause'}</span>
+            </button>
+          )}
         </div>
       </div>
     </section>

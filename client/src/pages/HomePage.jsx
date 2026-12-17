@@ -1,7 +1,8 @@
-import { Suspense, lazy } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import UseCaseSlider from '../components/UseCaseSlider.jsx'
+import HeroPCVisual from '../features/hero/HeroPCVisual.jsx'
 import ReadyMadeBuilds from '../components/ReadyMadeBuilds.jsx'
 import HowItWorks from '../components/HowItWorks.jsx'
 import CustomerConfidence from '../components/CustomerConfidence.jsx'
@@ -14,10 +15,25 @@ import {
 import { useBuild } from '../context/BuildContext.jsx'
 import { usePageContext } from '../context/AgentContext.jsx'
 
-const HeroPCVisual = lazy(() => import('../features/hero/HeroPCVisual.jsx'))
+const DESKTOP_HERO_QUERY = '(min-width: 1025px)'
+
+function matchesDesktopHero() {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia(DESKTOP_HERO_QUERY).matches
+    : false
+}
 
 export default function HomePage() {
   const { selectedParts, evaluation } = useBuild()
+  const [showHeroVisual, setShowHeroVisual] = useState(matchesDesktopHero)
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined
+    const media = window.matchMedia(DESKTOP_HERO_QUERY)
+    const handleChange = (event) => setShowHeroVisual(event.matches)
+    media.addEventListener('change', handleChange)
+    return () => media.removeEventListener('change', handleChange)
+  }, [])
 
   usePageContext({
     page: 'home',
@@ -51,18 +67,12 @@ export default function HomePage() {
             <Link className="home-hero__secondary" to="/products">Explore components</Link>
             <Link className="home-hero__secondary" to="/budget">Plan by budget</Link>
           </div>
-          <div className="home-hero__caption">
-            <span className="home-hero__caption-line" aria-hidden="true" />
-            Built around what matters to you
-          </div>
         </div>
-
-        <div className="home-hero__visual" aria-hidden="true">
-          <div className="home-hero__glow" />
-          <Suspense fallback={null}>
+        {showHeroVisual && (
+          <div className="home-hero__visual" aria-hidden="true">
             <HeroPCVisual />
-          </Suspense>
-        </div>
+          </div>
+        )}
       </section>
 
       <HomePaths />

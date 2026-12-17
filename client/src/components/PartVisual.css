@@ -121,6 +121,36 @@
   font-size: 10px;
 }
 
+.parts-art.parts-art--xs {
+  height: 92px;
+}
+
+.parts-art--xs::before,
+.parts-art--xs::after {
+  opacity: 0.7;
+}
+
+.parts-art--xs .parts-art__ring {
+  width: 66px;
+  box-shadow: 0 0 0 11px rgba(var(--color-accent-rgb), 0.022), 0 0 0 22px rgba(var(--color-accent-rgb), 0.014);
+}
+
+.parts-art--xs .parts-art__chip {
+  width: 46px;
+  border-radius: 13px;
+  box-shadow: 0 0 26px rgba(var(--color-accent-rgb), 0.1);
+}
+
+.parts-art--xs .parts-art__chip svg {
+  width: 23px;
+  height: 23px;
+}
+
+.parts-art--xs .parts-art__label,
+.parts-art--xs .parts-art__trace {
+  display: none;
+}
+
 @media (max-width: 620px) {
   .parts-art {
     height: clamp(150px, 48vw, 210px);
@@ -138,34 +168,5 @@
 
   .parts-art--lg {
     height: clamp(230px, 66vw, 320px);
-  }
-
-  .part-card .parts-art {
-    height: clamp(112px, 32vw, 170px);
-  }
-
-  .part-card .parts-art__ring {
-    width: 86px;
-    box-shadow: 0 0 0 12px rgba(var(--color-accent-rgb), 0.025), 0 0 0 24px rgba(var(--color-accent-rgb), 0.018);
-  }
-
-  .part-card .parts-art__chip {
-    width: 50px;
-    border-radius: 14px;
-  }
-
-  .part-card .parts-art__chip svg {
-    width: 26px;
-    height: 26px;
-  }
-
-  .part-card .parts-art__label {
-    right: 9px;
-    bottom: 8px;
-    font-size: 7px;
-  }
-
-  .part-card .parts-art__trace {
-    height: 18px;
   }
 }

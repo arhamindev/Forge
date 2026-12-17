@@ -1,6 +1,6 @@
 # FORGE: Plan, build, and understand your PC
 
-**FORGE** is a PC planning and hardware discovery web app. It combines a premium 3D-rendered homepage hero, a component catalog, a compatibility-checked PC Builder, budget-based plan generation, games & software planning profiles, account-backed checkout with saved delivery details, and a global FORGE AI Agent that works from live page and build context.
+**FORGE** is a PC planning and hardware discovery web app. It combines a homepage hero with an animated gradient backdrop and a desktop PC visual, a component catalog with responsive cards, a compatibility-checked PC Builder, budget-based plan generation, games & software planning profiles, account-backed checkout with saved delivery details, and a global FORGE AI Agent that works from live page and build context.
 
 > **Data notice:** Catalog prices and specifications are planning estimates, not live retail offers. Games & software profiles are planning targets, not published system requirements. FORGE checks only the attributes present in the part specifications; see [Compatibility checks](#compatibility-checks) for what is and is not verified.
 
@@ -88,7 +88,7 @@ No external AI call is made from the browser.
 
 | Route | Page |
 | --- | --- |
-| `/` | Home with hero visual, entry paths, featured components, use cases, budget strip, sample builds, games preview, how-it-works, and confidence sections |
+| `/` | Home with hero (desktop PC visual and animated glow), entry paths, responsive featured components, use cases, budget strip, sample builds, games preview, how-it-works, and confidence sections |
 | `/products` | Component catalog with category strip, search, manufacturer/price filters, sort, states |
 | `/products/category/:categorySlug` | Catalog filtered to one of 8 categories |
 | `/products/part/:partId` | Component detail with specs, build compatibility, related parts |
@@ -104,9 +104,8 @@ No external AI call is made from the browser.
 
 ```
 client/                  React + Vite frontend
-  src/assets/            Local 3D hardware GLBs for the intro, static hero WebPs, existing brand artwork, and FORGE Agent mascot images
-  src/components/        Shared UI: header, footer, cards, cart drawer, picker modal, compatibility panel, account modal, auth panel, address fields, AI widget
-  src/features/hero/     Static homepage PC visual and responsive hardware labels
+  src/assets/            Local 3D hardware GLBs for the intro, brand artwork, use-case imagery, and FORGE Agent mascot images
+  src/components/        Shared UI: header, footer, responsive part cards, cart drawer, picker modal, compatibility panel, account modal, auth panel, address fields, AI widget, mobile tab bar
   src/features/intro/    One-time cinematic intro scene
   src/pages/             Home, Builder, Budget, Games, GameDetail, ComponentDetail, SampleBuilds, Checkout, NotFound
   src/context/           BuildContext (auto-saved build), AuthContext (session + account dialog), CartContext (local cart + drawer UI), and AgentContext (global chat/history/page context)
@@ -144,15 +143,15 @@ Not calculated because the catalog does not list them: GPU length, air-cooler he
 - **Suitability:** compares four metrics (CPU cores, GPU VRAM, RAM, storage) against minimum/recommended targets in the 10 profiles. Overall statuses: `no-build`, `incomplete`, `below-minimum`, `meets-minimum`, `meets-recommended`.
 - **Local storage keys:** saved build `forge.build.v1`, cart `forge.cart.v1`, agent history `forge.agent.history.v1`, cinematic intro completion `forge_intro_completed`. The account session lives in the HttpOnly `forge_session` cookie, not in localStorage.
 
-## Homepage hero visual
+## Homepage hero
 
-The homepage hero renders a pre-rendered, high-resolution 3D PC build as a static responsive `<picture>` element using three transparent WebP assets: `hero-pc-fallback.webp` (desktop), `hero-pc-fallback-tall.webp` (tablet/portrait), and `hero-pc-fallback-mobile.webp` (mobile). No WebGL scene, canvas, or 3D model is loaded or rendered in the hero. The cinematic intro remains the only place that loads Three.js, React Three Fiber, drei, and the GLB models.
+The homepage hero shows the eyebrow, headline, supporting copy, primary "Start your build" CTA, and secondary links over a deep black/charcoal base with two soft electric-blue radial glow layers that drift and breathe slowly using only `transform` and `opacity`. On desktop (>1024px) the hero also shows a larger static WebP PC image on the right, with a soft floor glow and a subtle reveal animation; the image is mounted only when `(min-width: 1025px)` matches and is not loaded or rendered on tablets and phones. On tablets (≤1024px) the glow is smaller, dimmer, and slower; on phones (≤680px) it becomes a single static glow tucked into the top-right corner and the animation is disabled. All hero animation stops under `prefers-reduced-motion`. The hero uses no canvas, WebGL scene, or 3D model. The cinematic intro remains the only place that loads Three.js, React Three Fiber, drei, and the GLB models.
 
-The visual keeps the dark blue-violet case lighting, glass reflections, depth, floor shadow, and subtle reveal animation from the original render. Four floating labels (GPU, CPU, RAM, COOLING) are positioned over the image using a responsive anchor profile and contained-image aspect calculation, so they stay aligned across desktop, tablet, and mobile sizes without overflow. The reveal and label animations respect `prefers-reduced-motion`.
+At tablet and phone widths (≤900px) the use-case slider disables autoplay and becomes a native horizontal scroll-snap carousel with compact cards, hidden scrollbars, and dots only; between 901–1024px the marquee keeps running but the Play/Pause button is hidden and the dots are left-aligned; above 1024px it keeps the automatic marquee with its Play/Pause control. Component cards (homepage featured, catalog, and related parts) adapt to the viewport: on desktop (>1024px) they are detailed cards with category/manufacturer meta, name, specifications, price, and Add to cart / Add to build actions; on tablets (621–1024px) they show artwork, meta, name, a two-line specification summary, price, and a View Details link without actions; on phones (≤620px) they keep the compact layout with category icon artwork, component name, and View Details. The catalog grid uses wider columns on desktop for the detailed cards, three columns on tablets, and two columns on phones.
 
 ## Navigation, account, cart, and checkout
 
-The header keeps the FORGE brand, an Account pill, the cart trigger, and the IRIS menu orb. The IRIS menu contains five site destinations (Components, PC Builder, Budget finder, Games & software, Sample builds) and intentionally does not include Cart or How it works. Browsing, building, compatibility checks, and the budget finder never require an account.
+The desktop header keeps the FORGE brand, an Account pill, the cart trigger, and the IRIS menu orb. The IRIS menu contains five site destinations (Components, PC Builder, Budget finder, Games & software, Sample builds) and intentionally does not include Cart or How it works. At ≤900px the orb and overlay menu are hidden because the fixed bottom tab bar (Home, Components, Builder, Cart, Account) handles navigation. Browsing, building, compatibility checks, and the budget finder never require an account.
 
 Clicking **Account** opens a dialog with Log in, Sign up, and Forgot password views in the FORGE visual language. Registration collects full name, email, phone, country, city, city/area code, complete delivery address, password, and password confirmation with inline validation. When signed in, the same dialog shows saved delivery details that can be edited and saved, plus Sign out. Password reset by email is not configured on the server yet; the forgot-password form reports that honestly instead of simulating a reset.
 

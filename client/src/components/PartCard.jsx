@@ -7,7 +7,7 @@ import { useCart } from '../context/CartContext.jsx'
 import PartVisual from './PartVisual.jsx'
 import './PartCard.css'
 
-export default function PartCard({ product, compact = false, onAction }) {
+export default function PartCard({ product, compact = false }) {
   const { selected, addPart, removeSlot } = useBuild()
   const { addPartToCart, partQuantity } = useCart()
   const slot = getSlotForPart(product)
@@ -20,18 +20,13 @@ export default function PartCard({ product, compact = false, onAction }) {
     if (!slot) return
     if (isSelected) {
       removeSlot(slot)
-      onAction?.(`${product.name} removed from your build.`)
       return
     }
     addPart(product)
-    onAction?.(selectedPart
-      ? `${product.name} replaced ${selectedPart.name} in your build.`
-      : `${product.name} added to your build.`)
   }
 
   function handleCartClick() {
     addPartToCart(product)
-    onAction?.(`${product.name} added to your cart.`)
   }
 
   let actionLabel = 'Add to build'
@@ -40,10 +35,8 @@ export default function PartCard({ product, compact = false, onAction }) {
 
   return (
     <article className={`part-card${compact ? ' part-card--compact' : ''}${isSelected ? ' part-card--selected' : ''}`}>
-      <Link className="part-card__visual-link" to={detailPath} aria-label={`View details for ${product.name}`}>
-        <div className="part-card__visual">
-          <PartVisual product={product} size={compact ? 'sm' : 'md'} />
-        </div>
+      <Link className="part-card__visual-link" to={detailPath} tabIndex={-1} aria-hidden="true">
+        <PartVisual product={product} size="sm" />
       </Link>
       <div className="part-card__body">
         <div className="part-card__meta">
@@ -78,6 +71,9 @@ export default function PartCard({ product, compact = false, onAction }) {
               {isSelected ? <Check size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
             </button>
           </div>
+          <Link className="part-card__link" to={detailPath} aria-label={`View details for ${product.name}`}>
+            View Details <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </article>
